@@ -1,0 +1,171 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>경영정보학개론 · 데이터 위크 연계 카드 (12/1)</title><style>*{box-sizing:border-box}body{margin:0;font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:#f4f1ea;color:#1e293b;line-height:1.6}
+.top{background:#1b2a4a;color:#fff;padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.top a{color:#f3c969;font-weight:700;text-decoration:none}.top b{font-size:15px}
+#main{max-width:900px;margin:0 auto;padding:12px}
+.card{background:#fff;border:1px solid #e5e0d4;border-radius:14px;padding:14px 16px;margin:0 0 12px}.card h2{margin:0 0 8px;font-size:18px;color:#1b2a4a}.card h2 small{font-size:12px;background:#eef2f7;border-radius:999px;padding:1px 8px;margin-left:6px;color:#334155}
+.hero{background:#1b2a4a;color:#fff;border:0}.hero h1{font-size:20px;margin:6px 0}.hero h1 span{color:#f3c969}.hero .lead{color:#e2e8f0}.hero .lead b{color:#fff}.tag{display:inline-block;background:#f3c969;color:#1b2a4a;border-radius:999px;padding:1px 10px;font-weight:800;font-size:13px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}.flow span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:3px 8px}.flow i{color:#f3c969;font-style:normal}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}select,input,textarea{font:inherit;font-size:14px;border:1.5px solid #cbd5e1;border-radius:8px;padding:7px 9px;max-width:100%}input,textarea{width:100%}textarea{resize:vertical}
+.lab{display:block;font-weight:700;font-size:13.5px;margin:10px 0 4px;color:#1b2a4a}.mut{color:#64748b;font-size:13px}.stuck{background:#fff7e6;border-radius:8px;padding:10px 12px;margin:0}
+.pill{display:inline-block;border:1px solid #e5e7eb;border-radius:999px;padding:1px 9px;font-size:12.5px;background:#fff}.pill.ok{background:#eaf6ee;border-color:#9fd0b0;color:#1f6b3f}
+.sync{font-size:12px;color:#2f7d4f;margin-left:auto}.sync.bad{color:#b4542d}
+.news{display:flex;flex-direction:column;gap:4px;font-size:13px}.news a{color:#1b2a4a}
+.lecs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}.lec{text-align:left;font:inherit;border:1.5px solid #e2e8f0;background:#fff;border-radius:10px;padding:9px 11px;cursor:pointer;display:flex;flex-direction:column;gap:2px}.lec b{font-size:14px;color:#1b2a4a}.lec .ld{font-size:12px;color:#64748b}.lec .lw{font-size:12px;color:#475569}.lec.rec{border-color:#e3c98f;background:#fffbf0}.lec.on{border:2.5px solid #b4542d;background:#fff7f2}
+.qbox{margin-top:10px;border-top:1px dashed #e5e0d4;padding-top:6px}
+.help{margin:8px 0 2px;font-size:13px}.help summary{cursor:pointer;color:#b4542d;font-weight:700}.help ul{margin:4px 0 0 18px;padding:0}
+.crit{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;margin-bottom:10px}.crit span{border:1px solid #e5e7eb;border-radius:999px;padding:2px 9px}.crit span.ok{background:#eaf6ee;border-color:#9fd0b0;color:#1f6b3f}
+.btn{font:inherit;border:0;border-radius:8px;padding:9px 14px;font-weight:800;cursor:pointer;background:#e2e8f0}.btn.pri{background:#1b2a4a;color:#fff}.btn[disabled]{opacity:.45;cursor:not-allowed}
+.bt{border-collapse:collapse;width:100%;font-size:13px}.bt th,.bt td{border-top:1px solid #eee;padding:6px;text-align:left;vertical-align:top}
+#printArea{display:none}
+@media print{body{background:#fff}.top,#main,.csk-ov{display:none!important}#printArea{display:block}.pp{font-size:11pt;line-height:1.6}.pph{font-weight:800;font-size:13pt;border-bottom:2px solid #1b2a4a;padding-bottom:4pt;margin-bottom:8pt}.pt{border-collapse:collapse;width:100%;margin-bottom:8pt}.pt th,.pt td{border:1px solid #999;padding:3pt 6pt;text-align:left}.pt th{background:#eee;width:16%}h3{font-size:12pt;margin:10pt 0 4pt}.sent{border-left:3pt solid #1b2a4a;padding-left:8pt}.pf{font-size:9pt;color:#555;margin-top:14pt}@page{size:A4;margin:16mm}}
+@media(max-width:600px){.hero h1{font-size:17px}.card{padding:12px}}</style></head><body><div class="top"><b>📡 경영정보학개론 · 데이터 위크 연계 카드</b><a href="index.html">← 강좌 가이드</a></div><div id="main"></div><div id="printArea"></div><script>window.DW_COURSE="mis";window.DW_DATA={"MIS": {"teams": [{"k": "teamE", "n": "아진사랑정원은혜", "tp": "ai", "m": ["조은혜", "장정원", "김아진", "정사랑"], "sq": "예측형 AI는 기업의 발주와 재고 관리를 어떻게 돕고, 어떤 경우에 사람의 확인이 필요한가?"}, {"k": "jo4", "n": "4팀", "tp": "trend", "m": ["고창완", "최호영", "전동욱", "김지성", "박민성"], "sq": "[선택 기술]은 [업종]의 [업무] 처리 시간과 비용을 어떻게 바꾸며, 도입을 어렵게 하는 조건은 무엇인가?"}, {"k": "jo6", "n": "킥오프", "tp": "big", "m": ["김동의", "이지율", "류정", "이재혁", "백승윤", "이종현", "유주혁"], "sq": "빅데이터 분석은 기업의 고객 이해와 의사결정을 어떻게 돕고, 데이터 품질과 개인정보 문제는 어떻게 다뤄야 하는가?"}, {"k": "won", "n": "5팀WON", "tp": "ai", "m": ["한서진", "정지한", "정현준", "강은호", "한지우"], "sq": "생성형 AI는 고객 문의 답변 작성을 어떻게 돕고, 기업은 잘못된 답변을 어떻게 확인해야 하는가?"}, {"k": "good", "n": "잘해보자는 팀", "tp": "db", "m": ["박제우", "박준석", "장세빈", "김동건"], "sq": "관리자 계정이 탈취되었을 때 DB 유출을 줄이려면, 접근 권한과 기록을 어떻게 관리해야 하는가?"}, {"k": "cond", "n": "컨디션난조", "tp": "ai", "m": ["신시아", "이지우", "박세빈", "김선유", "손채린"], "sq": "RPA와 AI 에이전트는 업무 처리 시간과 비용을 어떻게 바꾸며, 어떤 일은 사람이 확인해야 하는가?"}, {"k": "teamK", "n": "내현태윤현수정희", "tp": "sec", "m": ["김현수", "곽태윤", "권내현", "이정희"], "sq": "기업 · 기관은 문서 유출과 위변조를 줄이기 위해 접근 통제 · 디지털서명 · 워터마크를 어떻게 조합해야 하는가?"}, {"k": "t6", "n": "6팀(해드립니다)", "tp": "dx", "m": ["김아현", "이경빈", "이시우"], "sq": "한 업무의 디지털 전환은 처리 시간을 어떻게 바꾸며, 장애 때 업무 중단을 줄이려면 무엇을 준비해야 하는가?"}], "tpn": {"ai": "인공지능과 자동화", "trend": "새로운 트렌드 기술", "big": "빅데이터", "db": "데이터베이스 보안", "sec": "정보보안", "dx": "디지털 전환"}, "ch": [{"n": "Ⅰ", "t": "문제 제기와 연구 설계"}, {"n": "Ⅱ", "t": "이론적 배경"}, {"n": "Ⅲ", "t": "가치 창출 구조 분석"}, {"n": "Ⅳ", "t": "사례 분석과 비교"}, {"n": "Ⅴ", "t": "산업 현황과 도입 장벽"}, {"n": "Ⅵ", "t": "성과 종합과 이해관계자 영향"}, {"n": "Ⅶ", "t": "향후 전망"}, {"n": "Ⅷ", "t": "결론 및 제언"}]}};</script><script>/* 확인 스킬(CSK) — 학생이 먼저 쓴 글을 AI에게 점검받는 요청문. 완성본은 쓰지 않게 함. 과목마다 CSK_DATA로 설정 */
+(function(){
+if(window.CSK)return;
+var D=null,cur='',ctxFn=null;
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function css(){if(document.getElementById('csk-css'))return;var st=document.createElement('style');st.id='csk-css';st.textContent=
+'.csk-ov{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:2147483000;display:none;align-items:flex-start;justify-content:center;padding:18px 10px;overflow:auto}'+
+'.csk-box{background:#fff;color:#1e293b;max-width:860px;width:100%;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.3);font-size:14px;line-height:1.6}'+
+'.csk-top{display:flex;gap:8px;align-items:center;padding:12px 16px;background:#1b2a4a;color:#fff;border-radius:14px 14px 0 0;position:sticky;top:0}.csk-top b{font-size:16px}.csk-top span{font-size:12px;color:#cbd5e1;flex:1}'+
+'.csk-x{background:#fff;color:#1b2a4a;border:0;border-radius:8px;padding:5px 10px;font-weight:700;cursor:pointer}'+
+'.csk-in{padding:14px 16px}.csk-map{width:100%;border-collapse:collapse;font-size:13px;margin:4px 0 12px}.csk-map th,.csk-map td{border-top:1px solid #e5e7eb;padding:6px 8px;text-align:left;vertical-align:top}.csk-map tr:first-child th{background:#f1f5f9}'+
+'.csk-chip{display:inline-block;margin:2px 4px 2px 0;border:1.5px solid #b98a3d;background:#fff8ea;color:#1b2a4a;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}.csk-chip.on{background:#b98a3d;color:#fff}'+
+'.csk-det{border:2px solid #b98a3d;border-radius:12px;padding:12px 14px;margin:6px 0 12px;background:#fffdf7}.csk-det h4{margin:0 0 4px;font-size:16px;color:#1b2a4a}'+
+'.csk-det textarea{width:100%;min-height:120px;border:1.5px solid #cbd5e1;border-radius:8px;padding:8px;font:inherit;font-size:13.5px;box-sizing:border-box}'+
+'.csk-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.csk-btn{border:0;background:#1b2a4a;color:#fff;border-radius:8px;padding:8px 14px;font-weight:800;cursor:pointer;font-family:inherit}.csk-btn[disabled]{background:#94a3b8;cursor:not-allowed}'+
+'.csk-pre{white-space:pre-wrap;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px;font-size:12.5px;max-height:240px;overflow:auto}'+
+'.csk-warn{color:#b4542d;font-weight:700}.csk-mut{color:#64748b;font-size:12.5px}.csk-after{background:#eef6f0;border-radius:8px;padding:8px 12px;font-size:13px;margin-top:8px}'+
+'.csk-stepchips{margin:6px 0 2px;font-size:12.5px;color:#475569}.csk-stepchips b{color:#b98a3d;margin-right:4px}'+
+'@media(max-width:600px){.csk-ov{padding:0}.csk-box{border-radius:0}.csk-top{border-radius:0}.csk-map{font-size:12px}}@media print{.csk-ov{display:none!important}}';
+document.head.appendChild(st)}
+function find(id){for(var i=0;i<D.skills.length;i++)if(D.skills[i].id===id)return D.skills[i];return null}
+function ov(){var o=document.getElementById('csk-ov');if(o)return o;css();o=document.createElement('div');o.id='csk-ov';o.className='csk-ov';o.setAttribute('role','dialog');o.setAttribute('aria-label','확인 스킬');
+ o.innerHTML='<div class="csk-box"><div class="csk-top"><b>🧰 확인 스킬</b><span>먼저 쓰고 → AI에게 점검만 받기 · 완성본은 받지 않습니다</span><button type="button" class="csk-x">✕ 닫기</button></div><div class="csk-in" id="csk-in"></div></div>';
+ document.body.appendChild(o);o.querySelector('.csk-x').onclick=function(){o.style.display='none'};o.addEventListener('click',function(e){if(e.target===o)o.style.display='none'});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')o.style.display='none'});return o}
+function prompt(s,mine){var ctx='';try{ctx=ctxFn?ctxFn():''}catch(e){}
+ return '너는 대학교 1학년 「'+D.course+'」 팀 보고서를 점검하는 조교야. 아래 [우리가 쓴 것]을 「'+s.name+'」 관점에서 점검해 줘.\n\n'+
+ (ctx?'[우리 팀 정보]\n'+ctx+'\n\n':'')+
+ '[우리가 쓴 것]\n'+mine+'\n\n[점검할 것]\n'+s.ask.map(function(a,i){return(i+1)+'. '+a}).join('\n')+'\n\n'+
+ '[지킬 것]\n1. 대신 써 주지 마. 고친 완성 문장 · 완성 문단을 쓰지 말고, 「빠진 것 · 약한 것 · 고칠 방향」만 짧은 목록으로.\n2. 숫자 · 통계 · 회사 사례 · 법 조문을 지어내지 마. 모르면 [확인 필요]와 확인할 곳(기관 · 자료 이름)만.\n3. 마지막에 우리 팀이 스스로 답해야 할 질문 3개.\n4. 1학년이 읽을 수 있는 쉬운 말로.'}
+function draw(){var box=document.getElementById('csk-in');if(!box)return;var s=find(cur),h='';
+ if(s){h+='<div class="csk-det"><h4>'+esc(s.name)+'</h4><div class="csk-mut">언제: '+esc(s.when)+'</div><p style="margin:6px 0"><b>먼저 붙여 넣을 것:</b> '+esc(s.paste)+'</p>'+
+  '<textarea id="csk-mine" placeholder="우리가 직접 쓴 글을 붙여 넣으세요 ('+D.min+'자 이상). 이름 · 학번 · 전화 · 이메일은 빼고."></textarea>'+
+  '<div class="csk-row"><button type="button" class="csk-btn" id="csk-copy" disabled>요청문 복사</button><span class="csk-mut" id="csk-msg">'+D.min+'자 이상 쓰면 복사됩니다.</span></div>'+
+  '<pre class="csk-pre" id="csk-pre" style="display:none"></pre>'+
+  '<div class="csk-after"><b>AI 답을 받은 뒤</b> ① 맞는지 원문 · 교재로 확인한 것만 고치기 ② 고친 곳은 '+esc(D.after||'보고서 부록 「AI 사용 · 검증 기록」 표')+'에 한 줄(쓴 곳 · 질문 · 받은 답 · 원문 대조 · 고친 것) ③ 질문 3개는 팀에서 답하기</div></div>'}
+ else h+='<p class="csk-mut" style="margin-top:0">아래에서 지금 단계의 스킬을 누르세요.</p>';
+ h+='<h4 style="margin:6px 0">어떤 국면에서 어떤 스킬로 확인하나</h4><div style="overflow-x:auto"><table class="csk-map"><tr><th>국면</th><th>막히는 지점</th><th>확인 스킬</th></tr>'+
+  D.map.map(function(r){return'<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td><td>'+r[2].map(function(id){var x=find(id);return x?'<button type="button" class="csk-chip'+(id===cur?' on':'')+'" data-csk="'+id+'">'+esc(x.name)+'</button>':''}).join('')+'</td></tr>'}).join('')+'</table></div>';
+ box.innerHTML=h;
+ [].forEach.call(box.querySelectorAll('[data-csk]'),function(b){b.onclick=function(){cur=b.dataset.csk;draw();box.scrollTop=0;var o=document.getElementById('csk-ov');if(o)o.scrollTop=0}});
+ var ta=document.getElementById('csk-mine');if(ta){var cb=document.getElementById('csk-copy'),msg=document.getElementById('csk-msg'),pre=document.getElementById('csk-pre');
+  ta.oninput=function(){var n=ta.value.replace(/\s/g,'').length;cb.disabled=n<D.min;msg.textContent=n<D.min?('지금 '+n+'자 · '+D.min+'자 이상 쓰면 복사됩니다.'):'복사할 수 있습니다.';
+   if(/\d{2,3}-\d{3,4}-\d{4}|@[\w-]+\.\w|20\d{6}/.test(ta.value)){msg.innerHTML='<span class="csk-warn">전화 · 이메일 · 학번처럼 보이는 것이 있습니다 — 빼고 복사하세요.</span>';cb.disabled=true}
+   if(!cb.disabled){pre.style.display='block';pre.textContent=prompt(s,ta.value.trim())}else pre.style.display='none'};
+  cb.onclick=function(){var t=pre.textContent;var ok=function(){msg.innerHTML='<b>복사했습니다.</b> Claude · ChatGPT · Gemini 어디에 붙여도 됩니다. 답은 점검 의견일 뿐 — 확인한 것만 고치기.'};
+   var fb=function(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')?ok():msg.textContent='복사가 막혔습니다 — 아래 글을 길게 눌러 직접 복사하세요.'}catch(e){msg.textContent='복사가 막혔습니다 — 아래 글을 직접 복사하세요.'}a.remove()};
+   try{if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,fb);else fb()}catch(e){fb()}}}}
+window.CSK={
+ init:function(data,fn){D=data;ctxFn=fn||null;try{css()}catch(e){}},
+ open:function(id){if(!D)return;cur=id||'';var o=ov();o.style.display='flex';draw();o.scrollTop=0},
+ chips:function(ids,label){if(!D)return'';return'<div class="csk-stepchips"><b>🧰 '+esc(label||'이 단계 확인 스킬')+'</b>'+ids.map(function(id){var x=find(id);return x?'<button type="button" class="csk-chip" onclick="CSK.open(\''+id+'\')">'+esc(x.name)+'</button>':''}).join('')+'</div>'},
+ css:css
+};
+})();
+</script><script>(function(){
+var C=window.DW_COURSE||'mis',DATA=window.DW_DATA,CRS=C==='mis'?DATA.MIS:DATA.HRM;
+var URL_='https://script.google.com/macros/s/AKfycbxtSZUz1V81-N0-DUjKk-FQL-R1aNBBAmVTucZLfWcVSUcVA4nfDKG91nat5GczAZki/exec',KEY_='capec-2026-2',PFX='dw1201:'+C+':';
+var offline=/^(file:|blob:|about:)/.test(location.protocol)||/claude\.ai|claudeusercontent|googleusercontent/.test(location.hostname);
+var CNAME=C==='mis'?'경영정보학개론':'인적자원관리';
+// 강연 — 행사 보도자료(2026-11-25)에 나온 제목만. 내용은 지어내지 않음
+var LEC=[
+ {id:'k1',d:'12/1',s:'기조강연',who:'김대식 (KAIST 교수)',t:'데이터는 인간을 이해할 수 있는가: 뇌과학과 기계 지능의 미래',kw:'기계 지능 · 인간 이해'},
+ {id:'f1',d:'12/1',s:'세션1 미래',who:'송민석 (포스텍 교수)',t:'데이터에서 혁신으로: AI와 디지털 전환의 현재와 미래',kw:'디지털 전환 · AI'},
+ {id:'f2',d:'12/1',s:'세션1 미래',who:'김수민 (태재대학교 교수)',t:'AI션십: 살아남는 AI Product의 비밀',kw:'AI 제품 · 사용자 가치'},
+ {id:'f3',d:'12/1',s:'세션1 미래',who:'서호성 (행정안전부 서기관)',t:'AI 에이전트 시대의 지역 혁신',kw:'AI 에이전트 · 공공데이터'},
+ {id:'b1',d:'12/1',s:'세션2 비즈니스',who:'쿠시먼앤웨이크필드 · 그라운드케이 · 플리토 실무 전문가',t:'데이터 기업 혁신의 실전 전략 (강연별 제목은 행사 안내 확인)',kw:'데이터 비즈니스'},
+ {id:'k2',d:'12/2',s:'기조강연',who:'김덕진 (IT커뮤니케이션연구소장)',t:'데이터가 일하는 시대, 에이전트와 피지컬 AI로 읽는 IT 트렌드',kw:'AI 에이전트 · 피지컬 AI'},
+ {id:'p1',d:'12/2',s:'세션3 공공·인프라',who:'42마루 · SKT · 기술보증기금 전문가',t:'생성형 AI 시대의 DX·AX 전략과 데이터 거버넌스',kw:'DX·AX · 데이터 거버넌스'},
+ {id:'m1',d:'12/2',s:'세션4 해양·물류',who:'부산항만공사 · 한국조선해양IT학회 · 한국해양과학기술원',t:'해양 데이터 거버넌스 · 피지컬 AI 기반 부산항 · 해양데이터스페이스',kw:'물류 · 피지컬 AI'}];
+var REC=C==='mis'?{ai:['f3','f2'],trend:['k1','f3'],big:['f1','b1'],db:['f3','f1'],sec:['f3','f1'],dx:['f1','f3']}:{t1:['f2','b1'],t2:['f1','f2'],t3:['f3','f1'],t4:['f2','b1'],t5:['f3','f1'],t6:['b1','f2'],t7:['f1','f2']};
+var CHSUG=C==='mis'?'Ⅱ장 「발전」 절 · Ⅴ장 산업 현황 · Ⅶ장 향후 전망':'Ⅱ장 3절 「더 필요해지는 인재」 · Ⅳ장 직무분석 · Ⅵ장 교육훈련 · Ⅹ장 경력개발';
+var QT=C==='mis'?[['개념','「(강연 핵심어)는 정확히 무엇이고, 우리 주제와 무엇이 다른가?」'],['사례','「어느 기업 · 기관이 (핵심어)를 어디에 써서 무엇이 바뀌었나?」'],['조건 · 위험','「도입이 실패하거나 위험해지는 조건은 무엇인가?」']]
+ :[['일의 변화','「(우리 기업) (기준 직무)의 어떤 과업이 AI · 데이터로 바뀌나?」'],['역량','「그래서 신입에게 더 필요한 지식 · 기술 · 능력(KSAO)은?」'],['HR 대응','「채용 · 교육 · 평가 중 무엇을 바꿔야 하나?」']];
+var SRC=C==='mis'?'행사 보도자료(① 링크) · 과학기술정보통신부 · 한국지능정보사회진흥원(NIA) · 한국인터넷진흥원(KISA) · 소프트웨어정책연구소(SPRi) · 기업 공식 발표':'행사 보도자료(① 링크) · 고용노동부 · 한국고용정보원(고용24 직업정보) · 우리 기업 채용 페이지 · 사업보고서(DART) · 기업 공식 발표';
+var NEWS=[['부산시, BUSAN DATA WEEK 2026 개최 — 세션별 연사 (브릿지경제, 2026.11.25)','https://www.viva100.com/article/20261125500616'],['부산시 데이터 위크 2026 개최 (로컬세계, 2026.11.26)','https://localsegye.co.kr/news/view/1065609469477195'],['해양 · 물류부터 공공서비스까지 (아시아경제, 2026.11.25)','https://view.asiae.co.kr/article/2026112509520207213'],['Busan Data Week Opens Dec. 1 (Seoul Economic Daily, 2026.11.25)','https://en.sedaily.com/society/2026/11/25/busan-data-week-opens-dec-1-to-explore-ai-in-industry']];
+var $=function(i){return document.getElementById(i)};function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+var team=null,me='',F={},dirty={},seq=0;
+function T(){return team}
+function key(f){return 'n_'+me+'_'+f}
+function g(f){var o=F[key(f)];return o&&o.v!=null?o.v:''}
+function put(f,v){F[key(f)]={v:v,by:me,at:Date.now()};dirty[key(f)]=1;ls('dw-'+C+'-'+team.k,JSON.stringify(F));ls('dw-dirty-'+C+'-'+team.k,JSON.stringify(dirty));clearTimeout(put._t);put._t=setTimeout(flush,800);check()}
+function flush(){if(offline||!team)return;var ks=Object.keys(dirty);if(!ks.length)return;var sent={};ks.forEach(function(k){sent[k]=F[k]&&F[k].at});
+ fetch(URL_,{method:'POST',body:JSON.stringify({key:KEY_,team:PFX+team.k,items:ks.map(function(k){return{k:k,v:F[k]}})})}).then(function(r){return r.json()}).then(function(j){if(!j||!j.ok)throw 0;Object.keys(sent).forEach(function(k){if(F[k]&&F[k].at===sent[k])delete dirty[k]});ls('dw-dirty-'+C+'-'+team.k,JSON.stringify(dirty));sync('● 서버 저장됨 '+new Date().toTimeString().slice(0,5))}).catch(function(){sync('연결 끊김 — 이 기기에 저장 중 · 다시 보내는 중',1)})}
+function parse(v){if(v&&typeof v==='object')return v;try{var o=JSON.parse(v);if(o&&typeof o==='object'&&'v' in o)return o}catch(e){}return{v:v}}
+function pull(){if(offline||!team)return;var tk=team.k;fetch(URL_+'?key='+KEY_+'&op=pull&team='+encodeURIComponent(PFX+tk)+'&since='+seq+'&t='+Date.now()).then(function(r){return r.json()}).then(function(j){if(!team||team.k!==tk||!j||!j.f)return;Object.keys(j.f).forEach(function(k){var o=parse(j.f[k]);if(!dirty[k]&&(!F[k]||(o.at||0)>=(F[k].at||0)))F[k]=o});seq=j.seq||seq;flush()}).catch(function(){})}
+function sync(t,bad){var s=$('sync');if(s){s.textContent=offline?'이 기기에만 저장 (배포 주소에서 열면 서버 저장)':t;s.className='sync'+(bad||offline?' bad':'')}}
+function recOf(){var r=C==='mis'?REC[team.tp]:REC[team.k];return r||[]}
+function fld(f,ph,rows,lab){var h=(lab?'<label class="lab">'+lab+'</label>':'')+(rows?'<textarea data-f="'+f+'" rows="'+rows+'" placeholder="'+esc(ph)+'">'+esc(g(f))+'</textarea>':'<input data-f="'+f+'" placeholder="'+esc(ph)+'" value="'+esc(g(f))+'">');return h}
+function help(arr){return'<details class="help"><summary>막히면</summary><ul>'+arr.map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul></details>'}
+function crit(){var q=[1,2,3].filter(function(i){return g('q'+i).replace(/\s/g,'').length>=10}).length;
+ return[['강연 고르기',!!g('lec')],['질문 3개 (각 10자 이상)',q===3],['근거 1개 — 출처(기관 · 자료명 · 연도)',g('s1src').trim().length>=6&&g('s1sum').replace(/\s/g,'').length>=20],['보고서 장 고르기',!!g('ch')],['넣을 문장 초안 (40자 이상 · 출처 괄호)',g('sent').replace(/\s/g,'').length>=40&&/\(.+\)/.test(g('sent'))]]}
+function check(){var c=crit(),n=c.filter(function(x){return x[1]}).length,b=$('crit');if(b)b.innerHTML='<b>완료 기준 '+n+'/'+c.length+'</b>'+c.map(function(x){return'<span class="'+(x[1]?'ok':'')+'">'+(x[1]?'✓ ':'○ ')+esc(x[0])+'</span>'}).join('');
+ var done=n===c.length;if(team&&me&&(g('done')==='1')!==done){F[key('done')]={v:done?'1':'',by:me,at:Date.now()};dirty[key('done')]=1;ls('dw-'+C+'-'+team.k,JSON.stringify(F));clearTimeout(put._t);put._t=setTimeout(flush,600)}
+ var p=$('pdfBtn');if(p)p.disabled=!done}
+function render(){var m=$('main'),h='';
+ h+='<section class="card hero"><div class="tag">📡 BUSAN DATA WEEK 2026 연계 · '+CNAME+'</div><h1>12/1(화) 행사에 가지 않은 학생 — <span>강연을 우리 보고서 근거로 잇기</span></h1>'+
+  '<p class="lead"><b>오늘 끝나면 남는 것: 「강연 → 우리 보고서 연결 카드」 1장 (PDF → DOOR = 출석).</b> 강의실에서 50분 — 교수님은 현장 인솔 중이라 이 화면 안내대로 진행합니다. 수업 밖 과제는 없습니다.</p>'+
+  '<div class="flow"><span>① 행사 보기 5분</span><i>→</i><span>② 강연 고르기 · 질문 3개 10분</span><i>→</i><span>③ 근거 찾기 15분</span><i>→</i><span>④ 보고서 연결 카드 15분</span><i>→</i><span>⑤ PDF · DOOR 5분</span></div></section>';
+ h+='<section class="card"><h2>0. 팀 · 이름</h2><div class="row"><select id="tsel"><option value="">우리 팀 고르기</option>'+CRS.teams.map(function(t){return'<option value="'+t.k+'"'+(team&&team.k===t.k?' selected':'')+'>'+esc(t.n)+'</option>'}).join('')+'</select>'+
+  (team?'<select id="msel"><option value="">내 이름</option>'+team.m.concat(['__other']).map(function(x){return x==='__other'?'<option value="__other">명단에 없음 — 직접 쓰기</option>':'<option'+(x===me?' selected':'')+'>'+esc(x)+'</option>'}).join('')+'</select>'+(me&&team.m.indexOf(me)<0?'<span class="pill">'+esc(me)+'</span>':''):'')+'<span id="sync" class="sync"></span></div>'+
+  (team?'<p class="mut">'+(C==='mis'?'우리 보고서 주제: <b>'+esc(CRS.tpn[team.tp]||'')+'</b> · 연구 질문(잠정): '+esc(team.sq||''):'우리 기업 · 직무: <b>'+esc(team.co)+' · '+esc(team.job)+'</b>')+'</p>':'')+'</section>';
+ if(!team||!me){m.innerHTML=h+'<section class="card"><p class="stuck">팀과 이름을 고르면 시작합니다. 행사에 간 학생은 이 카드를 쓰지 않습니다.</p></section>'+boardHtml();wire();loadBoard();return}
+ var rec=recOf();
+ h+='<section class="card"><h2>① 행사 한눈에 <small>5분</small></h2><p>「<b>Data Changes Everything, Starting from Busan</b>」 · 12/1(화)~12/2(수) · 벡스코 제2전시장 4B홀 · 기조강연 2개 + 4개 분야 강연 12개. 일부 강연은 유튜브로 생중계됩니다 — 수업 시간에 하는 강연이 있으면 강의실 화면이나 각자 휴대폰(이어폰)으로 봐도 됩니다. 못 봐도 활동은 그대로입니다.</p>'+
+  '<p class="mut">아래 강연 제목과 연사는 행사 보도자료를 옮긴 기사(아래 링크)에 나온 것입니다. ★는 오늘(12/1) 강연에만 붙입니다. <b>강연 내용은 아직 모르는 상태</b>이니, 제목에서 질문을 만들고 근거는 직접 찾습니다.</p>'+
+  '<div class="news">'+NEWS.map(function(n){return'<a href="'+n[1]+'" target="_blank" rel="noopener">'+esc(n[0])+' ↗</a>'}).join('')+'</div></section>';
+ h+='<section class="card"><h2>② 강연 고르기 · 질문 3개 <small>10분</small></h2><p class="mut">★ = 우리 '+(C==='mis'?'보고서 주제':'기업 · 직무')+'와 가까운 강연. 다른 것을 골라도 됩니다.</p><div class="lecs">'+
+  LEC.map(function(l){var on=g('lec')===l.id,r=rec.indexOf(l.id)>=0&&l.d==='12/1';return'<button type="button" class="lec'+(on?' on':'')+(r?' rec':'')+'" data-lec="'+l.id+'"><span class="ld">'+(l.d==='12/2'?'12/2 둘째 날 · 수업 중 생중계 없음':l.d)+' · '+esc(l.s)+(r?' · ★':'')+'</span><b>'+esc(l.t)+'</b><span class="lw">'+esc(l.who)+'</span></button>'}).join('')+'</div>';
+ var L=LEC.filter(function(l){return l.id===g('lec')})[0];
+ if(L){h+='<div class="qbox"><p><b>「'+esc(L.t)+'」</b>가 우리 '+(C==='mis'?'보고서 질문':'기업 · 직무')+'에 답한다면? 핵심어 <span class="pill">'+esc(L.kw)+'</span>을 넣어 질문 3개.</p>'+
+   QT.map(function(q,i){return fld('q'+(i+1),q[1],2,(i+1)+'. '+q[0])}).join('')+help(['질문이 안 나오면: 위 틀에서 괄호만 우리 것으로 바꾸기','「~란 무엇인가?」 하나만 반복하지 않기 — 개념 · 사례 · 조건을 하나씩','답을 이미 알 것 같은 질문보다, 보고서에 근거가 비어 있는 곳을 묻기'])+CSK.chips(['q'])+'</div>'}
+ h+='</section>';
+ h+='<section class="card"><h2>③ 근거 찾기 <small>15분</small></h2><p>질문 하나에 답하는 <b>근거 1개</b>를 찾아 <b>내 말로</b> 요약합니다. 찾을 곳: '+esc(SRC)+'</p>'+
+  fld('s1q','몇 번 질문에 답하나 (예: 2번)',0,'답하는 질문')+fld('s1src','기관 · 자료명 · 연도 · 주소 (예: 한국지능정보사회진흥원, ○○ 보고서, 2026)',0,'출처')+fld('s1sum','내 말로 2문장 — 원문을 그대로 옮기지 않기',3,'요약')+
+  fld('live','생중계를 봤다면 들은 핵심 한 줄 (선택)',0,'생중계 메모 (선택)')+
+  help(['자료가 안 나오면: 강연 핵심어 + 「보고서」 「현황」 「사례」로 검색 → 기관 누리집 자료 먼저','블로그 · 요약 사이트만 있으면 그 글이 인용한 원 자료(기관 · 기업 발표)를 찾아가기','숫자는 기관 · 연도와 함께. 못 찾으면 [확인 필요]로 두고 출처 후보만 적기'])+CSK.chips(['src'])+'</section>';
+ h+='<section class="card"><h2>④ 보고서 연결 카드 <small>15분</small></h2><p class="mut">들어가기 좋은 곳: '+esc(CHSUG)+'</p>'+
+  '<label class="lab">우리 보고서의 어느 장</label><select data-f="ch"><option value="">장 고르기</option>'+CRS.ch.map(function(c){var v=c.n+'. '+c.t;return'<option'+(g('ch')===v?' selected':'')+'>'+esc(v)+'</option>'}).join('')+'</select>'+
+  fld('sec','절 · 위치 (예: 2절 끝, 그림 Ⅱ-2 아래)',0,'절 · 위치')+fld('sent','「(내 말로 쓴 근거 문장)(출처, 연도). 이는 우리 보고서의 (주장)을 (뒷받침 / 반박)한다.」',4,'넣을 문장 초안 — 출처 괄호 필수')+
+  fld('todo','아직 확인할 것 · 담당 팀원에게 전할 말 (선택)',2,'남길 말 (선택)')+
+  help(['첫 문장 틀: 「(기관, 연도)에 따르면 (내 말로 사실). 이는 우리 '+(C==='mis'?'주제':'직무')+'에서 (무엇)을 뜻한다.」','강연 제목만으로 주장하지 않기 — 근거는 ③에서 찾은 자료','그 장 담당이 따로 있으면 「남길 말」에 써 두면 다음 수업에 전달하기 쉽습니다'])+CSK.chips(['link','src'])+'</section>';
+ h+='<section class="card"><h2>⑤ 확인 · 제출 <small>5분</small></h2><div class="crit" id="crit"></div><div class="row"><button type="button" class="btn pri" id="pdfBtn" disabled>📄 카드 PDF로 저장 (인쇄 → PDF)</button><span class="mut">저장한 PDF를 DOOR 「12/1 데이터 위크 연계」에 올리면 출석으로 인정됩니다.</span></div><p class="mut">완료 기준은 형식 점검입니다. 이 문장을 최종보고서에 넣기 전에는 그 장 담당과 출처 원문을 다시 확인하세요.</p></section>';
+ m.innerHTML=h+boardHtml();wire();check();sync(offline?'':'● 서버 연결');loadBoard()}
+function boardHtml(){return'<section class="card"><h2>📊 강의실 현황 <small>카드 완료 ✓</small></h2><div id="board" class="mut">불러오는 중…</div></section>'}
+function loadBoard(){var b=$('board');if(!b)return;if(offline){b.textContent='배포 주소에서 열면 팀별 현황이 보입니다.';return}var out={},left=CRS.teams.length;
+ CRS.teams.forEach(function(t){fetch(URL_+'?key='+KEY_+'&op=pull&team='+encodeURIComponent(PFX+t.k)+'&since=0&t='+Date.now()).then(function(r){return r.json()}).then(function(j){var nm={};Object.keys((j&&j.f)||{}).forEach(function(k){var mm=k.match(/^n_(.+)_(\w+)$/);if(!mm)return;nm[mm[1]]=nm[mm[1]]||false;if(mm[2]==='done'&&parse(j.f[k]).v==='1')nm[mm[1]]=true});out[t.k]=nm}).catch(function(){out[t.k]=null}).then(function(){if(--left===0)draw()})});
+ function draw(){var b=$('board');if(!b)return;var all=0,dn=0;b.innerHTML='<table class="bt"><tr><th>팀</th><th>쓰는 중 · 완료</th></tr>'+CRS.teams.map(function(t){var o=out[t.k]||{},ks=Object.keys(o);all+=ks.length;dn+=ks.filter(function(k){return o[k]}).length;return'<tr><td><b>'+esc(t.n)+'</b></td><td>'+(ks.length?ks.map(function(k){return'<span class="pill'+(o[k]?' ok':'')+'">'+(o[k]?'✓ ':'… ')+esc(k)+'</span>'}).join(' '):'<span class="mut">—</span>')+'</td></tr>'}).join('')+'</table><p class="mut">완료 '+dn+' / 쓰는 중 '+all+' · 30초마다 새로 고침</p>'}}
+function wire(){var ts=$('tsel');if(ts)ts.onchange=function(){pick(ts.value)};var ms=$('msel');if(ms)ms.onchange=function(){var v=ms.value;if(v==='__other'){v=(prompt('이름을 쓰세요 (명단에 없는 경우)')||'').trim()}me=v;ls('dw-me-'+C+'-'+team.k,me);render()};
+ [].forEach.call(document.querySelectorAll('[data-f]'),function(n){var ev=n.tagName==='SELECT'?'change':'input';n.addEventListener(ev,function(){put(n.dataset.f,n.value)})});
+ [].forEach.call(document.querySelectorAll('[data-lec]'),function(b){b.onclick=function(){put('lec',b.dataset.lec);render();var q=document.querySelector('.qbox');if(q)q.scrollIntoView({block:'center'})}});
+ var p=$('pdfBtn');if(p)p.onclick=pdf}
+function pick(k){team=null;CRS.teams.forEach(function(t){if(t.k===k)team=t});ls('dw-team-'+C,k||'');F={};dirty={};seq=0;me='';
+ if(team){try{F=JSON.parse(ls('dw-'+C+'-'+team.k)||'{}')||{}}catch(e){F={}}try{dirty=JSON.parse(ls('dw-dirty-'+C+'-'+team.k)||'{}')||{}}catch(e){dirty={}}me=ls('dw-me-'+C+'-'+team.k)||''}render();pull()}
+function pdf(){var L=LEC.filter(function(l){return l.id===g('lec')})[0]||{};var d=new Date();
+ var H='<div class="pp"><div class="pph">'+CNAME+' · BUSAN DATA WEEK 2026 연계 활동 (12/1 화) — 강연 → 우리 보고서 연결 카드</div><table class="pt"><tr><th>팀</th><td>'+esc(team.n)+'</td><th>이름</th><td>'+esc(me)+'</td></tr><tr><th>'+(C==='mis'?'보고서 주제':'기업 · 직무')+'</th><td colspan="3">'+esc(C==='mis'?(CRS.tpn[team.tp]||''):team.co+' · '+team.job)+'</td></tr><tr><th>작성</th><td colspan="3">'+d.getFullYear()+'. '+(d.getMonth()+1)+'. '+d.getDate()+'. '+d.toTimeString().slice(0,5)+'</td></tr></table>'+
+  '<h3>1. 고른 강연</h3><p>'+esc((L.d||'')+' '+(L.s||'')+' · '+(L.who||''))+'<br><b>「'+esc(L.t||'')+'」</b></p>'+
+  '<h3>2. 질문 3개</h3><ol>'+[1,2,3].map(function(i){return'<li><b>'+QT[i-1][0]+'</b> — '+esc(g('q'+i))+'</li>'}).join('')+'</ol>'+
+  '<h3>3. 근거</h3><p><b>답하는 질문</b> '+esc(g('s1q'))+'<br><b>출처</b> '+esc(g('s1src'))+'</p><p>'+esc(g('s1sum'))+'</p>'+(g('live')?'<p><b>생중계 메모</b> '+esc(g('live'))+'</p>':'')+
+  '<h3>4. 보고서 연결</h3><p><b>'+esc(g('ch'))+'</b> · '+esc(g('sec'))+'</p><p class="sent">'+esc(g('sent'))+'</p>'+(g('todo')?'<p><b>남길 말</b> '+esc(g('todo'))+'</p>':'')+
+  '<p class="pf">강연 제목 · 연사 출처: 행사 보도자료를 옮긴 기사(브릿지경제 · 아시아경제 · 로컬세계, 2026.11.25~26) · 이 카드는 출석 인정용이며 내용은 최종보고서 근거 후보입니다.</p></div>';
+ var pa=$('printArea');pa.innerHTML=H;var ot=document.title;document.title='DW1201_'+C.toUpperCase()+'_'+team.k+'_'+me;setTimeout(function(){window.print();setTimeout(function(){document.title=ot},800)},100)}
+CSK.init({course:CNAME,min:40,after:'카드 「남길 말」 칸 · 최종보고서 부록 B 「AI 사용 · 검증 기록」 표',skills:[
+ {id:'q',name:'질문 점검',when:'② 질문 3개를 쓴 뒤',paste:'고른 강연 제목 + 내가 쓴 질문 3개',ask:['세 질문이 개념 · 사례 · 조건(또는 일 · 역량 · HR 대응)으로 겹치지 않나','너무 넓어서 한 번에 답할 수 없는 질문','우리 보고서의 빈 곳과 이어지지 않는 질문']},
+ {id:'src',name:'출처 점검',when:'③ 근거를 찾은 뒤 · ④ 문장을 쓴 뒤',paste:'출처(기관 · 자료명 · 연도) + 내 요약 2문장',ask:['원 자료(기관 · 기업 발표)인지, 2차 글인지','요약이 원문보다 세게 말한 곳 · 숫자 · 연도가 빠진 곳','[확인 필요]로 둘 곳']},
+ {id:'link',name:'연결 문장 점검',when:'④ 넣을 문장을 쓴 뒤',paste:'고른 장 · 절 + 넣을 문장 초안',ask:['그 장의 질문에 실제로 답하는 문장인가','근거 → 의미 순서가 분명한가','강연 제목만으로 주장한 곳']}],
+ map:[['② 질문','질문이 겹치거나 너무 넓다',['q']],['③ 근거','이 자료를 믿어도 되나',['src']],['④ 연결','문장이 우리 보고서와 안 이어진다',['link','src']]]},function(){return team?'- 과목: '+CNAME+'\n- '+(C==='mis'?'보고서 주제: '+(CRS.tpn[team.tp]||''):'기업 · 직무: '+team.co+' · '+team.job):''});
+setInterval(function(){pull();loadBoard()},30000);setInterval(flush,5000);
+var k0=ls('dw-team-'+C);if(k0)pick(k0);else render();
+})();
+</script></body></html>
