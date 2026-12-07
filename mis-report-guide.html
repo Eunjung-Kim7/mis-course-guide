@@ -155,7 +155,7 @@ table.t th{background:var(--primary);color:#fff;font-weight:600}
 .tdy-steps>li.on{border:2px solid #b4542d;background:#fff7f2}.tdy-steps>li.ok{opacity:.7}.tdy-steps>li.ok:before{content:'✓';background:#2f7d4f}
 .tdy-min{display:inline-block;font-size:11.5px;background:#eef2f7;color:#1b2a4a;border-radius:10px;padding:0 8px;margin-left:4px}.tdy-st{font-size:12px;color:#b4542d;font-weight:700;margin-left:6px}
 .tdy-t tr.me td{background:#fff7e6}.tdy-box{border:1px solid #e9e4d8;border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.7;background:#fff}
-</style>
+.lr{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.lr-i{flex:1 1 140px;border:1.5px solid #e5e7eb;border-radius:10px;padding:7px 9px;font-size:12.5px;line-height:1.45;background:#fff}.lr-i b span{display:inline-block;background:#f3f4f6;border-radius:999px;padding:0 6px;font-size:11px;margin-left:3px}.lr-i.on{border-color:#b4542d;background:#fff7ed}.lr-i.on b span{background:#b4542d;color:#fff}.lr-i.ok{opacity:.55}.z-box{border:2px solid #dc2626;background:#fef2f2;border-radius:10px;padding:8px 12px;margin:8px 0}.z-box summary{font-weight:800;color:#b91c1c;cursor:pointer}.z-box ol{margin:6px 0 2px 18px;font-size:13px;line-height:1.6}.z-warn{border:2px solid #f59e0b;background:#fffbeb;border-radius:10px;padding:9px 12px;margin:8px 0;font-size:13.5px;line-height:1.55}.pk{border:1.5px solid #93c5fd;background:#eff6ff;border-radius:10px;padding:8px 12px;margin:10px 0}.pk summary{font-weight:800;color:#1d4ed8;cursor:pointer}.pk-l{margin:6px 0 4px 18px;padding:0;font-size:13px;line-height:1.6}.pk-l li{margin:7px 0}.pk-ch{display:inline-block;background:#dbeafe;color:#1e40af;border-radius:999px;padding:0 7px;font-size:11px;font-weight:700}.pk-s{color:#64748b;font-size:12px}.pk-how{font-size:12.5px;color:#334155;margin:6px 0 0}</style>
 </head>
 <body>
 <div class="app">
@@ -562,7 +562,7 @@ function kwLine(i,j){var k=kwOf(i,j);return k.length?'<p style="font-size:12.5px
 function figHTML(f){if(f[1]==='t')return'<p class="cap">'+esc(figName(f))+'</p><table><tr><th>[항목]</th><th>[항목]</th><th>[항목]</th></tr><tr><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr></table><p class="src">출처: [기관명, 연도] 또는 팀 작성(○○ 워크시트 바탕)</p>';return'<div class="ph-fig">[ 그림 넣을 자리 ]</div><p class="cap">'+esc(figName(f))+'</p><p class="src">출처: [기관명, 연도] 또는 팀 작성</p>'}
 function chapterSkel(i,t){
  var c=CH[i],sb=subOf(t,i),h='<h1>'+esc(chTitle(i))+(sb?'<br><span style="font-size:15px;color:#b98a3d;font-weight:700">— '+esc(sb)+'</span>':'')+'</h1>';
- var cl=g('cl'+i);h+='<p style="color:#1b2a4a;font-weight:700">'+(cl?esc(cl):'[ 이 장의 핵심 주장 한 문장 ]')+'</p>';
+ var cc=clCheck(t,i),cl=cc.v;h+='<p style="color:#1b2a4a;font-weight:700">'+(cl?esc(cl):'[ 이 장의 핵심 주장 한 문장'+(cc.why?' — '+esc(cc.why):'')+' ]')+'</p>';
  visSecs(i).forEach(function(j,vi){var s=c.s[j],n=vi+1,hn=hintOf(t,i,j);h+='<h2>'+n+'. '+esc(secTitle(i,j))+'</h2>'+kwLine(i,j);
   var ss=subsOf(i,j);if(ss.length)h+='<p style="font-size:12.5px">[ 이 절에서 답할 것: '+esc(ss.join(' · '))+' — 1.1 · 1.2 소제목으로 꼭 나누지 않아도 됨 ]</p>';
   h+='<p>[ '+esc(secF(i,j,'f'))+' ]</p>';
@@ -602,7 +602,7 @@ function chWork(i,t){
  var h='<div class="work"><div class="wh">✍️ 우리 팀 이 장 — 함께 쓰기</div>'+needMe();
  h+='<div class="wr two"><div><label>담당 (쓰는 사람)</label>'+sel('own'+i,memOpts(t,'— 미정'),'')+'</div><div><label>함께 쓰는 사람 (선택 · 분량 반씩)</label>'+sel('co'+i,memOpts(t,'— 없음'),'')+'</div></div><div class="wr"><label>읽는 사람 (쓰는 사람과 다른 사람)</label>'+sel('rv'+i,memOpts(t,'— 미정'),'')+'</div>';
  if(ownOf(t,i)&&rvOf(i)&&ownOf(t,i)===rvOf(i))h+='<p class="warnline">⚠ 쓰는 사람과 읽는 사람이 같습니다 — 다른 팀원으로</p>';
- h+='<div class="wr two"><div><label>상태</label>'+sel('st'+i,STS,'')+'</div><div><label>장 부제 (선택)</label>'+inp('sub'+i,t&&TT[t.k]?TT[t.k].sub[i]:'',t&&TT[t.k]?TT[t.k].sub[i]:'')+'</div></div>';
+ h+='<div class="wr two"><div><label>📄 보고서 상태</label>'+sel('st'+i,STS,'')+'<label style="margin-top:6px">🎤 발표 슬라이드 상태</label>'+sel('ps'+i,PSS,'')+'</div><div><label>장 부제 (선택)</label>'+inp('sub'+i,t&&TT[t.k]?TT[t.k].sub[i]:'',t&&TT[t.k]?TT[t.k].sub[i]:'')+'</div></div>';
  h+='<div class="wr"><label>이 장의 핵심 주장 한 문장 (다 읽은 사람이 기억할 문장)</label>'+inp('cl'+i,'예: 자동화의 성과는 입력 데이터의 품질과 사람의 확인 시점이 결정한다','')+'</div>';
  h+='<details class="wr"><summary>절 제목 고치기 · 절 추가</summary>'+visSecs(i).map(function(j,vi){return'<div style="margin-top:6px"><label>'+(vi+1)+'절</label>'+inp('s'+i+'_'+j,secDef(i,j),secDef(i,j))+'</div>'}).join('')+'<div style="margin-top:6px"><label>추가 절 (한 줄에 하나)</label>'+inp('x'+i,'예: 해외 사례와의 비교','',2)+'</div></details>';
  h+='<div class="wr"><label>❓ 질문 · 막힌 점 (읽는 사람 · 편집 담당 · 교수에게)</label>'+inp('ask'+i,'예: 사례 기업의 성과 숫자를 못 찾았습니다. 정성 성과로 써도 되나요?','',2)+'</div>';
@@ -629,13 +629,8 @@ function intro(){
  '<div class="kc"><b>📗 작성 예시 보고서 (참고)</b> — 목차 합의를 마친 뒤, 메뉴 맨 아래 「참고」에서 CRM 주제로 만든 예시 한 편을 볼 수 있습니다. <b>Ⅰ장은 실제 분량</b>으로 썼으니 분량 기준으로 보세요. <span class="hl">기업 · 숫자 · 출처가 모두 가상이므로 그대로 쓰면 안 됩니다.</span> 세부 목차 · 그림 · 표 · 출처 · 문장 모양만 참고하세요.</div>'+
  '<h3>평가 기준 A~H — 어느 장에서 보나</h3><table class="t"><tr><th></th><th>기준</th><th>보는 것</th><th>장</th></tr>'+RUB.map(function(r){return'<tr><td><b>'+r[0]+'</b></td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td><td>'+esc(r[3])+'</td></tr>'}).join('')+'</table>'+
  '<h3>일정 (발표 · 보고서 PDF DOOR 제출 모두 12/21)</h3><table class="t"><tr><th>언제</th><th>편집 담당</th><th>장 담당 · 읽는 사람</th></tr>'+
- '<tr><td>11/24 수업</td><td colspan="2"><b>① 주제 확인 · 목차 합의</b> → ② 역할 나누기 → ③ 기본 틀 · 구글 드라이브 공유 (연구 질문은 잠정) <span style="color:#b4542d">· 못 끝낸 팀은 11/30 수업 처음 30분</span></td></tr>'+
- '<tr><td>11/30 수업</td><td>Ⅱ장 읽고 의견</td><td><b>Ⅱ장 초안</b>(개념 · 작동 · 발전) + Ⅲ · Ⅳ장 자료 찾기</td></tr>'+'<tr><td>12/3까지</td><td>연구 질문 확정 확인</td><td><b>Ⅰ장 초안</b>(Ⅱ장 바탕으로 문제 · 질문 · 예상 답 · 사례 비교 방식)</td></tr>'+
- '<tr><td>12/7까지</td><td>읽는 사람 배정 확인</td><td><b>Ⅲ · Ⅳ장 초안</b> → 「검토 요청」</td></tr>'+
- '<tr><td>12/11까지</td><td>원고 마감 · 번호 · 차례</td><td>모든 장 초안 · 자가점검 · <b>Ⅰ장 다시 다듬기 · 요약</b></td></tr>'+
- '<tr><td>12/14까지</td><td>발표 목차(자동) → 슬라이드</td><td>장마다 「핵심 주장 한 문장」 확정 → 헤드라인</td></tr>'+'<tr><td>12/16까지</td><td>보고서 교정</td><td>의견 반영 · 답변</td></tr>'+'<tr><td>12/18까지</td><td>발표 리허설 1회</td><td>내 장 발표 연습</td></tr>'+
- '<tr><td>12/20까지</td><td>보고서 최종 확인 · PDF 만들기</td><td>최종 확인</td></tr>'+'<tr><td><b>12/21</b></td><td colspan="2"><b>보고서 PDF → DOOR · 발표</b> — 장을 쓴 사람이 그 장을 발표</td></tr></table>'+
- '<p style="font-size:12.5px;color:#8a8578">12/15~21은 학기 마지막 주입니다. 원고 마감(12/11)을 넘기지 마세요.</p>';
+ LEFT.map(function(x){return'<tr><td><b>'+esc(x[0])+'</b></td><td colspan="2">'+esc(x[2])+'</td></tr>'}).join('')+'</table>'+
+ '<p style="font-size:12.5px;color:#8a8578">12/14(월)이 마지막 수업입니다. 수업에서 못 끝낸 부분은 각자 준비합니다(기말시험 대체).</p>';
 }
 function design(t){
  var lk=function(k,lbl){var v=g(k);return v&&/^https?:\/\//.test(v)?'<a href="'+esc(v)+'" target="_blank" rel="noopener" class="btn" style="margin:4px 6px 0 0;display:inline-block;text-decoration:none">'+lbl+' 열기 ↗</a>':''};
@@ -697,7 +692,7 @@ function driveGuide(t){
 function chGuide(i,t){
  var c=CH[i],ow=ownOf(t,i),d=TD[t.tp],rv=rvOf(i);
  var h='<h2>'+esc(chTitle(i))+'</h2>';
- h+='<span class="who'+(ow?'':' none')+'">✍️ 쓰는 사람 '+esc(ow||'미정')+'</span><span class="who'+(rv?'':' none')+'">👀 읽는 사람 '+esc(rv||'미정')+'</span>'+(g('co'+i)?'<span class="who">✍️ 함께 '+esc(g('co'+i))+'</span>':'')+'<span class="who" style="background:#f3ead7;color:#7a5a1f">우리 팀 분량 약 '+pgTxt(chPages(t,i))+'</span><span class="who" style="background:#e9f3ec;color:#2f7d4f">평가 '+esc(c.rb)+'</span><span class="who" style="background:#fbe9e1;color:#b4542d">쓰는 순서 '+esc(c.ord)+'</span>';
+ h+='<span class="who'+(ow?'':' none')+'">✍️ 쓰는 사람 '+esc(ow||'미정')+'</span><span class="who'+(rv?'':' none')+'">👀 읽는 사람 '+esc(rv||'미정')+'</span>'+(g('co'+i)?'<span class="who">✍️ 함께 '+esc(g('co'+i))+'</span>':'')+'<span class="who" style="background:#f3ead7;color:#7a5a1f">우리 팀 분량 약 '+pgTxt(chPages(t,i))+'</span><span class="who" style="background:#e9f3ec;color:#2f7d4f">평가 '+esc(c.rb)+'</span><span class="who" style="background:#fbe9e1;color:#b4542d">쓰는 순서 '+esc(c.ord)+'</span>';h+=clWarnBox(i,t)+packBox(i,t);
  if(i===0)h+='<div class="stuck" style="margin:0 0 10px"><b>✍️ Ⅰ장은 Ⅱ장(이론적 배경)을 정리한 뒤 씁니다.</b> 개념을 알아야 문제와 연구 질문을 정확히 세울 수 있습니다. 지금 Ⅱ장 상태: '+STI[g('st1')]+' '+esc((STS.filter(function(x){return x[0]===g('st1')})[0]||['',''])[1].replace('— 상태','시작 전'))+' · 결론(Ⅶ)을 쓴 뒤 한 번 더 다듬고, 요약은 맨 마지막에 씁니다.</div>';
  if(i===1)h+='<div class="kc" style="border-left-color:#2f7d4f"><b>✍️ 가장 먼저 쓰는 장입니다.</b> 여기서 정리한 개념 · 유형 · 작동 원리 · 발전이 Ⅰ장의 문제 정의와 연구 질문의 바탕이 됩니다.</div>';
  h+='<div class="kc big"><b>이 장이 답할 질문</b><br>'+esc(c.q)+'</div>';
@@ -770,11 +765,11 @@ function chkGuide(t){
 var BOARD={},boardAt=0;
 function loadBoard(cb){if(offline){cb();return}var left=TEAMS.length;TEAMS.forEach(function(t){fetch(URL_+'?key='+KEY_+'&op=pull&team='+encodeURIComponent(PFX+t.k)+'&since=0&t='+Date.now()).then(function(r){return r.json()}).then(function(j){var o={};Object.keys((j&&j.f)||{}).forEach(function(k){o[k]=parse(j.f[k])});BOARD[t.k]=o}).catch(function(){}).then(function(){if(--left===0){boardAt=Date.now();cb()}})})}
 function boardView(){
- var h='<h2>📊 전체 팀 현황</h2><p style="font-size:13px;color:#6b7280">팀별 장 상태(○ 시작 전 · ◔ 자료 · ◑ 초안 · ❓ 검토 요청 · ● 완료)와 답을 기다리는 질문. 칸을 누르면 그 팀의 장으로 갑니다.'+(offline?' <b style="color:#b4542d">배포 주소에서 열어야 다른 팀 현황이 보입니다.</b>':'')+'</p><div style="overflow-x:auto"><table class="t" id="bd"><tr><th>팀</th>'+CH.map(function(c){return'<th>'+c.n+'</th>'}).join('')+'<th>❓ 미답</th><th>목차</th><th>역할</th><th>편집</th><th>문서</th></tr>';
+ var h='<h2>📊 전체 팀 현황</h2><p style="font-size:13px;color:#6b7280">팀별 장 상태(○ 시작 전 · ◔ 자료 · ◑ 초안 · ❓ 검토 요청 · ● 완료)와 답을 기다리는 질문. 칸을 누르면 그 팀의 장으로 갑니다.'+(offline?' <b style="color:#b4542d">배포 주소에서 열어야 다른 팀 현황이 보입니다.</b>':'')+'</p>'+boardPpl()+'<h3 style="margin-top:18px">팀별 장 상태 · 🔔</h3><div style="overflow-x:auto"><table class="t" id="bd"><tr><th>팀</th>'+CH.map(function(c){return'<th>'+c.n+'</th>'}).join('')+'<th>❓ 미답</th><th>목차</th><th>역할</th><th>편집</th><th>문서</th><th>🔔 교수 확인</th></tr>';
  TEAMS.forEach(function(t){var b=BOARD[t.k]||{},v=function(k){return(b[k]&&b[k].v)||''},q=0;
   h+='<tr><td><b>'+esc(t.n)+'</b></td>'+CH.map(function(c,i){var st=v('st'+i),ask=v('ask'+i);if(ask&&!v('pc'+i)&&!v('fb'+i))q++;return'<td style="cursor:pointer;text-align:center" data-go="'+t.k+'|c'+i+'" title="'+esc(c.t+' · '+(v('own'+i)||'담당 미정'))+'">'+STI[st]+(ask&&!v('pc'+i)?'💬':'')+'</td>'}).join('')+
-  '<td style="text-align:center">'+(q||'')+'</td><td style="text-align:center;cursor:pointer" data-go="'+t.k+'|topic">'+(v('toc_ok')?'✅':(function(){var c=0;CH.forEach(function(x,i){var ok=0,fx=0;t.m.forEach(function(nm){var w=v('tv'+i+'_'+nm);if(w==='ok')ok++;if(w==='fix')fx++});if(ok>=Math.ceil(t.m.length/2)&&!fx)c++});return c+'/'+CH.length})())+'</td><td style="text-align:center">'+(function(){var n=CH.filter(function(c,i){return!!v('own'+i)}).length;return n===CH.length?'✅':n+'/'+CH.length})()+'</td><td style="font-size:12px">'+esc(v('ed_rep')||'—')+'</td><td>'+(/^https?:/.test(v('lk_doc'))?'<a href="'+esc(v('lk_doc'))+'" target="_blank" rel="noopener">열기</a>':'—')+'</td></tr>'});
- h+='</table></div><button class="btn" id="bdR" type="button" style="margin:8px 0 0">새로고침</button> <button class="btn" type="button" style="margin:8px 0 0;font-size:11px;opacity:.6" onclick="profLogin()">'+(isProf()?'교수 모드 켜짐':'교수 모드')+'</button>';
+  '<td style="text-align:center">'+(q||'')+'</td><td style="text-align:center;cursor:pointer" data-go="'+t.k+'|topic">'+(v('toc_ok')?'✅':(function(){var c=0;CH.forEach(function(x,i){var ok=0,fx=0;t.m.forEach(function(nm){var w=v('tv'+i+'_'+nm);if(w==='ok')ok++;if(w==='fix')fx++});if(ok>=Math.ceil(t.m.length/2)&&!fx)c++});return c+'/'+CH.length})())+'</td><td style="text-align:center">'+(function(){var n=CH.filter(function(c,i){return!!v('own'+i)}).length;return n===CH.length?'✅':n+'/'+CH.length})()+'</td><td style="font-size:12px">'+esc(v('ed_rep')||'—')+'</td><td>'+(/^https?:/.test(v('lk_doc'))?'<a href="'+esc(v('lk_doc'))+'" target="_blank" rel="noopener">열기</a>':'—')+'</td><td style="font-size:12px;color:#b4542d;font-weight:700">'+(function(){var w=teamFlag(v,t);return w.length?'🔔 '+esc(w.join(' · ')):'<span style="color:#2f7d4f">✓</span>'})()+'</td></tr>'});
+ h+='</table></div><p style="font-size:12.5px;color:#b4542d"><b>🔔 = 목차 미확정 · 문서 링크 없음 · 초안이 절반 미만인 팀.</b> 12/7 수업이 끝날 때도 🔔이면 교수에게 와서 진행을 확인받습니다.</p><button class="btn" id="bdR" type="button" style="margin:8px 0 0">새로고침</button> <button class="btn" type="button" style="margin:8px 0 0;font-size:11px;opacity:.6" onclick="profLogin()">'+(isProf()?'교수 모드 켜짐':'교수 모드')+'</button>';
  return h;
 }
 function boardPrev(){
@@ -783,7 +778,7 @@ function boardPrev(){
  return n?h:h+'<p>아직 없습니다.</p>';
 }
 // ================= 11/30(월) 오늘 할 일 — 팀 상태를 실시간으로 읽어 다음 할 곳 안내 =================
-var TODAY_D='2026-11-30';
+var TODAY_D='2026-12-07';
 function cyr(s){var h1=0xdeadbeef,h2=0x41c6ce57;for(var i=0,c;i<s.length;i++){c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return(4294967296*(2097151&h2)+(h1>>>0)).toString(36)}
 var PROF_H='tcqorn0paw';
 function isProf(){try{return store('misr-prof')===PROF_H}catch(e){return false}}
@@ -815,7 +810,7 @@ function todayCoach(t){
  ['상태를 바꾸지 않으면 현황판에 ○로 남습니다','']]}
 function todayDone(t){var my=me&&me!=='교수'?myChs(t,me):[],kc=kwCount(1);
  return[['목차 확정',tocDone()],['장 담당 8/8',roleCount(t)===CH.length],['팀 문서 링크',/^https?:/.test(g('lk_doc'))],['Ⅱ장 초안 쓰는 중 이상 · ★ 핵심어 절반 이상',['draft','review','done'].indexOf(g('st1'))>=0&&kc[1]>0&&kc[0]*2>=kc[1]],['(나) 내 장 상태 「자료 찾는 중」 이상',my.length?my.every(function(i){return!!g('st'+i)}):null]]}
-function todayView(t){
+function todayView1130(t){
  var h='<h2>📌 11/30(월) 오늘 — 목차 확정 → 역할 → 드라이브 → <span style="color:#b4542d">Ⅱ장부터 쓰기</span></h2>'+
  '<div class="kc big"><b>오늘 끝나면 남는 것: 확정 목차 · 장 담당 · 팀 구글 문서 · <span style="color:#b4542d">Ⅱ장 초안</span> · 내 장 자료와 핵심 주장 한 문장.</b><br>오늘 앞 50분은 「팀 워크시트 — AX 비즈니스 트랜스포메이션」, 이 가이드는 뒤 50분입니다. 11/24에 ①~③을 못 끝낸 팀은 ①~③부터 마무리하고, Ⅱ장은 다음 수업에 이어 씁니다. 수업 밖 과제는 없습니다. <a href="mis-1130.html" target="_blank" rel="noopener" style="color:#b4542d;font-weight:700">팀 워크시트 열기</a></div>';
  if(!t)return h+'<div class="stuck"><b>👈 왼쪽 「우리 팀 고르기」에서 팀을 고르면</b> 우리 팀이 지금 어디까지 왔는지와 다음 할 곳이 나옵니다.</div>'+todayPlan(null,-1);
@@ -848,6 +843,240 @@ function todayPlan(t,nx){
   (C[i]&&C[i][0]?'<details class="tdy-help"'+(i===nx?' open':'')+'><summary>막히면</summary><ul>'+C[i].filter(Boolean).map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul></details>':'')+
   (p[4].length?CSK.chips(p[4]):'')+(t&&p[3]?'<button class="btn" type="button" data-tgo="'+p[3]+'">열기</button>':'')+'</li>'}).join('')+'</ol>';
 }
+
+
+// ================= 12/4 보완: 남은 수업 2번 (12/7 · 12/14 마지막) · 주제 자료 미리 찾기 · 0점 기준 =================
+// PK: 팀 주제별로 교수 쪽에서 미리 찾아 둔 자료. c = 쓰기 좋은 장 번호(0=Ⅰ … 7=Ⅷ)
+var PK_COMMON=[
+ {c:[0,4],t:'디지털 전환은 얼마나 퍼졌나',d:'2024년 우리나라 디지털산업 매출은 1,378조 원으로 전체 산업 매출의 15.2%다. 기업 디지털 성숙도는 75.4%로 올랐고, AI를 의사결정 · 영업에 쓰는 사업장도 늘었다. 반면 로봇 서빙 · 접객은 0.4%로 현장 자동화는 아직 초기다.',s:'과학기술정보통신부 · KISDI, 「2025 디지털산업 실태조사」(2026. 7. 8. 발표, 2024년 기준)',u:'https://eiec.kdi.re.kr/policy/materialView.do?num=283973'},
+ {c:[0,4],t:'생성형 AI를 써 본 사람 — 조사마다 숫자가 다름',d:'국민 전체(만 3세 이상) 조사에서는 생성형 AI 경험이 44.5%(2024년 33.3%)였고, 인터넷 서비스 이용자 조사에서는 78.1%(20대 92.6%)였다. 조사 대상이 다르므로 두 숫자를 섞어 쓰지 말고, 어느 조사인지 함께 쓴다.',s:'과기정통부 「2025 인터넷이용실태조사」(2026. 3. 31.) · 「2025년 부가통신사업 실태조사」(2026. 6. 3.)',u:'https://www.mt.co.kr/tech/2026/03/31/2026033111234563860'},
+ {c:[6],t:'기업이 주목하는 기술 (2026)',d:'가트너는 2026년 10대 전략 기술로 AI 네이티브 개발 플랫폼, AI 슈퍼컴퓨팅 플랫폼, 암호화(컨피덴셜) 컴퓨팅, 멀티에이전트 시스템, 도메인 특화 언어모델, 피지컬 AI 등을 꼽았다. 「신뢰 · 보안」이 기술만큼 중요하다고 본다.',s:'Gartner, Top Strategic Technology Trends for 2026 (2025. 10. 21.) — 원문 gartner.com에서 목록 확인',u:'https://byline.network/2025/10/21-512/'},
+ {c:[5,6],t:'법 · 제도',d:'인공지능 기본법은 2026. 1. 22. 시행으로 알려져 있다. 어떤 조항이 우리 주제와 닿는지는 국가법령정보센터 원문에서 확인하고, 확인 못 하면 [확인 필요]로 둔다.',s:'국가법령정보센터 law.go.kr [확인 필요]',u:'https://www.law.go.kr'}
+];
+var PK={
+ teamE:[
+  {c:[3],t:'사례 A — 유통: 발주 · 재고 예측',d:'이마트는 AI 기반 재고 관리 · 발주 시스템을 도입했고, 사내 AI 챗봇으로 농산물 시세와 수요 예측 정보를 직원에게 제공한다.',s:'전자신문(2025. 8. 28.) · 문화일보 「AI 대전환으로 새롭게 도약하라 (9) 이마트」',u:'https://www.etnews.com/20250828000345'},
+  {c:[3,5],t:'사례 B — 물류: 수요 예측 + 배차',d:'CJ대한통운은 140여 개 센터에서 작업자 경험으로 전화 조율하던 배차를 수요 예측 모델과 최적화 엔진 기반 배차로 바꾸는 중이다. 현장 기준과 배차 기준이 달라 몇 년간 적용이 어려웠다고 밝혔다.',s:'바이라인네트워크, CJ대한통운 TES물류기술연구소 발표(2025. 11.)',u:'https://byline.network/2025/11/1128/'},
+  {c:[2],t:'가치 — 운영 효율',d:'미국 리테일 기업의 60% 이상이 AI 수요 예측이 운영 효율 향상에 기여했다고 답했다는 조사가 인용된다. 원 보고서(딜로이트)를 찾아 확인한 뒤 쓴다.',s:'전자신문(2025. 8. 28.)이 인용한 딜로이트 조사 [원문 확인 필요]',u:'https://www.etnews.com/20250828000345'},
+  {c:[1,5,7],t:'판단 문제 — 사람이 확인할 곳',d:'두 사례 모두 「예측」과 「현장 결정」 사이에 사람의 기준이 남는다(돌발 수요 · 현장 기준 차이). Ⅷ장 「믿고 맡겨도 되나」의 근거로 쓴다.',s:'위 두 사례를 비교해 우리 팀이 판단',u:''}],
+ won:[
+  {c:[3],t:'사례 A — 검색에 붙은 생성형 AI',d:'네이버 AI 브리핑은 2025년 말 기준 전체 검색 질문의 약 20%에 적용됐고 월 3,000만 명 이상이 썼다. 15자 이상 긴 질문은 출시 초기보다 2배 이상 늘었다.',s:'네이버 「2025 통합보고서」(2026. 6.) · 디지털데일리(2026. 6. 26.)',u:'https://m.ddaily.co.kr/page/view/2026062609553334066'},
+  {c:[3],t:'사례 B — 쇼핑몰 · 매장의 생성형 AI',d:'CJ제일제당은 자사 온라인몰에 일상어로 묻는 생성형 AI 검색을 도입했다. 이마트는 문구만 넣으면 AI가 음성으로 바꾸는 행사 안내를 전 점포에 쓰고, 사내 AI 챗봇으로 규정 · 시세를 안내한다.',s:'세계일보(2025. 7. 24.) · 문화일보 이마트 기획',u:'https://www.segye.com/newsView/20250724501083'},
+  {c:[5,7],t:'틀린 답 · 과신 위험',d:'생성형 AI로 얻은 정보를 신뢰한다는 응답은 47.1%, 신뢰하지 않는다는 9.2%였다. 가트너는 AI 위험 예방책 부족으로 인한 「AI발 사고」 소송이 2026년까지 1,000건을 넘을 것으로 봤다.',s:'과기정통부 「2025년 부가통신사업 실태조사」 · 가트너 2026 AI 전망(바이라인네트워크 2025. 10. 23.)',u:'https://byline.network/2025/10/23-505/'}],
+ cond:[
+  {c:[1],t:'RPA와 AI 에이전트의 구분',d:'RPA는 정해진 규칙대로 반복 업무를 처리하고, AI 에이전트는 예외 상황을 이해하고 여러 단계를 판단해 실행한다. 둘은 대체 관계라기보다 나눠 맡는 관계로 설명된다.',s:'CIO Korea 「에이전틱 AI는 실제 기업 현장 어디에 쓰이나」(2026)',u:'https://www.cio.com/article/4189220/'},
+  {c:[4],t:'얼마나 퍼졌나',d:'아시아 · 태평양 기업의 40%가 이미 AI 에이전트를 쓰고, 50% 이상이 2026년까지 도입을 계획한다는 조사가 있다(자동화 기업 보고서이므로 「업체 조사」라고 밝혀 쓴다).',s:'UiPath 「2026 AI 및 에이전틱 자동화 트렌드 보고서」 · ITWorld',u:'https://www.itworld.co.kr/article/4123256/'},
+  {c:[3],t:'도입 전후 사례',d:'CJ대한통운은 실제 과제에 에이전트를 적용한다고 가정해 보니 2~3개월 걸리던 작업이 1~2주로 줄고 품질 차이는 2%, 개발 생산성은 78% 올랐다고 발표했다. 다만 운영에 쓰려면 수초 안에 결과가 나와야 하는 과제가 남았다.',s:'바이라인네트워크(2025. 11.)',u:'https://byline.network/2025/11/1128/'},
+  {c:[5,7],t:'어디까지 맡기나',d:'에이전틱 AI가 늘 답은 아니며, 규칙이 분명한 일은 RPA가 10분의 1 비용으로 더 효율적일 수 있다. 정리되지 않은 업무 흐름 위에 자동화를 얹지 않는다는 기업 사례도 있다.',s:'CIO Korea(2026. 8.)',u:'https://www.cio.com/article/4212584/'},
+  {c:[6],t:'자동화 도구는 어떻게 연결될까',d:'기업 자동화는 RPA · AI 에이전트 · 업무 시스템 · 문서 · 사람의 승인을 하나의 실행 흐름으로 잇는 「엔터프라이즈 오케스트레이션」 경쟁으로 바뀌고 있다.',s:'전자신문(2026. 6. 25. · 2026. 11. 13.)',u:'https://www.etnews.com/20260625000331'}],
+ jo4:[
+  {c:[0,1],t:'먼저 기술 하나 고르기 (12/7 첫 5분)',d:'가트너 2026 목록에서 하나를 고른다. 후보: ① 멀티에이전트 시스템(여러 AI 에이전트가 나눠 일함) ② 피지컬 AI(로봇 · 기계가 AI로 현실에서 움직임) ③ 도메인 특화 언어모델(한 업종 전용 AI). 고른 뒤 연구 질문의 [선택 기술]을 바꾼다.',s:'Gartner, Top Strategic Technology Trends for 2026',u:'https://news.hada.io/topic?id=24045'},
+  {c:[3,4],t:'피지컬 AI를 고르면',d:'2026년 6월 피지컬 AI 얼라이언스 2기 출범식에서 국내 스타트업이 로봇 AI의 제품 포장을 시연했다. 반면 2024년 기준 로봇 서빙 · 접객을 쓰는 사업장은 0.4%로 아직 초기다.',s:'뉴시스(2026. 6. 19. 사진) · 「2025 디지털산업 실태조사」',u:'https://mobile.newsis.com/view/NISX20260708_0003700320'},
+  {c:[4,6],t:'도입 속도 전망',d:'가트너는 2028년까지 주요 기업의 40% 이상이 핵심 업무에 하이브리드 컴퓨팅 구조를 도입할 것으로 봤다(현재 약 8%).',s:'CIO Korea, 가트너 2026 전략 기술 트렌드',u:'https://www.cio.com/article/4076812'}],
+ jo6:[
+  {c:[0,4],t:'데이터 · 클라우드 기반',d:'국내 클라우드 매출은 2024년 9조 2,609억 원으로 전년보다 25.2% 늘었다. 생성형 AI 확산으로 데이터를 저장 · 분석할 기반 수요가 커졌다.',s:'과기정통부 · NIPA 「2025년 클라우드 산업 실태조사」(2026. 3. 27.)',u:'https://www.kyeonggi.com/article/20260330580494'},
+  {c:[3],t:'사례 — 데이터로 판단을 바꾼 기업',d:'롯데마트는 2022년부터 과일 선별에 AI를 썼고, 감귤은 약 25% 이상을 AI 선별 상품으로 팔며 50%까지 늘릴 계획이다. 롯데백화점은 대화로 데이터를 분석하는 「BI 에이전트」를 도입했다.',s:'뉴데일리(2025. 11. 28.) · 세계일보(2025. 7. 24.)',u:'https://biz.newdaily.co.kr/site/data/html/2025/11/28/2025112800112.amp.html'},
+  {c:[3,4],t:'중소기업의 데이터 활용',d:'정부 데이터바우처 사업의 2025년 우수 수요기업 사례가 시상됐다. 작은 기업이 데이터를 사서 · 가공해 어떻게 쓰는지 사례를 고를 수 있다.',s:'과기정통부 · 한국데이터산업진흥원(K-DATA), zdnet(2025. 12. 19.)',u:'https://zdnet.co.kr/view/?no=20251219155954'},
+  {c:[5,7],t:'데이터 품질 · 개인정보',d:'데이터가 커질수록 잘못된 데이터와 개인정보 유출 위험도 커진다. 2025년 KISA에 접수된 침해사고는 2,383건으로 전년보다 26.3% 늘었다.',s:'과기정통부 · KISA 「2025년 사이버 위협 동향」(2026. 1. 27.)',u:'https://byline.network/2026/01/27-564/'}],
+ good:[
+  {c:[0,3],t:'사례 A — 퇴사자 계정 · 인증키',d:'쿠팡에서 약 3,370만 계정 정보가 무단 조회됐다. 퇴사한 직원이 회수되지 않은 인증 키로 접근했고, 2025년 6월 24일부터 약 5개월 동안 탐지되지 않았다. 정부 합동조사단은 3,367만 건 유출과 1.4억 회 무단 조회를 확인했다.',s:'CIO Korea(2025. 12. 1.) · 뉴시스(2026. 2. 10.)',u:'https://www.cio.com/article/4098352/'},
+  {c:[2,3],t:'사고 유형 나누기',d:'국회입법조사처는 2025년 사고를 나눠, SK텔레콤(핵심 계정정보 평문 저장) · SGI서울보증(로그인 시도 제한 · 다중인증 미적용)을 「기본 보호조치 미흡형」, KT · 예스24 · 롯데카드 · 쿠팡(퇴사자 권한 미회수)을 「자산 · 계정 관리 실패형」으로 분류했다.',s:'국회입법조사처 보고서, 뉴시스(2026. 3. 26.)',u:'https://mobile.newsis.com/view/NISX20260326_0003565871'},
+  {c:[0,4],t:'얼마나 늘었나',d:'2025년 KISA 침해사고 신고는 2,383건으로 전년(1,887건)보다 26.3% 늘었다.',s:'과기정통부 · KISA(2026. 1. 27.)',u:'https://byline.network/2026/01/27-564/'},
+  {c:[5,7],t:'통제 · 법',d:'다중인증, 제로트러스트 기반 비정상 접속 차단, 퇴사 즉시 권한 회수, 접속 기록 점검이 대책으로 제시된다. 「개인정보의 안전성 확보조치 기준」의 접근 권한 · 접속기록 조항은 원문에서 확인한다 [확인 필요].',s:'보안뉴스(2025. 8. 7.) · 개인정보보호위원회 고시 [확인 필요]',u:'https://m.boannews.com/html/detail.html?idx=138602'}],
+ teamK:[
+  {c:[0,4],t:'얼마나 늘었나',d:'2025년 KISA 침해사고 신고는 2,383건으로 전년보다 26.3% 늘었다. 정보보호 산업 매출은 2024년 18조 5,945억 원이다.',s:'과기정통부 · KISA(2026. 1. 27.) · 「2025 정보보호산업 실태조사」(2025. 11. 6.)',u:'https://byline.network/2026/01/27-564/'},
+  {c:[3],t:'사례 A — 유출',d:'퇴사자 인증 키를 회수하지 않아 약 3,370만 계정 정보가 무단 조회됐고 5개월간 탐지되지 않았다(쿠팡).',s:'CIO Korea(2025. 12. 1.)',u:'https://www.cio.com/article/4098352/'},
+  {c:[3,5],t:'사례 B — 랜섬웨어(파일 잠금 · 훼손)',d:'예스24는 기술 지원이 끝난 운영체제를 계속 쓰다 랜섬웨어에 감염됐고, 백업까지 감염돼 복구가 늦어졌다. 정부는 안전한 백업, 정기 복구 훈련, 보안 패치를 당부했다.',s:'뉴시스(2026. 3. 26.) · 파이낸셜뉴스(2025. 8. 7.)',u:'https://www.fnnews.com/news/202508070905012379'},
+  {c:[1,2],t:'위변조 통제 개념',d:'전자서명(누가 만들었고 바뀌지 않았는지 확인), 해시(내용이 한 글자라도 바뀌면 값이 달라짐), 워터마크(유출 경로 추적), 접근 통제(볼 수 있는 사람 제한)를 구분해 Ⅱ장 표로 정리한다. 정의는 KISA · 교재 원문으로 확인한다.',s:'KISA 보호나라(boho.or.kr) · 전자서명법 [확인 필요]',u:'https://www.boho.or.kr'}],
+ t6:[
+  {c:[0,3],t:'사례 A — 정부 전산망 화재',d:'2025년 9월 26일 국가정보자원관리원 전산실 리튬이온 배터리 화재로 647개 시스템이 멈췄고, 완전 정상화까지 95일이 걸렸다. 정부는 2023년에 「장애 3시간 내 복구」를 공언했었다.',s:'뉴시스(2025. 9. 27.) · 경향신문(2025. 12. 30.) · zdnet(2025. 9. 27.)',u:'https://www.newsis.com/view/NISX20250927_0003346632'},
+  {c:[2,5],t:'복원력의 비용',d:'2025년 국정자원 예산 5,559억 원 가운데 재해복구 예산은 약 30억 원, 두 곳이 동시에 서비스하는 「액티브-액티브」 이중화 예산은 약 24억 원으로 알려졌다.',s:'뉴시스(2025. 10. 1.) · 다음뉴스(2025. 10. 20.)',u:'https://mobile.newsis.com/view/NISX20251001_0003353047'},
+  {c:[3],t:'사례 B — 민간 데이터센터 화재',d:'2022년 카카오 데이터센터 화재 때 정부는 이중화 대책을 요구했지만, 정작 정부 전산망은 2년간 보완이 늦었다는 비판을 받았다. 두 사건을 「백업만 있음 vs 즉시 전환」으로 비교할 수 있다.',s:'서울신문(2025. 9. 29.) · 세계일보(2025. 9. 28.)',u:'https://m.go.seoul.co.kr/news/publicnews/policy_admin/news_policy/2025/09/29/20250929001006?cp=go'},
+  {c:[4],t:'디지털 전환 수준',d:'기업 디지털 성숙도는 75.4%로 올랐다. 디지털에 많이 기댈수록 장애가 났을 때 멈추는 업무도 커진다.',s:'「2025 디지털산업 실태조사」(2026. 7.)',u:'https://byline.network/2026/07/8-494/'}]
+};
+// 팀 서비스(e비즈니스 과목) 흔적 — 연구 질문 · 본문에 나오면 경고
+var SVC={teamE:['병원','대기','소아과','기다림'],won:['견적','정비','운전자','자•정'],cond:['펫','반려','동물병원','장례'],jo4:['보드 보관','보관 데이터'],jo6:['동선','타임테이블','코스로','여행 코스'],teamK:['강좌 자료','성적 증명서','BookMate','북메이트'],t6:['해드립니다','세탁','대행'],good:['리뷰메이트','퍼니팅','굿즈']};
+function svcHit(t,s){var w=(SVC[t.k]||[]).filter(function(x){return s&&s.indexOf(x)>=0});return w}
+function svcWarn(t){var w=svcHit(t,g('rq'));return w.length?'<div class="z-warn"><b>⚠ 연구 질문에 e비즈니스 서비스 이야기가 있습니다 (「'+esc(w.join(' · '))+'」).</b> 이 보고서는 <b>MIS 개념 하나를 깊이 조사</b>하는 보고서입니다. 서비스 이야기는 빼고 다시 쓰세요. 예: 「'+esc(t.sq||'')+'」 <button class="btn" type="button" data-tgo="topic">연구 질문 고치기 →</button></div>':''}
+function pkItems(t,i){var a=(PK[t.k]||[]).concat(PK_COMMON);return i==null?a:a.filter(function(x){return x.c.indexOf(i)>=0})}
+function pkLi(x){return'<li><b>'+esc(x.t)+'</b> <span class="pk-ch">'+x.c.map(function(i){return CH[i].n}).join('·')+'장</span><br>'+esc(x.d)+'<br><span class="pk-s">출처: '+esc(x.s)+(x.u?' · <a href="'+esc(x.u)+'" target="_blank" rel="noopener">열기</a>':'')+'</span></li>'}
+function packBox(i,t){if(!t)return'';var it=pkItems(t,i);if(!it.length)return'';
+ return'<details class="pk" open><summary>📚 미리 찾아 둔 자료 — 이 장에 쓸 것 '+it.length+'개</summary><ol class="pk-l">'+it.map(pkLi).join('')+'</ol><p class="pk-how"><b>쓰는 법:</b> 링크를 열어 원문을 읽고 → <b>내 말로</b> 한두 문장 → 문장 끝에 (기관 · 자료명, 연도). 기사가 인용한 숫자는 원 보고서를 찾아 확인합니다. 더 찾은 자료는 같은 방식으로 덧붙입니다.</p></details>'}
+var ZERO=[['한 사람이 팀원 이름으로 작업을 대신 저장','내 장은 내가 직접 씁니다'],['입력한 내용이 없는 장 · 칸','맡은 장의 절마다 문단을 채웁니다'],['우리 주제 이야기가 없는 일반 문장 (AI가 쓴 것 같은 글)','개념 · 사례 기업 · 숫자 · 출처로 다시 씁니다'],['e비즈니스 서비스 이야기로 쓴 보고서','이 보고서는 MIS 개념 하나를 조사합니다'],['빈칸 틀 · 안내문을 그대로 남기거나 같은 문장을 여러 곳에 복사','괄호와 안내문을 우리 내용으로 바꿉니다'],['출처 없는 숫자 · 하지 않은 조사를 했다고 씀','숫자마다 (기관 · 연도), 없으면 [확인 필요]'],['내 장을 원고 없이 설명하지 못함','12/21: 내 장은 내가, 원고 없이']];
+function zeroBox(){return'<details class="z-box"><summary>⚠ 아래와 같은 작업은 평가에서 점수를 받을 수 없습니다</summary><p style="margin:6px 0;font-size:13px"><b>수업 시간에도, 저장 기록에서도 계속 확인하고 있습니다.</b> 끝까지 <b>내 장은 내가 직접 쓰고, 직접 발표</b>합니다.</p><ol>'+ZERO.map(function(z){return'<li><b>'+esc(z[0])+'</b> → '+esc(z[1])+'</li>'}).join('')+'</ol><p style="margin:4px 0 0;font-size:12.5px;color:#64748b">수업에서 함께 쓰고 고친 과정이 결과물의 바탕입니다. 저장한 내용은 이름 · 시각과 함께 남습니다.</p></details>'}
+// 남은 일정 (12/14 마지막 수업)
+var LEFT=[['12/7(월) 수업','지금','목차 확정 · 문서 링크 → 내 장 4쪽 설계 → 첫 절 쓰기'],['12/8~13','각자','내 장 4쪽 초안 (절 3개 × 문단 2~3) · 상태 「초안 쓰는 중」'],['12/14(월) 마지막 수업','','서로 읽기 → 고치기 → 발표 목차 · 슬라이드 → 내 장 1분 설명 연습'],['12/15~20','각자','교정 · 그림 · 표 번호 · 참고문헌 → 편집 담당 PDF'],['12/21(월)','발표 · 제출','보고서 PDF → DOOR · 발표 (내 장은 내가, 원고 없이)']];
+function leftRoad(){var d=new Date(),k=d<new Date(2026,11,8)?0:d<new Date(2026,11,14)?1:d<new Date(2026,11,15)?2:d<new Date(2026,11,21)?3:4;
+ return'<div class="lr">'+LEFT.map(function(x,i){return'<div class="lr-i'+(i===k?' on':i<k?' ok':'')+'"><b>'+esc(x[0])+(x[1]?' <span>'+esc(i===k?'지금':x[1])+'</span>':'')+'</b><br>'+esc(x[2])+'</div>'}).join('')+'</div>'}
+function teamFlag(v,t){var drafts=CH.filter(function(c,i){return['draft','review','done'].indexOf(v('st'+i))>=0}).length,doc=/^https?:/.test(v('lk_doc')),toc=!!v('toc_ok');
+ var why=[];if(!toc)why.push('목차 미확정');if(!doc)why.push('문서 링크 없음');if(drafts*2<CH.length)why.push('초안 '+drafts+'/'+CH.length);return why}
+function todayView(t){
+ var h='<h2>📌 남은 수업 2번 — <span style="color:#b4542d">12/7 내 장 시작</span> · 12/14 마지막 · 12/21 발표 · 제출</h2>'+misHero(t)+leftRoad()+
+ '<div class="kc big"><b>기말시험 대체: 한 사람당 4쪽 내외.</b> 4쪽 = <b>내 장의 절 3개 × 문단 2~3개</b>(문단마다 주장 → 근거 · 출처 → 의미). 자료는 「📚 미리 찾아 둔 자료」에서 시작하고, <b>읽고 내 말로</b> 씁니다. 수업에서 못 끝낸 부분은 각자 준비합니다.</div>'+zeroBox();
+ if(!t)return h+'<div class="stuck"><b>👈 왼쪽 「우리 팀 고르기」에서 팀을 고르면</b> 우리 팀이 지금 어디까지 왔는지, 내 장과 쓸 자료가 나옵니다.</div>';
+ h+=svcWarn(t);
+ var why=teamFlag(function(k){return g(k)},t);
+ if(why.length)h+='<div class="z-warn" style="border-color:#b4542d"><b>🔔 우리 팀은 지금 「교수 확인 대상」입니다 — '+esc(why.join(' · '))+'.</b> 12/7 수업이 끝날 때까지 채우지 못하면 교수에게 와서 진행을 확인받습니다. 현황판에 공개됩니다.</div>';
+ var nx=!tocDone()?0:roleCount(t)<CH.length?1:!/^https?:/.test(g('lk_doc'))?2:3;
+ var P=[['① 목차 확정','5분','장마다 ✓ → 「목차 확정」. 5분 안에 안 되면 손 들기 — 교수 기본 목차로 확정','topic'],['② 역할 확인','3분','장 담당이 빈 곳만 채우기 — 「⚖ 4쪽 내외 자동 배정」 후 바꿀 곳만','role'],['③ 팀 문서 링크','5분','편집 담당: 구글 문서 하나 → 기본 틀 붙여 넣기 → 팀원 · 교수 공유 → 링크 등록','drive'],['④ 내 4쪽 설계','10분','내 장 화면의 📚 자료를 읽고 → 장의 핵심 주장 한 문장 + 절 3개마다 쓸 자료 1~2개 고르기',''],['⑤ 첫 절 쓰기','20분','팀 메인 문서의 내 장 칸에 문단 2개: 주장 → 근거(📚 자료, 내 말로 + 출처) → 의미. 끝나면 상태 「초안 쓰는 중」',''],['⑥ 내 장 슬라이드','5분','「발표 PPT 초안」의 내 장 헤드라인 = 핵심 주장 한 문장인지 확인 → 메인 PPT의 내 장에',''],['마무리','2분','내 장 상태 바꾸기 → 현황판에 바로 보입니다','']];
+ h+='<div class="tdy-now"><b>👉 우리 팀 다음 할 곳: '+P[nx][0]+'</b>'+(P[nx][3]?' <button class="btn tdy-go" type="button" data-tgo="'+P[nx][3]+'">바로 가기 →</button>':'')+'</div>';
+ h+='<h3>12/7(월) 50분 순서</h3><ol class="steps tdy-steps">'+P.map(function(p,i){return'<li class="'+(i===nx?'on':i<nx?'ok':'')+'"><span class="t">'+p[0]+' <span class="tdy-min">'+p[1]+'</span></span><span class="w">'+esc(p[2])+'</span>'+(p[3]?'<button class="btn" type="button" data-tgo="'+p[3]+'">열기</button>':'')+'</li>'}).join('')+'</ol>'+needMe();
+ h+='<h3>✍️ 누가 무엇을 쓰나 — 내 4쪽</h3><div style="overflow-x:auto"><table class="t tdy-t"><tr><th>팀원</th><th>맡은 장 (상태)</th><th>분량</th><th>12/7 · 12/8~13 할 일</th></tr>'+t.m.map(function(nm){var cs=myChs(t,nm),pp=0;cs.forEach(function(i){pp+=chPages(t,i)*(g('co'+i)&&g('co'+i)!==ownOf(t,i)?0.5:1)});
+  return'<tr'+(nm===me?' class="me"':'')+'><td><b>'+esc(nm)+'</b>'+(nm===me?' (나)':'')+'</td><td>'+(cs.length?cs.map(function(i){return'<button class="btn" type="button" data-tgo="c'+i+'" style="margin:2px">'+esc(CH[i].n)+' '+STI[g('st'+i)]+'</button>'}).join(''):'<span style="color:#b4542d">아직 없음 — ②에서 정하기</span>')+'</td><td>'+(cs.length?pgTxt(pp):'—')+(cs.length&&pp<3.5?' <b style="color:#b4542d">⚠ 부족</b>':'')+'</td><td>'+misTodo(cs)+'</td></tr>'}).join('')+'</table></div>';
+ h+=misMerge();h+=dxBtn('dxM','우리 팀 보고서 초안 내려받기 (Word .docx)','목차 · 담당 · 핵심 주장 · 절마다 쓸 것 · 📚 자료가 들어간 초안 — 여기에 본문을 씁니다')+pxBtn('pxM','발표 PPT 초안 내려받기 (.pptx)');
+ var all=pkItems(t);h+='<details class="pk"><summary>📚 우리 주제 「'+esc(TPN[t.tp]||'')+'」 — 미리 찾아 둔 자료 전체 '+all.length+'개 (장 화면에도 그 장 것만 나옵니다)</summary><ol class="pk-l">'+all.map(pkLi).join('')+'</ol></details>';
+ h+='<details class="wr" style="margin-top:10px"><summary><b>12/14(월) 마지막 수업에서 하는 일</b></summary><ol style="font-size:13px;line-height:1.7"><li>서로 읽기 15분 — 읽는 사람이 장 화면 「질문」 칸에 1개(근거 없는 숫자 · 개념 오류)</li><li>고치기 15분 — 질문에 답하고 고친 곳 표시</li><li>발표 목차 10분 — 「⑥ 발표 목차」: 장마다 핵심 주장 한 문장이 슬라이드 헤드라인</li><li>내 장 1분 설명 연습 10분 — 원고 없이 슬라이드만 보고</li></ol>'+pxBtn('pxM','발표 PPT 초안 내려받기 (.pptx)')+'</details>';
+ return h;
+}
+
+// 12/7: 팀원별 지금 할 일 · 메인 파일 합치는 방법
+var PSS=[['','— 아직'],['mk','만드는 중'],['done','다 됨']];
+function misInfo(cs){var o={col:'#b42318'};if(!cs.length){o.todo='맡을 장 정하기';o.how='② 역할에서 내 장을 정합니다 (한 사람 4쪽 내외)';o.go='role';o.btn='장 정하러 가기 →';return o}
+ var lo=cs.filter(function(i){return['','find'].indexOf(g('st'+i))>=0})[0],mid=cs.filter(function(i){return g('st'+i)==='draft'})[0],sl=cs.filter(function(i){return g('ps'+i)!=='done'})[0];
+ if(lo!=null){o.todo=CH[lo].n+'장 보고서 본문 시작';o.how='메인 보고서의 내 장 칸에 첫 절 → 📄 보고서 상태 「초안 쓰는 중」';o.go='c'+lo;o.btn=CH[lo].n+'장 열기 →'}
+ else if(mid!=null){o.col='#c2410c';o.todo=CH[mid].n+'장 나머지 절 쓰기';o.how='4쪽을 채우고 → 📄 보고서 상태 「검토 요청」';o.go='c'+mid;o.btn=CH[mid].n+'장 열기 →'}
+ else if(sl!=null){o.col='#1d4ed8';o.todo=CH[sl].n+'장 발표 슬라이드 만들기';o.how='메인 PPT의 내 장 — 헤드라인은 핵심 주장 한 문장 → 🎤 발표 슬라이드 상태 「다 됨」';o.go='c'+sl;o.btn=CH[sl].n+'장 열기 →'}
+ else{o.col='#16a34a';o.todo='내 장 1분 설명 연습';o.how='원고 없이 슬라이드만 보고 · 다른 사람 장 읽고 질문 1개';o.go='';o.btn=''}
+ return o}
+function misTodo(cs){var o=misInfo(cs);return'<b style="color:'+o.col+'">'+esc(o.todo)+'</b>'}
+function misFill(){var t=T();if(!t)return;var load={};t.m.forEach(function(x){load[x]=0});CH.forEach(function(c,i){var o=g('own'+i);if(o&&load[o]!=null)load[o]+=chPages(t,i)});CH.map(function(c,i){return i}).filter(function(i){return!g('own'+i)}).sort(function(a,b){return chPages(t,b)-chPages(t,a)}).forEach(function(i){var m=t.m.slice().sort(function(a,b){return load[a]-load[b]})[0];put('own'+i,m);load[m]+=chPages(t,i);if(!g('rv'+i)){var k=t.m.indexOf(m);if(t.m.length>1)put('rv'+i,t.m[(k+1)%t.m.length])}});show()}
+window.misFill=misFill;
+function misFillBtn(t){var n=CH.filter(function(c,i){return!g('own'+i)}).length;return n?'<div style="border:2px dashed #b42318;border-radius:12px;padding:10px 14px;margin:8px 0;background:#fef2f2"><b style="color:#b42318">담당 없는 장 '+n+'개 — 정하는 데 시간 쓰지 않습니다.</b><br><button class="btn" type="button" onclick="misFill()" style="font-size:16px;padding:9px 16px;margin-top:6px;background:#b42318;color:#fff">⚡ 빈 장만 자동 배정 (10초)</button> <span style="font-size:13px">이미 정한 담당 · 써 둔 내용은 그대로. 바꿀 곳만 나중에 ②에서.</span></div>':''}
+function misHero(t){if(!me)return misFillBtn(t)+'<div style="border:3px solid #c2410c;border-radius:14px;padding:14px 16px;margin:8px 0 12px;background:#fff"><div style="font-size:19px;font-weight:900;color:#c2410c">👆 먼저 「내 이름」을 고르세요</div><div style="font-size:14px;margin-top:4px">고르면 여기에 <b>지금 내가 할 일 하나</b>와 바로 가는 버튼이 나옵니다.</div></div>';
+ var cs=myChs(t,me),o=misInfo(cs);
+ return misFillBtn(t)+'<div style="border:3px solid '+o.col+';border-radius:14px;padding:14px 16px;margin:8px 0 12px;background:#fff"><div style="font-size:14px;color:#475569"><b>'+esc(me)+'</b> 님이 지금 할 일</div><div style="font-size:22px;font-weight:900;color:'+o.col+';margin:2px 0">'+esc(o.todo)+'</div><div style="font-size:14px">'+esc(o.how)+'</div>'+
+ (cs.length?'<div style="font-size:13px;margin-top:6px;color:#475569">내 장: '+cs.map(function(i){return'<b>'+esc(CH[i].n)+'</b> 📄'+STI[g('st'+i)]+' 🎤'+({'':'○',mk:'◑',done:'●'}[g('ps'+i)]||'○')}).join(' · ')+'</div>':'')+
+ (o.btn?'<button class="btn" type="button" data-tgo="'+o.go+'" style="font-size:17px;padding:10px 18px;margin-top:10px;background:#1b2a4a;color:#fff">'+esc(o.btn)+'</button>':'')+'</div>'}
+function pgBar(p,c){return'<div style="display:flex;align-items:center;gap:6px;min-width:150px"><div style="flex:1;height:12px;background:#e5e7eb;border-radius:6px;overflow:hidden"><i style="display:block;height:100%;width:'+p+'%;background:'+c+'"></i></div><b style="width:38px;text-align:right">'+p+'%</b></div>'}
+function boardProg(){var L=TEAMS.map(function(t){var b=BOARD[t.k]||{},v=function(k){return(b[k]&&b[k].v)||''},W={'':0,find:25,draft:50,review:75,done:100},rp=0,sl=0;CH.forEach(function(c,i){rp+=W[v('st'+i)]||0;sl+=v('ps'+i)==='done'?100:v('ps'+i)==='mk'?50:0});return{t:t,rp:Math.round(rp/CH.length),sl:Math.round(sl/CH.length),ow:CH.filter(function(c,i){return!!v('own'+i)}).length}}).sort(function(a,b){return(b.rp+b.sl)-(a.rp+a.sl)});
+ return'<h3>📈 팀별 진척도</h3><div style="overflow-x:auto"><table class="t"><tr><th>팀</th><th>담당</th><th>📄 보고서</th><th>🎤 발표자료</th></tr>'+L.map(function(x){return'<tr><td><b>'+esc(x.t.n)+'</b></td><td style="text-align:center;color:'+(x.ow===CH.length?'#15803d':'#b42318')+'"><b>'+x.ow+'/'+CH.length+'</b></td><td>'+pgBar(x.rp,'#1d4ed8')+'</td><td>'+pgBar(x.sl,'#7c3aed')+'</td></tr>'}).join('')+'</table></div><p style="font-size:12.5px;color:#6b7280">보고서: 자료 25 · 초안 50 · 검토 요청 75 · 완료 100의 장 평균 / 발표: 만드는 중 50 · 다 됨 100의 장 평균</p>'}
+function boardPpl(){var h=boardProg()+'<h3 style="margin-top:18px">👥 담당자별 — 📄 보고서 · 🎤 발표자료</h3><div style="overflow-x:auto"><table class="t"><tr><th>팀</th><th>담당자</th><th>맡은 장</th><th>📄 보고서 (초안 이상)</th><th>🎤 발표 슬라이드 (다 됨)</th></tr>';
+ TEAMS.forEach(function(t){var b=BOARD[t.k]||{},v=function(k){return(b[k]&&b[k].v)||''};
+  t.m.forEach(function(nm,mi){var cs=[];CH.forEach(function(c,i){if(v('own'+i)===nm||v('co'+i)===nm)cs.push(i)});
+   var rp=cs.filter(function(i){return['draft','review','done'].indexOf(v('st'+i))>=0}).length,sl=cs.filter(function(i){return v('ps'+i)==='done'}).length,mk=cs.filter(function(i){return v('ps'+i)==='mk'}).length;
+   var col=function(a,n){return a>=n?'#15803d':a?'#c2410c':'#b42318'};
+   h+='<tr>'+(mi===0?'<td rowspan="'+t.m.length+'"><b>'+esc(t.n)+'</b></td>':'')+'<td>'+esc(nm)+'</td>'+(cs.length?'<td>'+cs.map(function(i){return esc(CH[i].n)+STI[v('st'+i)]}).join(' ')+'</td><td><b style="color:'+col(rp,cs.length)+'">'+rp+'/'+cs.length+'</b></td><td><b style="color:'+col(sl,cs.length)+'">'+sl+'/'+cs.length+'</b>'+(mk?' <span style="font-size:12px;color:#c2410c">만드는 중 '+mk+'</span>':'')+'</td>':'<td colspan="3"><b style="color:#b42318">장 없음 — 역할 정하기</b></td>')+'</tr>'})});
+ return h+'</table></div><p style="font-size:12.5px;color:#6b7280">장 화면의 「📄 보고서 상태」 · 「🎤 발표 슬라이드 상태」를 본인이 바꾸면 여기에 반영됩니다.</p>'}
+function misMerge(){var d=/^https?:/.test(g('lk_doc')),p=/^https?:/.test(g('lk_sl'));
+ return'<div style="margin:10px 0;border:2px solid #7c3aed;border-radius:10px;padding:8px 11px;background:#faf5ff;font-size:14px;line-height:1.6"><b style="color:#6d28d9">📁 합치는 방법 — 메인 보고서 · 메인 PPT는 팀 드라이브에 하나씩</b><br>'+
+ '① <b>편집 담당</b>: 아래 「보고서 초안(Word)」 받기 → 팀 드라이브 <b>메인 보고서</b>로 · 링크 등록 '+(d?'<b style="color:#16a34a">✓ 등록됨</b>':'<b style="color:#b42318">○ 아직</b>')+'<br>'+
+ '② <b>각자</b>: 메인 보고서의 <b>내 장 칸에만</b> 쓰기 → 쓴 만큼 <b>이 가이드에서 내 장 상태</b> 바꾸기 (상태가 진척 · 현황판에 잡힘)<br>'+
+ '③ <b>발표자료 담당</b>: 「발표 PPT 초안」 받기 → 팀 드라이브 <b>메인 PPT</b>(구글 슬라이드) · 링크 등록 '+(p?'<b style="color:#16a34a">✓ 등록됨</b>':'<b style="color:#b42318">○ 아직</b>')+' → 각자 내 장 슬라이드만<br>'+
+ '④ 12/14 서로 읽기 → 12/21 메인 보고서 → PDF · DOOR + 드라이브 제출 폴더</div>';}
+
+// ================= 12/5: 보고서 초안 Word(.docx) 내려받기 — 누를 때만 JSZip을 불러옴 =================
+var JSZIP_URL='https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js';
+function dxLoad(cb){if(window.JSZip)return cb(null);var s=document.createElement('script');s.src=JSZIP_URL;s.onload=function(){cb(window.JSZip?null:'도구 없음')};s.onerror=function(){cb('Word 도구를 불러오지 못했습니다 — 인터넷 연결을 확인하고 다시 누르세요')};document.head.appendChild(s)}
+function dxE(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function dxRun(t,o){o=o||{};var rp='<w:rPr><w:rFonts w:ascii="Malgun Gothic" w:eastAsia="맑은 고딕" w:hAnsi="Malgun Gothic"/>'+(o.b?'<w:b/>':'')+(o.i?'<w:i/>':'')+(o.c?'<w:color w:val="'+o.c+'"/>':'')+(o.sz?'<w:sz w:val="'+o.sz+'"/><w:szCs w:val="'+o.sz+'"/>':'')+'</w:rPr>';
+ return String(t).split('\n').map(function(x,k){return'<w:r>'+rp+(k?'<w:br/>':'')+'<w:t xml:space="preserve">'+dxE(x)+'</w:t></w:r>'}).join('')}
+function dxP(t,o){o=o||{};var pp='<w:pPr>'+(o.st?'<w:pStyle w:val="'+o.st+'"/>':'')+(o.ind?'<w:ind w:left="'+o.ind+'"/>':'')+(o.al?'<w:jc w:val="'+o.al+'"/>':'')+(o.pb?'<w:pageBreakBefore/>':'')+(o.sh?'<w:shd w:val="clear" w:color="auto" w:fill="'+o.sh+'"/>':'')+'<w:spacing w:after="'+(o.af==null?120:o.af)+'"/></w:pPr>';return'<w:p>'+pp+dxRun(t,o)+'</w:p>'}
+function dxTbl(rows,head){var b='<w:tblBorders>'+['top','left','bottom','right','insideH','insideV'].map(function(x){return'<w:'+x+' w:val="single" w:sz="4" w:color="94A3B8"/>'}).join('')+'</w:tblBorders>';
+ return'<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/>'+b+'</w:tblPr>'+rows.map(function(r,ri){return'<w:tr>'+r.map(function(c){return'<w:tc><w:tcPr>'+(ri===0&&head?'<w:shd w:val="clear" w:color="auto" w:fill="E2E8F0"/>':'')+'</w:tcPr>'+dxP(c,{b:ri===0&&head,sz:20,af:40})+'</w:tc>'}).join('')+'</w:tr>'}).join('')+'</w:tbl>'+dxP('',{af:60})}
+// B = [{k:'title'|'h1'|'h2'|'p'|'ph'|'note'|'li'|'tbl', x, rows, pb}]
+function dxBuild(file,B,done){dxLoad(function(err){if(err)return done(err);try{
+ var body=B.map(function(b){switch(b.k){
+  case'title':return dxP(b.x,{st:'Title',pb:b.pb});case'h1':return dxP(b.x,{st:'Heading1',pb:b.pb});case'h2':return dxP(b.x,{st:'Heading2'});
+  case'ph':return dxP(b.x,{c:'C00000'});case'note':return dxP(b.x,{c:'5B6474',i:true,sz:19,sh:'F1F5F9'});case'li':return dxP('• '+b.x,{ind:360,sz:20});
+  case'tbl':return dxTbl(b.rows,true);default:return dxP(b.x,{pb:b.pb})}}).join('');
+ var doc='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+body+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1418" w:right="1418" w:bottom="1418" w:left="1418" w:header="851" w:footer="992" w:gutter="0"/></w:sectPr></w:body></w:document>';
+ var F='<w:rFonts w:ascii="Malgun Gothic" w:eastAsia="맑은 고딕" w:hAnsi="Malgun Gothic"/>';
+ var sty='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr>'+F+'<w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="en-US" w:eastAsia="ko-KR"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="300" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>'+
+  '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style>'+
+  '<w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/><w:pPr><w:jc w:val="center"/><w:spacing w:before="1200" w:after="480"/></w:pPr><w:rPr><w:b/><w:color w:val="1B2A4A"/><w:sz w:val="44"/><w:szCs w:val="44"/></w:rPr></w:style>'+
+  '<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="360" w:after="160"/><w:outlineLvl w:val="0"/></w:pPr><w:rPr><w:b/><w:color w:val="1B2A4A"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:style>'+
+  '<w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="240" w:after="100"/><w:outlineLvl w:val="1"/></w:pPr><w:rPr><w:b/><w:color w:val="B4542D"/><w:sz w:val="26"/><w:szCs w:val="26"/></w:rPr></w:style></w:styles>';
+ var z=new JSZip();
+ z.file('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>');
+ z.file('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+ z.file('word/_rels/document.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>');
+ z.file('word/document.xml',doc);z.file('word/styles.xml',sty);
+ z.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}).then(function(blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500);done(null)}).catch(function(e){done('저장 실패: '+e)})
+ }catch(e){done('만들기 실패: '+e.message)}})}
+function dxBtn(id,label,sub){return'<div class="kc" style="border-left-color:#2563eb"><button class="btn" type="button" id="'+id+'">⬇ '+label+'</button> <span class="mini" id="'+id+'M">'+sub+'</span></div>'}
+
+// ================= 12/5: 핵심 주장 거르기(e비즈 서비스 · 괄호 틀 · 너무 긺) + 보고서 초안 Word =================
+SVC={teamE:['병원','대기','소아과','기다림'],won:['견적','정비','운전자','자•정','영수증','공임','플랫폼'],cond:['펫','반려','동물병원','장례','보호자'],jo4:['서핑','보드','보관 대행','보관·출고'],jo6:['동선','타임테이블','코스로','여행 코스','여행'],teamK:['교재','족보','BookMate','북메이트','성적증명서','성적 증명서','에스크로','중고거래'],t6:['해드립니다','세탁','대행'],good:['리뷰메이트','퍼니팅','굿즈']};
+var BRK=/\([^()]{2,40}\)\s*(와|과|는|은|를|을|에서|의|로|으로)/;
+function clCheck(t,i){var s=(g('cl'+i)||'').trim();if(!s)return{v:'',why:''};var w=svcHit(t,s);
+ if(w.length)return{v:'',why:'e비즈 서비스 이야기(「'+w.join(' · ')+'」) — 개념 · 사례 중심으로 다시 쓰기',raw:s};
+ if(BRK.test(s)||/^\s*\(/.test(s))return{v:'',why:'괄호 틀이 남아 있음 — 괄호를 우리 내용으로 바꾸기',raw:s};
+ return{v:s,why:s.length>80?'한 문장이 깁니다('+s.length+'자) — 40자 안팎으로 줄이기':'',long:s.length>80}}
+function clWarnBox(i,t){if(!t)return'';var c=clCheck(t,i);if(!c.why)return'';return'<div class="z-warn"><b>⚠ 이 장의 핵심 주장: '+esc(c.why)+'</b>'+(c.raw||c.long?'<br><span style="font-size:12.5px;color:#64748b">지금: 「'+esc((c.raw||c.v).slice(0,140))+((c.raw||c.v).length>140?'…':'')+'」</span>':'')+'<br><span style="font-size:12.5px">고치기 전까지 PPT 헤드라인과 보고서 초안에는 '+(c.v?'그대로 들어갑니다(길게).':'<b>빨간 빈칸</b>으로 들어갑니다.')+'</span></div>'}
+function misDx(){var t=T(),m=document.getElementById('dxMM');if(!t){if(m)m.textContent='팀을 먼저 고르세요';return}if(m)m.textContent='만드는 중…';
+ var B=[],rq=rqOf(t),rw=svcHit(t,rq).length?'':rq;
+ B.push({k:'title',x:g('ko')||('「'+(TPN[t.tp]||'우리 주제')+'」 탐구')});
+ B.push({k:'p',x:'경영정보학개론 MIS 이슈 탐구 결과보고서 — 초안'});
+ B.push(rw?{k:'p',x:'연구 질문: '+rw}:{k:'ph',x:'[ 연구 질문 — '+(rq?'e비즈 서비스 이야기가 있어 비워 둠. 개념 중심으로 다시 쓰기':'아직 없음')+' ]'});
+ B.push({k:'p',x:t.n+' — '+t.m.join(' · ')});B.push({k:'p',x:'2026. 12. 21. 발표 · 제출'});
+ B.push({k:'note',x:'이 파일은 가이드에 저장된 우리 팀 목차 · 담당 · 핵심 주장 · 자료 후보로 만든 초안입니다. 빨간 글씨는 아직 빈 곳입니다.\n한 사람당 4쪽(내 장의 절 3개 × 문단 2~3개, 문단 = 주장 → 근거(원문 출처) → 의미). 다 쓰면 학교 한글 서식(MIS이슈탐구_결과보고서_양식)으로 옮겨 PDF로 냅니다.\n점수를 받을 수 없는 것: 대신 써 준 글 · 어느 주제에나 맞는 일반 문장 · e비즈 서비스 이야기 · 출처 없는 숫자 · 기사만으로 된 근거.'});
+ B.push({k:'h1',x:'목차와 담당',pb:true});
+ B.push({k:'tbl',rows:[['장','제목','담당','분량']].concat(CH.map(function(c,i){return[c.n,chTitle(i).replace(/^[^.]*\.\s*/,''),ownOf(t,i)||'[미정]',pgTxt(chPages(t,i))]}))});
+ CH.forEach(function(c,i){var cc=clCheck(t,i),sb=subOf(t,i);
+  B.push({k:'h1',x:chTitle(i)+(sb?' — '+sb:''),pb:true});
+  B.push({k:'note',x:'담당 '+(ownOf(t,i)||'[미정]')+(g('co'+i)?' · 함께 '+g('co'+i):'')+' · 읽는 사람 '+(rvOf(i)||'[미정]')+' · 분량 약 '+pgTxt(chPages(t,i))});
+  B.push(cc.v?{k:'p',x:'핵심 주장: '+cc.v}:{k:'ph',x:'[ 이 장의 핵심 주장 한 문장'+(cc.why?' — '+cc.why:'')+' ]'});
+  visSecs(i).forEach(function(j,vi){B.push({k:'h2',x:(vi+1)+'. '+secTitle(i,j)});var ss=subsOf(i,j),kw=kwOf(i,j).filter(function(x){return x[1]}).map(function(x){return x[0]}),hn=hintOf(t,i,j);
+   B.push({k:'note',x:'이 절에서 답할 것: '+(ss.length?ss.join(' · '):secF(i,j,'f'))+(kw.length?'\n꼭 넣을 핵심어: '+kw.join(' · '):'')+(hn&&!svcHit(t,hn).length?'\n출발점: '+hn:'')});
+   B.push({k:'ph',x:'[ 본문 문단 1 — 주장 → 근거(원문 출처, 연도) → 의미 ]'});B.push({k:'ph',x:'[ 본문 문단 2 ]'});
+   figsAt(i,j).forEach(function(f){B.push({k:'ph',x:'[ '+figName(f)+' — 넣을 자리, 아래에 「출처: 기관, 자료명(연도)」 ]'})})});
+  extraSecs(i).forEach(function(x,k){B.push({k:'h2',x:(visSecs(i).length+k+1)+'. '+x});B.push({k:'ph',x:'[ 팀이 추가한 절 — 본문 ]'})});
+  var pk=pkItems(t,i);if(pk.length){B.push({k:'note',x:'자료 후보(가이드 📚) — 링크를 열어 원문을 확인한 뒤 내 말로. 기사는 사건 확인용, 숫자 · 판단의 근거는 원문으로.'});pk.forEach(function(x){B.push({k:'li',x:x.t+' — '+x.s+(x.u?' ('+x.u+')':'')})})}});
+ B.push({k:'h1',x:'참고문헌',pb:true});B.push({k:'ph',x:'[ 본문에서 인용한 원문만 — 저자(기관) (연도). 자료명. 발행처. URL(조회일) ]'});
+ B.push({k:'h1',x:'부록 A. 역할 분담'});var pp=personPages(t);B.push({k:'tbl',rows:[['팀원','맡은 장','분량']].concat(t.m.map(function(nm){return[nm,myChs(t,nm).map(function(i){return CH[i].n}).join(' · ')||'[미정]',pgTxt(pp[nm]||0)]}))});
+ B.push({k:'h1',x:'부록 B. AI 사용 · 검증 기록'});B.push({k:'tbl',rows:[['쓴 곳','도구 · 질문','받은 답','원문 대조','고친 것'],['','','','','']]});
+ dxBuild('MIS_report_'+t.k+'_draft.docx',B,function(e){if(m)m.textContent=e?e:'✅ 받았습니다 (MIS_report_'+t.k+'_draft.docx) — 빨간 글씨는 아직 빈 곳'})}
+document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('#dxM');if(b)misDx()});
+
+// ================= 12/4: 발표 PPT 초안 내려받기 (pptxgenjs, 누를 때만 불러옴) =================
+var PPTX_URL='https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js';
+function pxLoad(cb){if(window.PptxGenJS)return cb(null);var s=document.createElement('script');s.src=PPTX_URL;s.onload=function(){cb(window.PptxGenJS?null:'라이브러리 없음')};s.onerror=function(){cb('PPT 도구를 불러오지 못했습니다 — 인터넷 연결을 확인하고 다시 누르세요')};document.head.appendChild(s)}
+// D = {course, file, title, sub, team, members, date, rows:[{lab, who, head, need, say[], figs[], src[], note}], qa[], refs[]}
+function pxBuild(D,done){pxLoad(function(err){if(err){done(err);return}
+ try{var P=new PptxGenJS();P.layout='LAYOUT_WIDE';P.author=D.team;P.title=D.title;
+ var NV='1B2A4A',OR='B4542D',GR='64748B',F='Malgun Gothic';
+ var foot=function(s,n){s.addText(D.course+' · '+D.team,{x:0.4,y:7.05,w:9,h:0.3,fontFace:F,fontSize:10,color:GR});s.addText(String(n),{x:12.3,y:7.05,w:0.6,h:0.3,fontFace:F,fontSize:10,color:GR,align:'right'})};
+ var n=1,s=P.addSlide();s.background={color:NV};
+ s.addText(D.course+' 최종 발표',{x:0.7,y:0.8,w:12,h:0.5,fontFace:F,fontSize:16,color:'F8C9B4',bold:true});
+ s.addText(D.title||'[ 보고서 제목 ]',{x:0.7,y:1.6,w:12,h:1.6,fontFace:F,fontSize:34,color:'FFFFFF',bold:true,valign:'top',fit:'shrink'});
+ if(D.sub)s.addText(D.sub,{x:0.7,y:3.4,w:12,h:1.0,fontFace:F,fontSize:16,color:'E2E8F0',valign:'top',fit:'shrink'});
+ s.addText(D.team+'\n'+D.members,{x:0.7,y:5.2,w:12,h:1.0,fontFace:F,fontSize:16,color:'FFFFFF'});
+ s.addText(D.date,{x:0.7,y:6.3,w:12,h:0.4,fontFace:F,fontSize:13,color:'CBD5E1'});
+ s.addNotes('[표지 — 30초] 키워드: 팀 · 주제 · 연구 질문 한 줄 (원고를 읽지 않습니다)');
+ n++;s=P.addSlide();s.addText('발표 순서',{x:0.5,y:0.35,w:12,h:0.7,fontFace:F,fontSize:26,bold:true,color:NV});
+ var tb=[[{text:'순서',options:{bold:true,color:'FFFFFF',fill:{color:NV}}},{text:'내용',options:{bold:true,color:'FFFFFF',fill:{color:NV}}},{text:'발표자',options:{bold:true,color:'FFFFFF',fill:{color:NV}}}]];
+ D.rows.forEach(function(r,k){tb.push([String(k+1),r.lab,r.who||'[ 담당 미정 ]'])});
+ s.addTable(tb,{x:0.5,y:1.2,w:12.3,colW:[0.9,8.4,3.0],fontFace:F,fontSize:D.rows.length>10?11:13,border:{type:'solid',color:'CBD5E1',pt:0.75},rowH:0.36});
+ s.addNotes('[발표 순서] 자기 장은 그 장을 쓴 사람이 원고 없이 발표합니다.');foot(s,n);
+ D.rows.forEach(function(r){n++;s=P.addSlide();
+  s.addText(r.lab+'  ·  발표 '+(r.who||'[ 담당 미정 ]'),{x:0.5,y:0.25,w:12.3,h:0.35,fontFace:F,fontSize:12,color:OR,bold:true});
+  s.addText(r.head||r.ph||'[ 이 장의 핵심 주장 한 문장 — 가이드에 쓰면 여기 들어갑니다 ]',{x:0.5,y:0.6,w:12.3,h:1.1,fontFace:F,fontSize:r.head?24:20,bold:true,color:r.head?NV:'DC2626',valign:'middle',fit:'shrink'});
+  s.addShape(P.ShapeType.line,{x:0.5,y:1.78,w:12.3,h:0,line:{color:'E2E8F0',width:1.5}});
+  s.addText('말할 순서',{x:0.5,y:1.95,w:5.4,h:0.35,fontFace:F,fontSize:13,bold:true,color:GR});
+  s.addText((r.say.length?r.say:['[ 절 제목 ]']).map(function(x,k){return{text:x,options:{bullet:{type:'number'},breakLine:true}}}),{x:0.5,y:2.3,w:5.4,h:r.pts&&r.pts.length?1.9:3.3,fontFace:F,fontSize:17,color:'1F2937',valign:'top',paraSpaceAfter:8,fit:'shrink'});
+  if(r.pts&&r.pts.length)s.addText([{text:'우리 팀이 쓴 내용 (다듬어 쓰기)',options:{bold:true,color:'166534',breakLine:true}}].concat(r.pts.map(function(x){return{text:x,options:{bullet:true,breakLine:true}}})),{x:0.5,y:4.25,w:5.4,h:1.65,fontFace:F,fontSize:11,color:'334155',valign:'top',fill:{color:'F0FDF4'},fit:'shrink'});
+  if(r.pts&&r.pts.length)s.addText([{text:'우리 팀이 쓴 내용 (다듬어 쓰기)',options:{bold:true,color:'166534',breakLine:true}}].concat(r.pts.map(function(x){return{text:x,options:{bullet:true,breakLine:true}}})),{x:0.5,y:4.25,w:5.4,h:1.65,fontFace:F,fontSize:11,color:'334155',valign:'top',fill:{color:'F0FDF4'},fit:'shrink'});
+  s.addShape(P.ShapeType.rect,{x:6.2,y:1.95,w:6.6,h:3.9,fill:{color:'F8FAFC'},line:{color:'94A3B8',width:1,dashType:'dash'}});
+  s.addText((r.figs.length?r.figs.join('\n'):'[ 이 장의 그림 · 표 1개 ]')+'\n\n보고서와 같은 그림 · 표를 넣고 이 상자를 지웁니다',{x:6.4,y:2.1,w:6.2,h:3.6,fontFace:F,fontSize:14,color:'475569',align:'center',valign:'middle',fit:'shrink'});
+  if(r.src&&r.src.length)s.addText('근거: '+r.src.join(' / '),{x:0.5,y:6.0,w:12.3,h:0.9,fontFace:F,fontSize:10.5,color:GR,valign:'top',fit:'shrink'});
+  s.addNotes('[발표 '+(r.who||'담당 미정')+' — 원고 없이] 키워드: '+(r.say.length?r.say.join(' → '):'절 제목')+(r.note?'\n'+r.note:''));foot(s,n)});
+ n++;s=P.addSlide();s.addText('예상 질문과 답할 사람',{x:0.5,y:0.35,w:12,h:0.7,fontFace:F,fontSize:26,bold:true,color:NV});
+ s.addText(D.qa.map(function(q){return{text:q+'  →  답할 사람: [    ]',options:{bullet:true,breakLine:true}}}),{x:0.6,y:1.3,w:12,h:4.5,fontFace:F,fontSize:17,color:'1F2937',valign:'top',paraSpaceAfter:12});foot(s,n);
+ if(D.refs&&D.refs.length){n++;s=P.addSlide();s.addText('참고 자료',{x:0.5,y:0.35,w:12,h:0.7,fontFace:F,fontSize:26,bold:true,color:NV});
+  s.addText(D.refs.slice(0,14).map(function(x){return{text:x,options:{bullet:true,breakLine:true}}}),{x:0.6,y:1.2,w:12.2,h:5.6,fontFace:F,fontSize:12,color:'334155',valign:'top',fit:'shrink'});
+  s.addNotes('참고 자료는 보고서 참고문헌과 같게. 원문을 직접 확인한 것만 남깁니다.');foot(s,n)}
+ n++;s=P.addSlide();s.background={color:NV};s.addText('감사합니다 · 질문 받겠습니다',{x:0.7,y:2.8,w:12,h:1.2,fontFace:F,fontSize:32,bold:true,color:'FFFFFF',align:'center'});
+ P.writeFile({fileName:D.file}).then(function(){done(null,n)}).catch(function(e){done('저장 실패: '+e)})}catch(e){done('만들기 실패: '+e.message)}})}
+function pxBtn(id,label){return'<div class="kc" style="border-left-color:#b4542d"><button class="btn" type="button" id="'+id+'">⬇ '+label+'</button> <span class="mini" id="'+id+'M">헤드라인 · 말할 순서 · 발표자 · 그림 자리가 들어간 초안입니다. 받은 뒤 그림을 넣고 다듬으세요. 노트에는 키워드만 있습니다(원고 읽기 금지).</span></div>'}
+
+function misPx(){var t=T(),m=document.getElementById('pxMM');if(!t){if(m)m.textContent='팀을 먼저 고르세요';return}if(m)m.textContent='만드는 중…';
+ var rows=slideRows(t),seen={},rq=rqOf(t);
+ var D={course:'경영정보학개론',file:'MIS_final_'+t.k+'_draft.pptx',title:g('ko')||('「'+(TPN[t.tp]||'우리 주제')+'」 탐구'),sub:rq&&!svcHit(t,rq).length?'연구 질문: '+rq:'[ 연구 질문 — 개념 중심으로 ]',team:t.n,members:t.m.join(' · '),date:'2026. 12. 21.',
+  rows:rows.map(function(r){var cc=clCheck(t,r.i),first=!seen[r.i];seen[r.i]=1;
+   return{lab:CH[r.i].n+'장 · '+r.ttl,who:r.who,head:first?cc.v:(r.say[0]||''),ph:first&&cc.why&&!cc.v?'[ '+cc.why+' ]':'',say:r.say,figs:r.figs,src:[],note:(cc.long&&first?'헤드라인이 깁니다 — 40자 안팎 한 문장으로 줄이기\n':'')+(r.st!=='done'?'보고서 '+CH[r.i].n+'장이 아직 완료 전입니다':'')}}),
+  qa:['그 숫자의 출처(원문)는 무엇인가?','비슷한 개념과 무엇이 다른가?','AI로 찾은 내용은 어떻게 확인했나?'],refs:['[ 원문 자료 1 — 기관 · 자료명 · 연도 ]','[ 원문 자료 2 — 공공기관 보고서 · 공시 · 법령 · 논문 ]','[ 원문 자료 3 ]','보고서 참고문헌과 같게 — 기사만으로 된 근거는 쓰지 않습니다']};
+ pxBuild(D,function(e,n){if(m)m.textContent=e?e:'✅ '+n+'장짜리 초안을 받았습니다 (MIS_final_'+t.k+'_draft.pptx) — 빨간 글씨는 아직 빈 곳'})}
+document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('#pxM');if(b)misPx()});
 
 // ================= 메뉴 · 화면 =================
 function exGuide(){
@@ -905,7 +1134,7 @@ function VIEWS(){return[['topic','① 우리 주제 · 목차 합의',''],['role
 function buildMenu(){
  var m=$('menu');m.innerHTML='';
  m.appendChild(mk('div','mh','시작'));
- var tb=mk('button','common tdy-menu'+(cur.view==='today'?' active':''),'📌 오늘 11/30(월) — 할 일 순서');tb.type='button';tb.onclick=function(){cur.view='today';save();show()};m.appendChild(tb);
+ var tb=mk('button','common tdy-menu'+(cur.view==='today'?' active':''),(new Date()<new Date(2026,11,8)?'📌 12/7(월) 할 일 · 남은 일정':'📌 남은 일정 · 내 장 · 자료'));tb.type='button';tb.onclick=function(){cur.view='today';save();show()};m.appendChild(tb);
  var ib=mk('button','common'+(cur.view==='intro'?' active':''),'📘 처음 읽기 — 쓰는 법 · 일정');ib.type='button';ib.onclick=function(){cur.view='intro';save();show()};m.appendChild(ib);
  var bb=mk('button','common'+(cur.view==='board'?' active':''),'📊 전체 팀 현황 (교수 · 편집 담당)');bb.type='button';bb.onclick=function(){cur.view='board';save();show()};m.appendChild(bb);
  m.appendChild(mk('div','mh','우리 팀 고르기'));
@@ -928,7 +1157,7 @@ function meBar(){var t=T(),box=$('meBox');if(!t||cur.view==='intro'||cur.view===
  $('meSel').onchange=function(){me=this.value;store('misr-me-'+t.k,me);show()};sync()}
 function show(){
  buildMenu();meBar();var t=T(),v=cur.view,gd=$('guide'),p=$('prev'),title;
- if(v==='today'){title='📌 11/30(월) 오늘 할 일'+(t?' — '+t.n:'');gd.innerHTML=todayView(t);p.innerHTML=t?coverSkel(t)+frontSkel(t):coverSkel(null)}
+ if(v==='today'){title='📌 남은 수업 2번 (12/7 · 12/14)'+(t?' — '+t.n:'');gd.innerHTML=todayView(t);p.innerHTML=t?coverSkel(t)+frontSkel(t):coverSkel(null)}
  else if(v==='board'){title='📊 전체 팀 현황';gd.innerHTML=boardView();p.innerHTML=boardPrev();
   [].forEach.call(gd.querySelectorAll('[data-go]'),function(td){td.onclick=function(){var a=td.dataset.go.split('|');if(cur.team!==a[0]){cur.team=a[0];loadTeam()}cur.view=a[1];save();show()}});
   $('bdR').onclick=function(){loadBoard(show)};if(!offline&&Date.now()-boardAt>30000)loadBoard(show)}
@@ -940,7 +1169,7 @@ function show(){
  else if(v==='drive'){title=t.n+' › ③ 기본 틀 → 구글 드라이브';gd.innerHTML=driveView(t);p.innerHTML=coverSkel(t)+frontSkel(t)}
  else if(/^c\d$/.test(v)){var i=+v.slice(1);title=t.n+' › '+chTitle(i);gd.innerHTML=chGuide(i,t);p.innerHTML=chapterSkel(i,t)}
  else if(v==='ref'){title=t.n+' › 참고문헌 · 부록';gd.innerHTML=refGuide();p.innerHTML=backSkel()}
- else if(v==='slide'){title=t.n+' › ⑥ 발표 (12/21)';gd.innerHTML=slideGuide(t);p.innerHTML=slideOutline(t)}
+ else if(v==='slide'){title=t.n+' › ⑥ 발표 (12/21)';gd.innerHTML=pxBtn('pxM','발표 PPT 초안 내려받기 (.pptx)')+dxBtn('dxM','보고서 초안 내려받기 (Word .docx)','목차 · 담당 · 핵심 주장 · 절마다 쓸 것 · 자료 후보가 들어간 초안. 다 쓰면 학교 한글 서식으로 옮깁니다.')+slideGuide(t);p.innerHTML=slideOutline(t)}
  else if(v==='chk'){title=t.n+' › ⑤ 제출 전 점검표';gd.innerHTML=chkGuide(t);p.innerHTML=fullSkel(t);
   [].forEach.call(gd.querySelectorAll('[data-ck]'),function(cb){cb.onchange=function(){if(!me){alert('맨 위 「나는」에서 내 이름을 먼저 고르세요.');cb.checked=!cb.checked;return}put(cb.dataset.ck,cb.checked?me:'');show()}})}
  else{cur.view='intro';return show()}
