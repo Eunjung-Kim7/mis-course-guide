@@ -740,7 +740,7 @@ function slideOutline(t){var rows=slideRows(t),h='<h1>발표 목차 — 보고�
   '<p><b>보여 줄 것:</b> '+(r.figs.length?esc(r.figs.join(' · ')):'[ 이 장의 그림 · 표 1개 ]')+'</p>'+
   '<p><b>발표자 노트 — 말할 순서:</b> '+esc(r.say.join(' → '))+'</p>'+
   '<p><b>발표자:</b> '+(r.who?esc(r.who):'[ 장 담당 미정 ]')+(r.st!=='done'?' <span style="color:#b4542d">· 보고서 '+CH[r.i].n+'장 아직 완료 전</span>':'')+'</p>'});
- h+='<h2>'+(rows.length+2)+'. 질의응답</h2><p>예상 질문 3개와 답할 사람: 「그 숫자 출처는?」 「비슷한 개념과 무엇이 다른가?」 「AI로 찾은 내용은 어떻게 확인했나?」</p>';return h}
+ h+='<p style="color:#6b7280">[ 질의응답 없음 · 12분 = 발표 11 + 교체 1 ]</p>';return h}
 function slideGuide(t){var rows=slideRows(t),ready=rows.filter(function(r){return !r.need}).length;
  return '<h2>⑥ 발표 — 12/21 · 발표 목차는 보고서에서 자동으로</h2><div class="kc big"><b>보고서를 쓰면 발표 목차가 오른쪽에 저절로 만들어집니다.</b><br>장마다 「핵심 주장 한 문장」 → <b>슬라이드 헤드라인</b>, 우리 주제의 그림 · 표 → <b>보여 줄 것</b>, 절 제목 → <b>말할 순서</b>, 장 담당 → <b>발표자</b>. <span class="hl">헤드라인 준비 '+ready+'/'+rows.length+'</span></div>'+
  '<div class="kc"><b>발표는 보고서 요약이 아니라 「주장 하나를 증명하는 순서」</b> — 문제 → 개념 → 가치 구조 → 증거(사례) → 결론. 슬라이드 1장 = 헤드라인(결론 한 문장) + 그림 하나, 말은 발표자 노트에.</div>'+
@@ -755,12 +755,62 @@ function slideGuide(t){var rows=slideRows(t),ready=rows.filter(function(r){retur
 var CHK=[['원고 점검 (장 담당 · 편집 담당)',['모든 장의 자가점검을 마쳤다','절 번호가 합의한 목차와 같다 (빠진 절 없음 — 세부 항목은 소제목으로 꼭 나누지 않아도 됨)','필수 그림 · 표가 있고 제목 · 출처 줄이 있다 (선택 도표는 없어도 됨)','출처 없는 숫자 · 인용이 없다','「~다」체 · 소감 문장 없음 · e비즈니스 서비스 소개 문장 없음','AI를 쓴 곳이 부록 B에 있다']],
  ['Ⅱ · Ⅲ · Ⅳ장 내용 (평가 핵심)',['정의마다 출처가 있고 비슷한 개념과의 차이를 같은 기준으로 비교했다','가치 제안이 「누구에게 무엇을」 한 문장으로 있다','정보 흐름에 입력자 · 데이터 · 사용자 · 다른 시스템이 있다','지표마다 뜻 · 단위 · 측정 방법 · 주기가 있다(비율은 분자 ÷ 분모)','위험과 통제의 짝이 맞는다','Ⅳ장 사례에 원문 주소 · 날짜 · 확인일이 있다','흐름도에 결과 확인 · 예외 처리 · 기록이 있다','Ⅳ장 비교가 같은 업무 · 같은 조건이고, 회사 발표와 외부 확인을 구분했다','Ⅶ장 전망 → Ⅷ장 결론 순서이고, 결론이 Ⅰ장 연구 질문 · 예상 답에 직접 답한다']],
  ['제출 전 (편집 담당)',['표지: 국문명 · 영문명 · 팀명 · 팀원 · 학번 · 제출일 · 편집 담당','본문(Ⅰ장 첫 쪽 ~ Ⅷ장 끝)이 우리 팀 목표(팀원 수 × 4쪽) 이상 · 사람마다 4쪽 내외','목차 새로고침 · 그림 · 표 차례 쪽 번호 확인','[ ] 자리와 안내 문구가 남아 있지 않다 · 예시 보고서 문장이 없다','글자 크기 · 줄 간격 · 표 글자 10pt','본문 출처와 참고문헌 1:1','부록 A · B (C는 관련 있을 때)','파일 → 다운로드 → PDF · 파일명 MIS이슈탐구_팀명_최종.pdf → DOOR']],
- ['발표자료 (발표자료 편집 담당)',['헤드라인이 결론 한 문장이다','개념 · 가치 구조 · 사례 슬라이드가 있다','보고서와 그림 · 숫자 · 용어가 같다','리허설로 시간을 쟀다','예상 질문 3개와 답할 사람이 정해져 있다']]];
+ ['발표자료 (발표자료 편집 담당)',['헤드라인이 결론 한 문장이다','개념 · 가치 구조 · 사례 슬라이드가 있다','보고서와 그림 · 숫자 · 용어가 같다','리허설로 시간을 쟀다','12분(발표 11 · 교체 1) 안에 끝나고 교체 순서를 맞췄다']]];
 function chkGuide(t){
  var n=0,d=0,h='';
  CHK.forEach(function(gr,gi){h+='<h3>'+esc(gr[0])+'</h3><ul class="chk">';gr[1].forEach(function(x,xi){var k='ck'+gi+'_'+xi,v=g(k);n++;if(v)d++;h+='<li class="'+(v?'done':'')+'"><input type="checkbox" data-ck="'+k+'"'+(v?' checked':'')+'><span>'+esc(x)+(v?' <small style="color:#8a8578">✓ '+esc(v)+'</small>':'')+'</span></li>'});h+='</ul>'});
  return '<h2>⑤ 점검표</h2><p style="font-size:13px;color:#6b7280">팀 공유로 저장되고, 누가 확인했는지 남습니다.</p>'+needMe()+'<div class="bar"><i style="width:'+(n?Math.round(d/n*100):0)+'%"></i></div><p style="font-size:12.5px;color:#6b7280">'+d+' / '+n+'</p>'+h;
 }
+
+// ================= 12/14: 🎤 발표자료 가이드 (팀 고르기 전에도 보임) =================
+var PRT=[[-1,'표지 · 연구 질문 한 줄','0:30'],[0,'','1:00'],[1,'','1:30'],[2,' ★','2:30'],[3,' ★','2:00'],[4,'','1:00'],[5,'','1:00'],[6,'','0:30'],[7,'','1:00']];
+function bvL(k,key){if(cur.team===k)return g(key)||'';var o=(BOARD[k]||{})[key];return o&&typeof o==='object'?String(o.v||''):String(o||'')}
+function lnk(u,lab){return /^https?:\/\//.test(u)?'<a href="'+esc(u)+'" target="_blank" rel="noopener" style="font-weight:800">'+lab+' ↗</a>':'<span style="color:#b4542d;font-weight:700">미등록</span>'}
+var DRV={teamE:{dir:'1CygZaHTjbRJv_13cHVMoyJH8_Z-wI0Vh',doc:'https://drive.google.com/file/d/1GIxSFanmuuvYHdbBs72RKYCfjiQztmeU/view',docN:'양식 PDF(12/7)'},
+ jo4:{dir:'1oxRxwRvJY5n7E5jCHrmH7ywyEgz3kUN5',doc:'https://docs.google.com/document/d/1LVnfpKLTxiHcsWu_lrM-eFGZ16fly9a1jnIAHyVU8qo/edit',docN:'제목 없는 문서(12/7)',sl:'https://docs.google.com/presentation/d/1uCgyP3FO4Jk9rj2Fd3bmUpwxa5ktrDljVHRJlzsczSA/edit',slN:'제목 없는 프레젠테이션(12/7)'},
+ jo6:{dir:'1AiCUfuWXKlSEiubwaCT6Dzl0c58DkEr5',doc:'https://docs.google.com/document/d/1i2zzzUj1MmyWW2YNLdMVc3nIorVnqt59XGH8BdVOmRs/edit',docN:'결과보고서 구글 문서(12/13)'},
+ won:{dir:'1Cp71FsDsSXAndNtz759hJE2zIdmzNfbI',doc:'https://docs.google.com/document/d/1ZOEb2e3fkE7CXG5x5BwpRsCOnYROP1WkAiQEECSeyyo/edit',docN:'최종보고서 구글 문서(12/7)'},
+ good:{dir:'13N0kh76Wb_1h42M_WS-RVQ2dz1_MEsnd',doc:'https://docs.google.com/document/d/1xcL31PIE0uPl4ukdPOl8Ny4WvQBGi_ITpn00ty4QKHE/edit',docN:'최종보고서 제출용(12/13)'},
+ cond:{dir:'17ufCX3lp6q_CSPYWALlAygreRcFgGdga'},
+ teamK:{dir:'1gYumUIkhLWZO0jI-ODDah_wmZi1P1MRy',doc:'https://drive.google.com/file/d/1kPc1kfRifYo13HJcyusIAvL_eRdIPU2-/view',docN:'보고서 초안 Word(12/7)'},
+ t6:{dir:'1zr2X7u6u04vwTsw2lcs3EkKgBO3A6NMO'}};
+function cell(k,key,dk){var u=bvL(k,key),d=DRV[k]||{};if(/^https?:\/\//.test(u))return lnk(u,'열기');if(dk==='dir'&&d.dir)return '<a href="https://drive.google.com/drive/folders/'+d.dir+'" target="_blank" rel="noopener" style="font-weight:700">팀 폴더 ↗</a>';if(d[dk])return '<a href="'+d[dk]+'" target="_blank" rel="noopener" style="font-weight:700">드라이브 파일 ↗</a><br><small style="color:#6b7280">'+esc(d[dk+'N']||'')+' · 링크 미등록</small>';return '<span style="color:#b4542d;font-weight:700">없음</span>'}
+function presView(t){
+ var h='<h2>🎤 발표자료 가이드 — 12/21(월)</h2>'+
+ '<div class="kc big"><b>팀당 12분 = 발표 11분 + 교체 1분 · <span class="hl">질의응답 없음</span></b><br>장을 쓴 사람이 그 장을 발표합니다 · <b>원고 읽기 금지</b> · 발표자료는 <b>보고서와 같은 그림 · 숫자 · 용어</b>.</div>'+
+ '<div class="kc" style="border-left-color:#b4542d"><b>제출 — 12/21(월)까지</b> · 발표자료 PDF <b>MIS이슈탐구_팀명_발표.pdf</b> · 보고서 PDF <b>MIS이슈탐구_팀명_최종.pdf</b> → <b>DOOR</b> + 교수님 구글 드라이브 제출 폴더</div>';
+ // 팀별 링크
+ h+='<h3>🔗 팀별 발표자료 · 보고서 — 팀이 등록한 링크</h3><p style="font-size:12.5px;color:#6b7280">「③ 기본 틀 → 구글 드라이브」에 등록한 링크입니다. 등록 전이면 교수님이 팀 드라이브에서 찾은 파일(12/14 기준)을 대신 보여 줍니다 — <b>③에서 최신 링크를 등록하세요.</b> 팀 폴더가 공유된 사람만 열립니다.'+(offline?' <b style="color:#b4542d">배포 주소에서 열어야 다른 팀 링크가 보입니다.</b>':'')+'</p><div style="overflow-x:auto"><table class="t"><tr><th>팀 · 주제</th><th>🖥 발표자료</th><th>📄 보고서</th><th>📁 폴더</th><th>우리 팀 화면</th></tr>'+
+ TEAMS.map(function(x){var me1=t&&t.k===x.k;return '<tr'+(me1?' style="background:#fff8e6"':'')+'><td><b>'+esc(x.n)+'</b><br><small>'+esc(TPN[x.tp]||'')+'</small></td><td>'+cell(x.k,'lk_sl','sl')+'</td><td>'+cell(x.k,'lk_doc','doc')+'</td><td>'+cell(x.k,'lk_dir','dir')+'</td><td><button type="button" class="btn" style="padding:3px 8px;font-size:12px" data-pgo="'+esc(x.k)+'|slide">⑥ 발표 목차</button> <button type="button" class="btn" style="padding:3px 8px;font-size:12px" data-pgo="'+esc(x.k)+'|drive">③ 링크 등록</button></td></tr>'}).join('')+'</table></div>';
+ // 만드는 순서
+ h+='<h3>만드는 순서 — 보고서에서 출발</h3><ol class="steps">'+
+ '<li><span class="t">① 보고서 장마다 「핵심 주장 한 문장」 → 슬라이드 헤드라인</span><span class="w">각 장 화면의 함께 쓰기 칸. 비어 있으면 발표 목차에 빨간 자리로 남습니다.</span></li>'+
+ '<li><span class="t">② 「⑥ 발표 목차」에서 PPT 초안 내려받기 → 구글 슬라이드에 올리기</span><span class="w">헤드라인 · 보여 줄 그림 · 말할 순서 · 발표자가 이미 들어 있습니다. 노트에는 키워드만.</span></li>'+
+ '<li><span class="t">③ 그림 · 표는 보고서와 같은 것</span><span class="w">「그림」 폴더에서 그대로. 숫자 · 용어 · 출처도 보고서 기준.</span></li>'+
+ '<li><span class="t">④ 「🎤 발표」 슬라이드만 11분 안에 · 「상세」는 숨김</span><span class="w">내용은 다 넣되, 발표 때는 헤드라인 슬라이드만 설명합니다. 숨긴 상세 슬라이드도 파일에 남아 평가에 들어갑니다.</span></li>'+
+ '<li><span class="t">⑤ 12/18~20 리허설 1회 — 시간을 잽니다</span><span class="w">넘치면 Ⅱ장을 줄이고 ★ Ⅲ · Ⅳ장은 지킵니다.</span></li>'+
+ '<li><span class="t">⑥ PDF로 저장 → 12/21까지 DOOR + 교수님 드라이브</span><span class="w">구글 슬라이드: 파일 → 다운로드 → PDF 문서.</span></li></ol>';
+ // 시간 배분
+ h+='<h3>⏱ 11분 시간 배분 (예시)</h3><div style="overflow-x:auto"><table class="t"><tr><th>순서</th><th>시간</th><th>발표자</th></tr>'+PRT.map(function(r){var nm=r[0]<0?'표지 · 연구 질문 한 줄':CH[r[0]].n+'. '+CH[r[0]].t+r[1],who=t?(r[0]<0?(ownOf(t,0)||'[ Ⅰ장 담당 ]'):(ownOf(t,r[0])||'<span style="color:#b4542d">[ 담당 미정 ]</span>')):'—';return '<tr><td>'+esc(nm)+'</td><td>'+r[2]+'</td><td>'+(t?(r[0]<0?esc(who):who.indexOf('<span')===0?who:esc(who)):'—')+'</td></tr>'}).join('')+'<tr><td colspan="3"><b>교체 1분</b> — 다음 발표자는 앞 사람 마지막 슬라이드에서 미리 일어섭니다. 질의응답 없음.</td></tr></table></div>';
+ // 우리 팀 상태
+ if(t){var rows=slideRows(t),miss=rows.filter(function(r,k){return r.need&&rows.findIndex(function(q){return q.i===r.i})===k});
+  h+='<h3>우리 팀 지금 — '+esc(t.n)+'</h3><div class="kc">헤드라인 비어 있는 장 <b>'+miss.length+'개</b>'+(miss.length?'<br><span style="color:#b4542d">비어 있는 장: '+miss.map(function(r){return CH[r.i].n+'장('+esc(r.who||'담당 미정')+')'}).join(' · ')+'</span>':' — 모두 준비됨')+'<br>🖥 발표자료 '+lnk(g('lk_sl'),'열기')+' · 📄 보고서 '+lnk(g('lk_doc'),'열기')+'</div>'+pxBtn('pxM','발표 PPT 초안 내려받기 (.pptx)');}
+ else h+='<div class="stuck"><b>왼쪽에서 우리 팀을 고르면</b> 발표자 · 비어 있는 헤드라인 · PPT 초안 받기가 여기에 나타납니다.</div>';
+ // 슬라이드 규칙
+ h+='<h3>슬라이드 규칙 5가지</h3><ol class="steps">'+
+ '<li><span class="t">한 장에 메시지 하나 — 제목은 결론 한 문장</span></li>'+
+ '<li><span class="t">글은 3줄 이내 · 말할 것은 발표자 노트에 키워드로</span></li>'+
+ '<li><span class="t">그림 · 표 하나 + 출처 한 줄 (기관 · 연도)</span></li>'+
+ '<li><span class="t">숫자 · 용어는 보고서와 똑같이</span></li>'+
+ '<li><span class="t">★ Ⅲ장(가치 구조) · Ⅳ장(사례 비교)에 시간을 가장 많이</span></li></ol>'+
+ '<div class="ex"><div class="bad">✗ 헤드라인 「현황 분석」 (제목형)</div><div class="good">✓ 「데이터를 먼저 정리한 기업만 AI 효과를 본다」 (결론형 · 가상 예시)</div></div>';
+ // 평가
+ h+='<h3>평가 — 발표 6% (프로젝트 30% 안)</h3><p style="font-size:13px">강좌 개요 「2-3 최종 산출물 품질 기준」의 A~D로 봅니다.</p><div style="overflow-x:auto"><table class="t"><tr><th>A</th><td>개념 · 경계가 정확하고, 특징 · 구조 · 활용 · 사례 · 가치 · 한계 · 향후 방향이 하나의 논리로 이어지며, 핵심 주장과 자료의 출처가 명확함</td></tr><tr><th>B</th><td>개념과 사례는 정확하나 일부 구간의 근거 · 연결이 약함</td></tr><tr><th>C</th><td>필수 항목은 있으나 나열에 그쳐 팀의 해석 · 연결이 드러나지 않음</td></tr><tr><th>D</th><td>개념 오류 · 범위 혼동, 근거 부족, 출처 · AI 검증이 확인되지 않음</td></tr></table></div>';
+ // 리허설
+ h+='<h3>리허설 점검 (12/18~20)</h3><ul class="chk"><li>☐ 11분 안에 끝났다 (시간을 쟀다)</li><li>☐ 모든 팀원이 자기 장을 원고 없이 설명했다</li><li>☐ 헤드라인이 모두 결론 문장이다</li><li>☐ 그림 · 숫자 · 용어가 보고서와 같다</li><li>☐ 교체 순서를 한 번 맞춰 봤다</li><li>☐ PDF로 저장해 글자 · 그림이 깨지지 않는지 봤다</li></ul>'+
+ '<div class="stuck"><b>막혔을 때</b><br>· 헤드라인이 안 나온다 → 보고서 그 장의 「핵심 주장 한 문장」부터<br>· 글이 너무 많다 → 화면은 헤드라인 + 그림만, 말할 것은 노트로<br>· 시간이 넘친다 → Ⅱ장을 줄이고 ★ Ⅲ · Ⅳ장은 지킨다</div>';
+ return h}
+window.addEventListener('message',function(e){if(e.data&&e.data.misrView){cur.view=e.data.misrView;save();show()}});
 // ================= 전체 팀 현황 (교수 · 편집 담당) =================
 var BOARD={},boardAt=0;
 function loadBoard(cb){if(offline){cb();return}var left=TEAMS.length;TEAMS.forEach(function(t){fetch(URL_+'?key='+KEY_+'&op=pull&team='+encodeURIComponent(PFX+t.k)+'&since=0&t='+Date.now()).then(function(r){return r.json()}).then(function(j){var o={};Object.keys((j&&j.f)||{}).forEach(function(k){o[k]=parse(j.f[k])});BOARD[t.k]=o}).catch(function(){}).then(function(){if(--left===0){boardAt=Date.now();cb()}})})}
@@ -1170,7 +1220,7 @@ function pxBuild(D,done){pxLoad(function(err){if(err){done(err);return}
   if(lines&&lines.length)d.addText(lines.map(function(x){var hd=/^■/.test(x);return{text:x,options:{bold:hd,color:hd?NV:(/^\[ /.test(x)?'DC2626':'1F2937'),bullet:!hd,breakLine:true}}}),{x:0.5,y:1.5,w:12.3,h:5.3,fontFace:F,fontSize:12.5,valign:'top',paraSpaceAfter:5,fit:'shrink'});
   if(fg&&fg.t==='img'){if(fg.data){var bw=12.3,bh=4.7,ra=(fg.w||4)/(fg.h||3),iw=bw,ih=bw/ra;if(ih>bh){ih=bh;iw=bh*ra}d.addImage({data:fg.data.replace(/^data:/,''),x:0.5+(bw-iw)/2,y:1.5+(bh-ih)/2,w:iw,h:ih})}else d.addText('[ 그림을 불러오지 못했습니다 — 가이드에서 다시 받아 넣기 ]',{x:0.5,y:3,w:12.3,h:1,fontFace:F,fontSize:16,color:'DC2626',align:'center'});if(fg.src)d.addText(fg.src,{x:0.5,y:6.35,w:12.3,h:0.4,fontFace:F,fontSize:11,color:GR,align:'center',fit:'shrink'})}
   if(fg&&fg.t==='tbl'&&tr){var nc=Math.max.apply(null,tr.map(function(x){return x.length}));var rows=tr.map(function(rw,ri){var o=[];for(var c=0;c<nc;c++)o.push({text:String(rw[c]||''),options:ri===0?{bold:true,color:'FFFFFF',fill:{color:NV}}:{}});return o});d.addTable(rows,{x:0.5,y:1.5,w:12.3,fontFace:F,fontSize:nc>5?9:10.5,border:{type:'solid',color:'CBD5E1',pt:0.75},valign:'middle',autoPage:false});if(fg.src)d.addText(fg.src,{x:0.5,y:6.6,w:12.3,h:0.35,fontFace:F,fontSize:10,color:GR,fit:'shrink'})}
-  d.addNotes('[상세 — 쇼에서 건너뜁니다] 발표 '+(D.min||12)+'분 동안은 「발표」 슬라이드만 설명하고, 이 슬라이드는 보고서와 같은 내용을 파일에 남기는 용도입니다. 질문이 나오면 이 슬라이드를 열어 답합니다.');foot(d,n)};
+  d.addNotes('[상세 — 쇼에서 건너뜁니다] 발표 '+(D.min||12)+'분 동안은 「발표」 슬라이드만 설명하고, 이 슬라이드는 보고서와 같은 내용을 파일에 남기는 용도입니다. 발표 시간에는 설명하지 않습니다.');foot(d,n)};
  var detAll=function(r){(r.det||[]).forEach(function(x){if(x.fg&&x.fg.t==='tbl'&&x.fg.rows&&x.fg.rows.length){var hd=x.fg.rows[0],body=x.fg.rows.slice(1),ps=[],cur=[],c=0;body.forEach(function(rw){var k=40+rw.join('').length;if(cur.length&&(c+k>900||cur.length>=10)){ps.push(cur);cur=[];c=0}cur.push(rw);c+=k});if(cur.length||!ps.length)ps.push(cur);ps.forEach(function(pg,pi){det(r,x.ttl+(ps.length>1?' ('+(pi+1)+'/'+ps.length+')':''),null,x.fg,[hd].concat(pg))})}
    else if(x.fg){det(r,x.ttl,null,x.fg)}
    else{var pg=pxPages(x.lines,1400);pg.forEach(function(ls,pi){det(r,x.ttl+(pg.length>1?' ('+(pi+1)+'/'+pg.length+')':''),ls)})}})};
@@ -1189,12 +1239,11 @@ function pxBuild(D,done){pxLoad(function(err){if(err){done(err);return}
   s.addText((r.figs.length?r.figs.join('\n'):'[ 이 장의 그림 · 표 1개 ]')+'\n\n보고서와 같은 그림 · 표를 넣고 이 상자를 지웁니다',{x:6.4,y:2.1,w:6.2,h:3.6,fontFace:F,fontSize:14,color:'475569',align:'center',valign:'middle',fit:'shrink'});}
   if(r.src&&r.src.length)s.addText('근거: '+r.src.join(' / '),{x:0.5,y:6.0,w:12.3,h:0.9,fontFace:F,fontSize:10.5,color:GR,valign:'top',fit:'shrink'});
   s.addNotes('[발표 '+(r.who||'담당 미정')+' — 원고 없이] 키워드: '+(r.say.length?r.say.join(' → '):'절 제목')+(r.note?'\n'+r.note:''));foot(s,n);detAll(r)});
- n++;s=P.addSlide();s.addText('예상 질문과 답할 사람',{x:0.5,y:0.35,w:12,h:0.7,fontFace:F,fontSize:26,bold:true,color:NV});
- s.addText(D.qa.map(function(q){return{text:q+'  →  답할 사람: [    ]',options:{bullet:true,breakLine:true}}}),{x:0.6,y:1.3,w:12,h:4.5,fontFace:F,fontSize:17,color:'1F2937',valign:'top',paraSpaceAfter:12});foot(s,n);
+
  if(D.refs&&D.refs.length){n++;s=P.addSlide();s.addText('참고 자료',{x:0.5,y:0.35,w:12,h:0.7,fontFace:F,fontSize:26,bold:true,color:NV});
   s.addText(D.refs.slice(0,14).map(function(x){return{text:x,options:{bullet:true,breakLine:true}}}),{x:0.6,y:1.2,w:12.2,h:5.6,fontFace:F,fontSize:12,color:'334155',valign:'top',fit:'shrink'});
   s.addNotes('참고 자료는 보고서 참고문헌과 같게. 원문을 직접 확인한 것만 남깁니다.');foot(s,n)}
- n++;s=P.addSlide();s.background={color:NV};s.addText('감사합니다 · 질문 받겠습니다',{x:0.7,y:2.8,w:12,h:1.2,fontFace:F,fontSize:32,bold:true,color:'FFFFFF',align:'center'});
+ n++;s=P.addSlide();s.background={color:NV};s.addText('감사합니다',{x:0.7,y:2.8,w:12,h:1.2,fontFace:F,fontSize:32,bold:true,color:'FFFFFF',align:'center'});
  P.writeFile({fileName:D.file}).then(function(){done(null,n,mic)}).catch(function(e){done('저장 실패: '+e)})}catch(e){done('만들기 실패: '+e.message)}})}
 function pxBtn(id,label){return'<div class="kc" style="border-left-color:#b4542d"><button class="btn" type="button" id="'+id+'">⬇ '+label+'</button> <span class="mini" id="'+id+'M"><b style="color:#b4542d">슬라이드 장수는 시간에 맞추지 않습니다.</b> 들어가야 할 내용은 모두 넣고, 발표 '+(window.PX_MIN||12)+'분 동안은 <b>🎤 발표 슬라이드</b>만 설명합니다. 「상세」 슬라이드(절별 내용 · 표 · 그림)는 쇼에서 건너뛰지만 파일에 남아 평가에 들어갑니다. 노트에는 키워드만 있습니다(원고 읽기 금지).</span></div>'}
 
@@ -1277,10 +1326,11 @@ function buildMenu(){
  m.appendChild(mk('div','mh','시작'));
  var tb=mk('button','common tdy-menu'+(cur.view==='today'?' active':''),(new Date()<new Date(2026,11,8)?'📌 12/7(월) 할 일 · 남은 일정':'📌 남은 일정 · 내 장 · 자료'));tb.type='button';tb.onclick=function(){cur.view='today';save();show()};m.appendChild(tb);
  var ib=mk('button','common'+(cur.view==='intro'?' active':''),'📘 처음 읽기 — 쓰는 법 · 일정');ib.type='button';ib.onclick=function(){cur.view='intro';save();show()};m.appendChild(ib);
+ var pb=mk('button','common'+(cur.view==='pres'?' active':''),'🎤 발표자료 가이드 (12/21) · 팀별 링크');pb.type='button';pb.onclick=function(){cur.view='pres';save();show()};m.appendChild(pb);
  var bb=mk('button','common'+(cur.view==='board'?' active':''),'📊 전체 팀 현황 (교수 · 편집 담당)');bb.type='button';bb.onclick=function(){cur.view='board';save();show()};m.appendChild(bb);
  m.appendChild(mk('div','mh','우리 팀 고르기'));
  TEAMS.forEach(function(t){
-  var open=cur.team===t.k&&cur.view!=='intro'&&cur.view!=='board'&&cur.view!=='ex';
+  var open=cur.team===t.k&&cur.view!=='intro'&&cur.view!=='board'&&cur.view!=='ex'&&cur.view!=='pres';
   var b=mk('button','topic-btn'+(open?' active':''),'<span>'+esc(t.n)+'<small>'+esc(TPN[t.tp])+'</small></span><span class="arrow">▼</span>');b.type='button';
   b.onclick=function(){if(open){cur.view='intro'}else{if(cur.team!==t.k){cur.team=t.k;loadTeam()}cur.view='topic'}save();show()};
   m.appendChild(b);
@@ -1302,6 +1352,9 @@ function show(){
  else if(v==='board'){title='📊 전체 팀 현황';gd.innerHTML=boardView();p.innerHTML=boardPrev();
   [].forEach.call(gd.querySelectorAll('[data-go]'),function(td){td.onclick=function(){var a=td.dataset.go.split('|');if(cur.team!==a[0]){cur.team=a[0];loadTeam()}cur.view=a[1];save();show()}});
   $('bdR').onclick=function(){loadBoard(show)};if(!offline&&Date.now()-boardAt>30000)loadBoard(show)}
+ else if(v==='pres'){title='🎤 발표자료 가이드 — 12/21'+(t?' · '+t.n:'');gd.innerHTML=presView(t);p.innerHTML=t?slideOutline(t):'<p class="empty">왼쪽에서 우리 팀을 고르면<br>우리 팀 발표 목차가 여기에 나타납니다.</p>';
+  [].forEach.call(gd.querySelectorAll('[data-pgo]'),function(b){b.onclick=function(){var a=b.dataset.pgo.split('|');if(a[0]&&cur.team!==a[0]){cur.team=a[0];loadTeam()}cur.view=a[1];save();show();gd.scrollTop=0}});
+  if(!offline&&Date.now()-boardAt>30000)loadBoard(show)}
  else if(v==='ex'){title='📗 작성 예시 보고서 — 가상 · 그대로 쓰면 안 됨';gd.innerHTML=exGuide();p.innerHTML=exFull()}
  else if(!t||v==='intro'){title='처음 읽기 — 최종보고서 · 발표자료 편집 가이드';gd.innerHTML=intro();p.innerHTML='<p class="empty">왼쪽에서 우리 팀을 고르면<br>우리 팀 보고서의 뼈대가 여기에 나타납니다.</p>'+coverSkel(null)}
  else if(v==='topic'||v==='design'){title=t.n+' › ① 우리 주제 · 목차 합의';gd.innerHTML=topicView(t);p.innerHTML=coverSkel(t)+frontSkel(t)}
@@ -1362,6 +1415,7 @@ $('bPdf').onclick=printAll;
 // 시작
 try{var c=JSON.parse(store('misrg3-cur')||'null');if(c&&c.view)cur=c}catch(e){}
 var hm=location.hash.replace('#','');if(hm&&TEAMS.some(function(x){return x.k===hm})){cur.team=hm;cur.view='topic'}
+if(hm==='pres')cur.view='pres';try{if(localStorage.getItem('misr-open')==='pres'){cur.view='pres';localStorage.removeItem('misr-open')}}catch(e){}
 CSK.init(CSK_MIS,cskCtx);
 try{if(todayIs()&&!store('misr-tdy-'+TODAY_D)){cur.view='today';store('misr-tdy-'+TODAY_D,'1')}}catch(e){}
 if(cur.team)loadTeam();
