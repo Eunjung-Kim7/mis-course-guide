@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>경영정보학개론 · 최종발표 평가</title>
+<style>
+:root{--navy:#1B2A4A;--body:#445066;--muted:#8892A6;--gold:#B98A3D;--teal:#0D6A7A;--card:#F0F5FF;--line:#D6E0F0;--cream:#FDF6EA;--red:#991B1B;--redbg:#FEF2F2;--mint:#E3F3F1;--ok:#137333}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#F6F7FA;color:#1d2433;font-size:15px;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding:14px 12px 80px}
+header{background:var(--navy);color:#fff;border-radius:14px;padding:14px 16px}
+header h1{margin:0;font-size:19px}header p{margin:4px 0 0;font-size:13px;opacity:.9}
+.priv{background:var(--mint);border-radius:10px;padding:8px 12px;margin:10px 0;font-size:13.5px}
+.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.h{font-weight:800;color:var(--navy);font-size:16px;margin:0 0 6px}
+.sub{color:var(--body);font-size:13.5px;margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font-size:15px;cursor:pointer;font-family:inherit;color:#1d2433}
+.chip.on{border-color:var(--teal);background:#E6F4F5;font-weight:800;color:var(--teal)}
+.ot-t{display:table-cell}.ot-s{display:none}@media(max-width:600px){.ot-t,.ot-h{display:none}.ot-s{display:block}}
+.tabs{display:flex;gap:6px;position:sticky;top:0;background:#F6F7FA;padding:8px 0;z-index:5;flex-wrap:wrap}
+.tab{flex:1;min-width:96px;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 6px;font-weight:700;cursor:pointer;font-family:inherit;font-size:14px;color:var(--body)}
+.tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tab .st{display:block;font-size:11.5px;font-weight:600;opacity:.85}
+.who{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:0;background:var(--teal);color:#fff;border-radius:10px;padding:11px 16px;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit}
+.btn.sec{background:#fff;color:var(--teal);border:1.5px solid var(--teal)}
+.btn:disabled{background:#B7C0CF;cursor:not-allowed}
+label.q{display:block;font-weight:700;color:var(--navy);margin:12px 0 4px}
+textarea,input[type=text],input[type=number]{width:100%;border:1.5px solid var(--line);border-radius:9px;padding:9px 10px;font-size:15px;font-family:inherit;background:#fff}
+textarea{min-height:64px;resize:vertical}
+.cnt{font-size:12px;color:var(--muted);text-align:right}
+.cnt.bad{color:var(--red)}
+.mem{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:#fff}
+.mem.me{border-color:var(--gold);background:var(--cream)}
+.mem .nm{font-weight:800;font-size:16px;color:var(--navy)}
+.mem .role{font-size:13px;color:var(--body);margin:2px 0 8px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.row2{grid-template-columns:1fr}}
+.score{display:flex;align-items:center;gap:8px}
+.score input{width:110px;font-size:18px;font-weight:800;text-align:center}
+.rk{display:inline-block;min-width:64px;text-align:center;border-radius:999px;padding:4px 10px;font-weight:800;font-size:14px;background:#EEF1F6;color:#5f6368}.rk.r1{background:#FFF3D6;color:#8A5A00}.rk.on{background:#E6F4F5;color:#0D6A7A}.rk.bad{background:#FEF2F2;color:#991B1B}.now{border:2px solid #0D6A7A!important;box-shadow:0 0 0 3px #E6F4F5}.ord{display:inline-block;background:#1B2A4A;color:#fff;border-radius:6px;padding:1px 8px;font-size:12.5px;margin-right:6px}
+.dup{border-color:var(--red)!important;background:var(--redbg)!important}
+.msg{border-radius:10px;padding:9px 12px;margin:10px 0;font-size:14px}
+.msg.err{background:var(--redbg);color:var(--red)}
+.msg.ok{background:#E6F4EA;color:var(--ok)}
+.msg.info{background:var(--card);color:var(--navy)}
+.foot{position:sticky;bottom:0;z-index:20;background:#F6F7FA;padding:10px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rank{font-size:13px;color:var(--body);margin-top:4px}
+details.rub{background:var(--card);border-radius:10px;padding:8px 12px;margin:8px 0}
+details.rub summary{font-weight:700;color:var(--navy);cursor:pointer}
+.rub table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+.rub td,.rub th{border-top:1px solid var(--line);padding:5px 4px;vertical-align:top;text-align:left}
+.skip{font-size:13.5px;color:var(--body);display:flex;gap:6px;align-items:center;margin-top:6px}
+.best{background:var(--cream);border:1.5px solid var(--gold);border-radius:12px;padding:12px;margin-top:12px}
+.board td,.board th{padding:5px 6px;border-top:1px solid var(--line);font-size:14px;text-align:left}
+.board{width:100%;border-collapse:collapse}
+.dot{font-size:15px;letter-spacing:2px}
+.small{font-size:12.5px;color:var(--muted)}
+.hide{display:none}
+/* 교수용 */
+#prof table{width:100%;border-collapse:collapse;font-size:13px}#prof td,#prof th{border:1px solid var(--line);padding:4px 6px;vertical-align:top}
+#prof th{background:var(--card)}
+@media print{.noprint{display:none!important}body{background:#fff}.pbreak{break-after:page}body.pc>*:not(#printcard){display:none!important}body.pc #printcard{display:block!important;position:static!important;overflow:visible!important;inset:auto!important;height:auto!important;padding:0!important}}
+.lvb{min-width:0;flex:1;padding:6px 4px;font-size:13px;text-align:center}.card2{background:#fff;border:1.5px solid #1B2A4A;border-radius:12px;padding:14px}.card2 h4{margin:0 0 4px;font-size:17px}.card2 table th{width:110px;text-align:left;vertical-align:top;color:#1B2A4A}.card2 .no{color:#991B1B}
+</style></head><body><div class="wrap">
+<header class="noprint"><h1>경영정보학개론 · 최종발표 평가</h1><p>12/21(월) 최종발표 · ① 팀간평가 ② 팀내평가 ③ 자기성찰</p></header>
+<div class="priv noprint"><b>점수와 글은 교수님만 봅니다.</b> 화면에는 <b>제출 여부(●○)만</b> 공개됩니다.<br>· 팀간평가의 <b>좋았던 점 · 질문 · 제안</b>은 <b style="color:#0D6A7A">쓴 사람 이름을 지우고</b> 그 팀에 전달합니다.<br>· <b>자기성찰은 성장을 돌아보는 기록</b>입니다. 아쉬움 · 해결 못 한 일을 솔직하게 써도 불리하지 않습니다.<br>· 팀내평가는 <b>팀원 기여 판단의 참고 자료</b>로만 씁니다.<br>· 공용 기기라면 다 낸 뒤 <b>「이 기기에서 내 글 지우기」</b>를 눌러 주세요.</div><div id="envw"></div>
+
+<div id="app"></div>
+<div id="prof" class="hide"></div>
+</div>
+<script>
+var SYNC_URL='https://script.google.com/macros/s/AKfycbw7tmY9Cz3IWhY3ZSATi7Z4rv72GqjFjE2m35s0LwXvdJpQDWv7-zQwtBTUQIx_THD_MA/exec';
+var SYNC_KEY='miev1221-3pxrhx4z5j';
+var PUB={"key_ops":["encrypt"],"ext":true,"alg":"RSA-OAEP-256","kty":"RSA","n":"vhGsXlJd3fC24ug-OEzEpuxnQNI7icJvl4E8VoQr3MBRERT6R2-QG9H9CiQhoItMKk3stqxW7yOwrtsZcr_NkYaP6Qf3_hwQV491cSChVp7sluvkhkscN6N5mT7dgzwalGgTpTTDdThcFjaDfzO-WntHL3LRyJjxj98og7fPkr11hIwlBl5v-A0f5DQiTQMEOM5qe49HIwX79sAbxcsbjXMSNxeef4mNqFsg7b6vLR89B9MVAkU4RjuylvNAJZrLNSjZuteXcKZo2Trm4VBhrC-t18_zmZMqMKubl6onWsGFHwERMUrRgx5qBMIZSVusnzg9pk8W_S_iXURSgw3U2Q","e":"AQAB"};
+var TEAMS=[{"k": "jo6", "n": "킥오프", "t": "빅데이터", "m": [["김동의", "Ⅲ 가치 창출"], ["이지율", "Ⅲ 가치 창출 · Ⅶ 향후 전망"], ["유주혁", "Ⅳ 사례 분석"], ["백승윤", "Ⅱ 이론 배경"], ["류정", "Ⅳ 사례 분석"], ["이종현", "Ⅴ 산업 현황 · Ⅷ 결론·제언"], ["이재혁", "Ⅰ 문제 제기 · Ⅵ 성과·이해관계자"]]}, {"k": "teamK", "n": "내현태윤현수정희", "t": "AI 활용 시대의 정보보안 위험과 문서 보호 통제 설계", "m": [["김현수", "Ⅲ 가치 창출"], ["곽태윤", "Ⅱ 이론 배경 · Ⅵ 성과·이해관계자"], ["권내현", "Ⅳ 사례 분석 · Ⅶ 향후 전망"], ["이정희", "Ⅰ 문제 제기 · Ⅴ 산업 현황 · Ⅷ 결론·제언"]]}, {"k": "jo4", "n": "4팀", "t": "컴퓨터 비전 기술의 활용과 기업의 업무 변화", "m": [["고창완", "Ⅰ 문제 제기 · Ⅲ 가치 창출"], ["최호영", "Ⅳ 사례 분석 · Ⅷ 결론·제언"], ["전동욱", ""], ["김지성", "Ⅱ 이론 배경 · Ⅵ 성과·이해관계자"], ["박민성", "Ⅴ 산업 현황 · Ⅶ 향후 전망"]]}, {"k": "t6", "n": "6팀", "t": "디지털 전환을 통한 기업의 업무 효율성 향상과 시스템 안정성 확보(DX)", "m": [["김아현", "Ⅲ 가치 창출 · Ⅵ 성과·이해관계자"], ["이경빈", "Ⅳ 사례 분석 · Ⅴ 산업 현황 · Ⅶ 향후 전망"], ["이시우", "Ⅰ 문제 제기 · Ⅱ 이론 배경 · Ⅷ 결론·제언"]]}, {"k": "cond", "n": "컨디션난조", "t": "RPA와 AI 에이전트는 업무 처리 시간과 비용을 어떻게 바꾸며, 어떤 일은 사람이 확인해야 하는가?(인공지능과 자동화)", "m": [["신시아", "Ⅲ 가치 창출 · Ⅷ 결론·제언"], ["이지우", "Ⅶ 향후 전망"], ["박세빈", "Ⅳ 사례 분석 · Ⅵ 성과·이해관계자"], ["김선유", "Ⅱ 이론 배경"], ["손채린", "Ⅰ 문제 제기 · Ⅴ 산업 현황"]]}, {"k": "good", "n": "잘해보자는 팀", "t": "데이터베이스", "m": [["박준석", "Ⅴ 산업 현황 · Ⅵ 성과·이해관계자"], ["김동건", "Ⅰ 문제 제기 · Ⅱ 이론 배경"], ["장세빈", "Ⅲ 가치 창출 · Ⅳ 사례 분석"], ["박제우", "Ⅶ 향후 전망 · Ⅷ 결론·제언"]]}, {"k": "won", "n": "5팀WON", "t": "인공지능과 자동화를 통한 기업의 업무처리", "m": [["한서진", "Ⅳ 사례 분석"], ["정지한", "Ⅵ 성과·이해관계자 · Ⅶ 향후 전망 · Ⅷ 결론·제언"], ["정현준", "Ⅲ 가치 창출"], ["강은호", "Ⅴ 산업 현황"], ["한지우", "Ⅰ 문제 제기 · Ⅱ 이론 배경"]]}, {"k": "teamE", "n": "커넥트팀", "t": "예측형 AI 기술의 활용과 발전방향", "m": [["조은혜", "Ⅶ 향후 전망 · Ⅷ 결론·제언"], ["장정원", "Ⅴ 산업 현황 · Ⅵ 성과·이해관계자"], ["김아진", "Ⅲ 가치 창출 · Ⅳ 사례 분석"], ["정사랑", "Ⅰ 문제 제기 · Ⅱ 이론 배경"]]}];
+var RUB=[["문제 정의", "연구 질문이 넓고 왜 중요한지 근거가 없다", "연구 질문은 분명하나 근거가 일부다", "무엇을 묻는지(연구 질문)와 왜 기업에 중요한지가 자료 근거로 분명하다"], ["해결 방법", "개념 설명과 사례가 따로 논다", "개념으로 사례를 보지만 분석 · 비교가 약하다", "정보시스템 개념으로 사례를 분석 · 비교하고, 기업이 쓸 수 있는 방안을 제시한다"], ["논리적 근거와 체계성", "주장만 있고 출처 · 숫자가 없다, 앞뒤가 어긋난다", "근거는 있으나 일부 연결이 약하다", "주장마다 출처 있는 근거가 있고 질문 → 이론 → 사례 → 결론이 한 줄로 이어진다"], ["발표 전달력", "슬라이드를 읽기만 하고 시간을 넘긴다", "대체로 분명하나 장 사이 연결이 끊긴다", "자기 장을 분명히 설명하고 정해진 시간 안에 한 이야기로 마친다"]];
+var PEER=[['기여도','맡은 장 · 일을 해냈나, 팀 완성에 더 보탰나'],['책임감 · 마감','약속한 마감을 지키고 미리 알렸나'],['소통 · 협력','의견 · 피드백을 주고받고 조율했나'],['작업 품질','근거 · 출처가 정확하고 다른 장과 맞았나']];
+var S={team:null,name:null,tab:'S',subs:[],closed:false,now:'',order:null,d:{S:{},P:{},X:{}},sent:{},busy:false};
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function T(k){for(var i=0;i<TEAMS.length;i++)if(TEAMS[i].k===k)return TEAMS[i];return null}
+function len(s){return String(s||'').replace(/\s/g,'').length}
+function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function dkey(){return 'miev1:'+S.team+'|'+S.name}
+function saveDraft(){if(S.team&&S.name)ls(dkey(),S.d)}
+// ---------- 서버 ----------
+function tfetch(u,o,ms){o=o||{};var ac=window.AbortController?new AbortController():null;if(ac)o.signal=ac.signal;var tm=setTimeout(function(){if(ac)ac.abort()},ms||20000);return fetch(u,o).then(function(r){clearTimeout(tm);return r},function(e){clearTimeout(tm);throw new Error('timeout')})}
+function pull(){return tfetch(SYNC_URL+'?key='+encodeURIComponent(SYNC_KEY)+'&op=meta',{cache:'no-store'},15000).then(function(r){return r.json()}).then(function(o){if(!o||!o.ok)throw new Error(o&&o.error||'server');applyMeta(o);return o})}
+function applyMeta(o){S.closed=!!o.closed;S.order=(o.order&&o.order.length)?o.order:null;S.now=o.now||'';if(o.subs)S.subs=o.subs}
+function post(o){o.key=SYNC_KEY;return tfetch(SYNC_URL,{method:'POST',body:JSON.stringify(o)},20000).then(function(r){return r.json()}).then(function(x){if(!x||!x.ok)throw new Error(x&&x.error||'server');return x})}
+function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function postRetry(o,n){return post(o).catch(function(e){if(n>0&&['closed','roster','auth','timeout','size'].indexOf(e.message)<0)return wait(1500+Math.random()*4000).then(function(){return postRetry(o,n-1)});throw e})}
+function hasSub(sec,at){return (S.subs||[]).some(function(r){return r[0]===sec&&r[1]===S.team&&r[2]===S.name&&+r[3]===+at})}
+function subAt(sec,team,name){var m=0;(S.subs||[]).forEach(function(r){if(r[0]===sec&&r[1]===team&&r[2]===name&&+r[3]>m)m=+r[3]});return m}
+var DEV=(function(){var d=ls('miev1:dev');if(!d){d=Math.random().toString(36).slice(2,10);ls('miev1:dev',d)}return d||'x'})();
+// ---------- 암호화 ----------
+function b64(buf){var b=new Uint8Array(buf),s='';for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s)}
+function ub64(s){var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+var pubKeyP=null;
+function pubKey(){if(!pubKeyP)pubKeyP=crypto.subtle.importKey('jwk',PUB,{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);return pubKeyP}
+function enc(obj){var aes,iv=crypto.getRandomValues(new Uint8Array(12));
+ return crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt']).then(function(k){aes=k;return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,new TextEncoder().encode(JSON.stringify(obj)))})
+ .then(function(c){return crypto.subtle.exportKey('raw',aes).then(function(raw){return pubKey().then(function(pk){return crypto.subtle.encrypt({name:'RSA-OAEP'},pk,raw)}).then(function(ek){return {v:1,k:b64(ek),i:b64(iv),c:b64(c)}})})})}
+// ---------- 시작 ----------
+function init(){
+ if(!(window.crypto&&crypto.subtle&&window.Promise&&window.TextEncoder))$('envw').innerHTML='<div class="msg err"><b>이 브라우저에서는 제출할 수 없습니다.</b> 크롬이나 사파리로 다시 열어 주세요.</div>';
+ else if(/KAKAOTALK|Instagram|NAVER\(inapp|FBAN|FBAV/i.test(navigator.userAgent))$('envw').innerHTML='<div class="msg info"><b>앱 안 브라우저로 열렸습니다.</b> 제출이 안 되면 오른쪽 위 메뉴 → <b>「다른 브라우저로 열기」</b>(크롬 · 사파리).</div>';
+ if(location.hash==='#prof'){$('app').classList.add('hide');$('prof').classList.remove('hide');profInit();return}
+ var me=ls('miev1:me');if(me&&T(me.team)&&T(me.team).m.some(function(m){return m[0]===me.name}))S.ask=me;
+ render();pull().then(render).catch(function(){});tick(15000)
+}
+function tick(ms){setTimeout(function(){if(document.hidden||(S.name&&S.tab!=='B'&&S.tab!=='X'))return tick(15000);
+ var po=orderList().join(),pc=S.closed;
+ pull().then(function(){
+  if(S.tab==='B'||!S.name){render();return}
+  if(S.tab==='X'){document.querySelectorAll('.mem.now').forEach(function(e){e.classList.remove('now')});var el=$('x-'+S.now);if(el)el.classList.add('now');var ot=$('otbl');if(ot)ot.innerHTML=ordTable(orderList());var jb=$('jbar');if(jb)jb.outerHTML=jumpBar(orderList(),S.d.X||{});var xn=$('xnow');if(xn)xn.innerHTML=S.now&&T(S.now)?'지금 발표: <b>'+esc(T(S.now).n)+'</b>':'';
+   if(orderList().join()!==po||S.closed!==pc){var b=$('xnote');if(b)b.innerHTML='<div class="msg info">'+(S.closed!==pc?(S.closed?'<b>제출이 마감되었습니다.</b> ':'<b>제출이 다시 열렸습니다.</b> '):'<b>발표 순서가 바뀌었습니다.</b> ')+'쓴 글은 그대로 남습니다.</div>';if(orderList().join()!==po)keepY(paneX)}}
+ }).then(function(){tick(15000)},function(){tick(Math.min(ms*2,60000))})},ms)}
+function sentAt(sec){var v=subAt(sec,S.team,S.name);return v?new Date(v):null}
+function hm(d){return d?(d.getMonth()+1)+'/'+d.getDate()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2):''}
+window.addEventListener('storage',function(e){try{if(S.team&&S.name&&e.key===dkey()&&e.newValue){S.d=JSON.parse(e.newValue)||S.d;render()}}catch(x){}});
+function render(){
+ var a=$('app'),h='';
+ if(S.ask&&!S.name){h+='<div class="box"><p class="h"><b>'+esc(S.ask.name)+'</b> · '+esc(T(S.ask.team).n)+' — 이 이름으로 이어서 할까요?</p><p class="sub">이 기기에서 전에 쓰던 이름입니다. 내가 아니면 「다른 사람」을 누르세요.</p><div class="foot" style="position:static"><button class="btn" onclick="contMe()">이어서 하기</button><button class="btn sec" onclick="S.ask=null;render()">다른 사람</button></div></div>';a.innerHTML=h;return}
+ if(!S.team||!S.name){
+  h+='<div class="box"><p class="h">1. 우리 팀을 고르세요</p><div class="chips">'+TEAMS.map(function(t){return '<button class="chip'+(S.team===t.k?' on':'')+'" onclick="pickTeam(\''+t.k+'\')">'+esc(t.n)+'</button>'}).join('')+'</div>';
+  if(S.team){h+='<p class="h" style="margin-top:14px">2. 내 이름을 고르세요</p><div class="chips">'+T(S.team).m.map(function(m){return '<button class="chip" data-n="'+esc(m[0])+'" onclick="pickName(this.getAttribute(\'data-n\'))">'+esc(m[0])+'</button>'}).join('')+'</div><p class="small">명단에 이름이 없으면 교수님께 말씀해 주세요.</p>'}
+  h+='</div>';a.innerHTML=h;return}
+ var t=T(S.team);
+ h+='<div class="box who"><div><b>'+esc(S.name)+'</b> · '+esc(t.n)+'<div class="small">'+esc(t.t)+'</div></div><button class="btn sec" onclick="S.leaving=!S.leaving;render()">다른 사람으로</button></div>';
+ var all3=sentAt('S')&&sentAt('P')&&sentAt('X');
+ if(S.leaving)h+='<div class="box"><p class="h">이 기기에 남은 내 글도 지울까요?</p><p class="sub">제출한 내용은 지워지지 않습니다. 공용 기기라면 <b>지우고 나가기</b>를 누르세요.</p><div class="foot" style="position:static"><button class="btn" onclick="resetMe(true)">지우고 나가기</button><button class="btn sec" onclick="resetMe(false)">남기고 나가기</button><button class="btn sec" onclick="S.leaving=false;render()">취소</button></div></div>';
+ else if(all3)h+='<div class="msg ok"><b>세 가지를 모두 냈습니다.</b> 공용 기기라면 <button class="btn sec" style="padding:4px 10px" onclick="resetMe(true)">이 기기에서 내 글 지우기</button></div>';
+ if(S.closed)h+='<div class="msg err"><b>제출이 마감되었습니다.</b> 화면은 볼 수 있지만 보낼 수 없습니다.</div>';
+ var tabs=[['X','① 팀간평가','발표 들으며'],['P','② 팀내평가','약 8분'],['S','③ 자기성찰','약 12분'],['B','📊 제출 현황','']];
+ h+='<div class="tabs">'+tabs.map(function(x){var d=x[0]==='B'?null:sentAt(x[0]);return '<button class="tab'+(S.tab===x[0]?' on':'')+'" onclick="go(\''+x[0]+'\')">'+x[1]+'<span class="st">'+(x[0]==='B'?'모두 공개':(d?'✓ 제출 '+hm(d):x[2]))+'</span></button>'}).join('')+'</div>';
+ h+='<div id="pane"></div>';
+ a.innerHTML=h;
+ ({S:paneS,P:paneP,X:paneX,B:paneB})[S.tab]();
+}
+function pickTeam(k){S.team=k;S.name=null;render()}
+function pickName(n){S.name=n;ls('miev1:me',{team:S.team,name:n});var d=ls(dkey());S.d=d||{S:{},P:{},X:{}};S.tab=TABS0;render();window.scrollTo(0,0)}
+function resetMe(wipe){if(wipe)try{localStorage.removeItem(dkey())}catch(e){}S.team=null;S.name=null;S.leaving=false;S.ask=null;S.d={S:{},P:{},X:{}};ls('miev1:me',null);render();window.scrollTo(0,0)}
+function contMe(){var m=S.ask;S.ask=null;S.team=m.team;pickName(m.name)}
+function go(k){S.tab=k;render();if(k==='B')pull().then(function(){if(S.tab==='B')render()}).catch(function(){})}
+function ta(sec,key,ph,min){var v=(S.d[sec]||{})[key]||'';return '<textarea maxlength="800" data-s="'+sec+'" data-k="'+esc(key)+'" data-min="'+min+'" placeholder="'+esc(ph)+'" oninput="edit(this)">'+esc(v)+'</textarea><div class="cnt'+(len(v)<min?' bad':'')+'">'+len(v)+'자'+(min?' / '+min+'자 이상':'')+'</div>'}
+function edit(el){var s=el.getAttribute('data-s'),k=el.getAttribute('data-k');S.d[s]=S.d[s]||{};S.d[s][k]=el.type==='checkbox'?el.checked:el.value;saveDraft();if(s==='S'&&$('cardv'))$('cardv').innerHTML=cardHtml();if(s==='X'&&$('jbar'))$('jbar').outerHTML=jumpBar(orderList(),S.d.X||{});
+ var c=el.nextElementSibling;if(c&&c.classList&&c.classList.contains('cnt')){var m=+el.getAttribute('data-min');c.textContent=len(el.value)+'자'+(m?' / '+m+'자 이상':'');c.className='cnt'+(len(el.value)<m?' bad':'')}
+ if(el.getAttribute('data-score'))markDup(s)}
+function footer(sec,label){var d=sentAt(sec);return '<div id="m'+sec+'"></div><div class="foot"><button class="btn" '+(S.closed?'disabled':'')+' onclick="submit(\''+sec+'\')">'+label+'</button><button class="btn sec" onclick="savePdf(\''+sec+'\')">📄 PDF로 저장</button><span class="small">'+(d?'✓ '+hm(d)+' 제출됨 — 고쳐서 다시 내면 마지막 것을 씁니다':'쓰는 중인 글은 이 기기에만 저장됩니다. 「제출」을 눌러야 교수님께 갑니다.')+'</span></div>'}
+// ---------- ③ 자기성찰 ----------
+var CONCEPTS=["정보시스템 구성요소", "가치사슬 · 경쟁우위", "데이터 · 데이터베이스", "빅데이터 · BI", "AI · 머신러닝", "정보보안 · 위험 통제", "개인정보 보호", "ERP · SCM · CRM", "디지털 전환(DX)", "IS 윤리 · 책임"];
+var COURSE='경영정보학개론';var TABS0='X';
+var COMP=["정보시스템 개념으로 문제 보기", "자료 찾고 출처 확인하기", "사례 분석 · 비교하기", "기업이 쓸 방안 · 제언 쓰기", "보고서 · 발표로 전달하기"];
+var LV=[['아직','아직 직접 해 본 적 없음'],['일부 해 봄','일부를 직접 해 봄'],['끝까지 해 봄','처음부터 끝까지 내가 해서 결과물이 있음']];
+var CARD={act:['g1','c1','r1'],res:['g2','c2','k1'],lim:['k2','a1'],next:['n2','n1']};
+function pickCP(el){S.d.S=S.d.S||{};S.d.S['cp'+el.getAttribute('data-i')]=+el.getAttribute('data-v');saveDraft();keepY(paneS)}
+function cardHtml(){var d=S.d.S||{},t=T(S.team)||{},J=function(a){return a.map(function(k){return d[k]}).filter(function(x){return x&&String(x).trim()}).map(esc).join('<br>')||'<span class="small">— 위에 쓰면 채워집니다</span>'};
+ var lv=COMP.map(function(c,i){var v=d['cp'+i];return v?esc(c)+' <b>'+['○','△','●'][v-1]+' '+LV[v-1][0]+'</b>':''}).filter(Boolean).join('<br>')||'<span class="small">— 0번에서 고르면 채워집니다</span>';
+ var dt=new Date();return '<div class="card2"><h4>🗂 '+esc(S.name||'')+' · '+esc(t.n||'')+' — 성장 카드</h4><p class="small" style="margin:0 0 8px">'+COURSE+' · '+dt.getFullYear()+'.'+(dt.getMonth()+1)+'.'+dt.getDate()+' · 주제: '+esc(t.t||'')+'</p><table>'+
+  '<tr><th>내 역할 · 행동</th><td>'+J(CARD.act)+'</td></tr><tr><th>결과 · 배운 것</th><td>'+J(CARD.res)+'</td></tr><tr><th>아직 남은 것</th><td>'+J(CARD.lim)+'</td></tr><tr><th>역량</th><td>'+lv+'<br><span class="small">○ 아직 · △ 일부 해 봄 · ● 끝까지 해 봄</span></td></tr><tr><th>다음 행동</th><td>'+J(CARD.next)+'</td></tr>'+
+  (d.nx&&String(d.nx).trim()?'<tr><th class="no">쓰지 말 것</th><td class="no">'+esc(d.nx)+'</td></tr>':'')+'</table><p class="small" style="margin:8px 0 0">이 카드는 다음 학기 · 자기소개서 · 포트폴리오에 쓸 수 있게 <b>내가 직접 한 일만</b> 담습니다.</p></div>'}
+function pdfDoc(sec){var d=S.d[sec]||{},t=T(S.team)||{},dt=new Date(),R=function(a,b){return '<tr><th style="width:150px;text-align:left;vertical-align:top">'+a+'</th><td>'+(b==null||b===''?'<span style="color:#999">—</span>':esc(b))+'</td></tr>'};
+ var title={S:'자기성찰',P:'팀내평가',X:'팀간평가'}[sec],h='<div style="font-family:sans-serif;font-size:12.5px;line-height:1.55"><h2 style="margin:0 0 4px">'+COURSE+' · '+title+'</h2><p style="margin:0 0 10px">'+esc(t.n||'')+' · <b>'+esc(S.name||'')+'</b> · '+dt.getFullYear()+'.'+(dt.getMonth()+1)+'.'+dt.getDate()+' '+hm(dt)+(sentAt(sec)?' · 서버 제출 '+hm(sentAt(sec)):' · <b>서버 미제출</b>')+'</p><table style="width:100%;border-collapse:collapse" border="1" cellpadding="5">';
+ if(sec==='S'){COMP.forEach(function(c,i){var v=d['cp'+i];h+=R('역량 · '+c,v?LV[v-1][1]:'')});SQ.forEach(function(q){if(q.chips==='ctype')h+=R(q.n+'. 장면 종류',d.ctype);if(q.chips==='concept')h+=R(q.n+'. 고른 것',d.concept);q.f.forEach(function(f){h+=R(q.n+'. '+f[1].replace(/ — .*/,''),d[f[0]])})});h+=R('AI 활용',d.noAI?'쓰지 않음':d.aiHow)+R('쓰지 말 것',d.nx)}
+ if(sec==='P'){t.m.forEach(function(m){var k=m[0];if(k!==S.name&&d['na:'+k])h+=R(k,'평가할 수 없음 — '+(d['nr:'+k]||''));else h+=R(k+(k===S.name?' (나)':''),'점수 '+(d['sc:'+k]==null?'—':d['sc:'+k])+' / 10\n도움이 된 행동: '+(d['pl:'+k]||'')+'\n보완하면 좋을 행동: '+(d['mi:'+k]||''))})}
+ if(sec==='X'){orderList().forEach(function(k,i){if(k===S.team)return;var tt=T(k);if(d['na:'+k]){h+=R((i+1)+'. '+tt.n,'보지 못함 — '+(d['nr:'+k]||''));return}h+=R((i+1)+'. '+tt.n,RUB.map(function(r,ri){return r[0]+' '+(d['ri:'+k+':'+ri]||'—')}).join(' · ')+'\n합계 '+(d['sc:'+k]==null?'—':d['sc:'+k])+' / 10\n좋았던 점: '+(d['gd:'+k]||'')+'\n질문 · 제안: '+(d['qs:'+k]||'')+'\n🏆 '+(d['bp:'+k]||'—')+' — '+(d['bw:'+k]||''))});var bp=(d.bestP||'').split('|');h+=R('🏆 오늘 가장 잘한 한 명',bp[1]?bp[1]+' ('+((T(bp[0])||{}).n||'')+')':'')}
+ return h.replace(/\n/g,'<br>')+'</table><p style="color:#666;margin-top:8px">서버 제출이 안 될 때 이 PDF를 교수님 안내대로 냅니다.</p></div>'}
+function pdfOpen(html,fname){var pc=$('printcard');if(!pc){pc=document.createElement('div');pc.id='printcard';document.body.appendChild(pc)}
+ pc.setAttribute('style','display:block;position:fixed;inset:0;z-index:999;background:#fff;overflow:auto;padding:12px');
+ pc.innerHTML='<div class="noprint" style="position:sticky;top:0;background:#fff;padding:6px 0 10px;border-bottom:1px solid #ddd;margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn" onclick="pdfPrint()">🖨 인쇄 · PDF로 저장</button><button class="btn sec" onclick="pdfClose()">닫기</button><span class="small">인쇄 창에서 <b>「PDF로 저장」</b>을 고르세요. 버튼이 안 되면 <b>크롬 · 사파리</b>로 열거나 이 화면을 <b>캡처</b>해 두세요.</span></div>'+html;
+ document.body.classList.add('pc');window.scrollTo(0,0)}
+function pdfPrint(){try{window.print()}catch(e){alert('이 브라우저에서는 인쇄가 안 됩니다. 크롬이나 사파리로 열어 주세요.')}}
+function pdfClose(){var pc=$('printcard');if(pc){pc.style.display='none';pc.innerHTML=''}document.body.classList.remove('pc')}
+function savePdf(sec){pdfOpen(pdfDoc(sec))}
+function printCard(){pdfOpen(cardHtml())}
+var CTYPE=['의견이 달랐을 때','도움을 주고받았을 때','역할 · 일정을 조율할 때','피드백을 받았을 때'];
+var SQ=[
+ {n:1,h:'내가 해낸 일과 성장',sub:'처음엔 어려웠지만 지금은 할 수 있게 된 것 — 결과물이 뛰어나지 않아도 괜찮습니다.',f:[
+  ['g1','가장 의미 있게 해낸 일 — 어디에 남아 있나요','예: Ⅳ장 사례 분석 — 두 기업의 보안 통제를 표로 비교(보고서 표 Ⅳ-1)',15,['내가 가장 공들인 것은','그 결과는 보고서']],
+  ['g2','처음보다 할 수 있게 된 것','예: 처음엔 「AI가 좋다」고만 썼는데, 지금은 어떤 데이터로 어떤 결정이 바뀌는지 설명할 수 있다',15,['처음에는','지금은']]]},
+ {n:2,h:'함께 일하며 배운 소통',sub:'「소통을 잘했다」 말고, 실제로 어떻게 말하고 · 들었는지 한 장면을 씁니다.',chips:'ctype',f:[
+  ['c1','그 장면 — 나는 어떻게 말하고 들었나요','예: 장 제목을 두고 의견이 갈렸을 때, 내 안을 먼저 말하지 않고 각자 찾은 자료 하나씩을 근거로 말해 보자고 했다',20,['그때 상황은','나는 이렇게 말했다:','상대의 말을 듣고']],
+  ['c2','상대의 반응을 보고 알게 된 것','예: 근거를 먼저 물으면 말수가 적던 팀원도 의견을 꺼낸다',10,['그 반응을 보고 알게 된 것은','다시 한다면']]]},
+ {n:3,h:'성실함과 책임감이 드러난 행동',sub:'나를 판정하지 말고 행동을 씁니다. 지키지 못한 일을 써도 불리하지 않습니다.',f:[
+  ['r1','약속한 일을 끝내려고 꾸준히 한 행동','예: 매주 월요일 수업 전에 맡은 장 초안을 공유 문서에 올렸다',15,['매주','마감 전에']],
+  ['r2','지키기 어려웠을 때 어떻게 알리고 조정했나요','예: 시험 주간에 맡은 장이 늦어질 것 같아 이틀 전에 말하고 다른 팀원과 일을 바꿨다 · 그런 때가 없었다면 팀원이 늦었을 때 내가 한 일',10,['늦어질 것 같아서','그런 때는 없었지만']],
+  ['r3','내 행동이 다른 팀원의 작업에 준 영향','예: 내가 Ⅱ장 개념 정리를 늦게 올려 Ⅲ장이 하루 밀렸다 / 미리 올려 다른 장이 빨리 시작됐다',0,['덕분에','그 때문에']]]},
+ {n:4,h:'배운 지식과 생각의 변화',sub:'수업 개념 하나를 고르고, 그것이 우리 판단이나 결과물을 어떻게 바꿨는지 씁니다.',chips:'concept',f:[
+  ['k1','이 개념이 우리 판단 · 결과물을 어떻게 바꿨나요','예: 정보시스템을 「사람 · 프로세스 · 데이터 · 기술」로 다시 보니 Ⅲ장이 기술 설명에서 업무가 바뀌는 이야기로 바뀌었다',15,['이 개념을 배우기 전에는','적용해 보니']],
+  ['k2','새로 이해한 점, 또는 아직 잘 모르겠는 점','',0,['새로 알게 된 것은','아직 잘 모르겠는 것은']]]},
+ {n:5,h:'일과 학업을 대하는 나의 태도',sub:'꼭 좋은 쪽으로 달라졌다고 쓰지 않아도 됩니다. 「미루는 습관을 아직 못 고쳤다」도 좋은 출발점입니다.',f:[
+  ['a1','시작할 때와 지금, 과제 · 함께하는 일을 대하는 생각에서 달라진 점(또는 다시 확인한 점)과 그 계기','예: 남이 고쳐 주길 기다렸는데, 중간 점검 때 내 장이 다른 장과 어긋난 것을 보고 먼저 읽어 보게 됐다',15,['처음에는 과제를','이 일을 겪고 나서','아직 그대로인 것은']]]},
+ {n:6,h:'다음에 이어갈 행동과 바꿀 행동',sub:'「책임감을 갖겠다」 말고, 언제 · 무엇을 할지 씁니다.',f:[
+  ['n1','이어가고 싶은 행동 하나 — 이번 경험의 어떤 장면 때문인가요','예: 회의 끝에 「누가 · 언제까지」를 한 줄로 정리하기 — 이번에 이걸 한 주에는 마감이 밀리지 않았다',10,['계속하고 싶은 것은','왜냐하면 이번에']],
+  ['n2','바꾸고 싶은 행동 하나 — 언제 · 어떻게','예: 마감이 어려울 것 같으면 당일이 아니라 이틀 전에 진행 상황과 필요한 도움을 알리기',10,['다음 팀 활동에서는','~할 때 ~하겠다:']]]}];
+function sqFields(){var a=[];SQ.forEach(function(q){q.f.forEach(function(f){a.push([f[0],q.n+'번 '+f[1].replace(/ — .*/,'').replace(/[,(].*$/,''),f[3]])})});return a}
+function paneS(){var d=S.d.S||{},t=T(S.team),me=t.m.filter(function(m){return m[0]===S.name})[0];
+ var h='<div class="box"><p class="h">③ 자기성찰 — 이 경험으로 나는 어떻게 달라졌나</p><div class="msg info" style="margin:6px 0 10px">이 글은 <b>잘했다는 것을 증명하거나 부족한 점만 찾는 글이 아닙니다.</b> 무엇을 해냈고, 다른 사람과 어떻게 함께했고, <b style="color:#0D6A7A">내 생각과 행동이 어떻게 달라졌는지</b> 돌아보는 시간입니다. <b>해결하지 못한 일을 솔직하게 써도 불리하지 않습니다.</b> 실제 있었던 장면으로 써 주세요. (0번 체크 + 6문항 · 약 12분)</div>';
+ h+='<p class="small">팀이 올린 내 역할: <b>'+esc(me?me[1]:'')+'</b></p>';
+ h+='<div class="mem" style="background:#FFF8E8;border-color:#F2D79B"><div class="nm">먼저 1분, 떠올려 보세요</div><p class="small" style="margin:4px 0 0">쓰기 전에 이 순서로 장면을 떠올립니다. 단톡방 · 회의 기록 · 보고서를 넘겨 보면 더 잘 떠오릅니다.</p><p style="margin:6px 0 0;font-weight:700;color:#8A5A00">첫 회의 → 주제 정할 때 → 중간 점검 → 마감 전날 → 오늘 발표</p><p class="small" style="margin:4px 0 0">각 장면에서 <b>나는 무엇을 했고, 무엇을 느꼈고, 지금 보니 어떤가</b>요? 잘 쓰려고 하지 않아도 됩니다. <b>써 보는 것 자체가 성찰</b>입니다.</div>';
+ h+='<div class="mem"><div class="nm"><span class="ord">0</span>내 역량 체크 — 1분</div><p class="small" style="margin:2px 0 6px"><b>잘했는지가 아니라, 내가 직접 해 봤는지</b>로 고릅니다. ○ 아직 직접 해 본 적 없음 · △ 일부를 직접 해 봄 · ● 처음부터 끝까지 내가 해서 결과물이 있음</p>'+COMP.map(function(c,i){var v=d['cp'+i];return '<div style="margin:6px 0"><p class="small" style="margin:0 0 3px"><b>'+esc(c)+'</b></p><div style="display:flex;gap:4px">'+LV.map(function(l,j){return '<button class="chip lvb'+(v===j+1?' on':'')+'" data-i="'+i+'" data-v="'+(j+1)+'" onclick="pickCP(this)">'+['○','△','●'][j]+' '+l[0]+'</button>'}).join('')+'</div></div>'}).join('')+'</div>';
+ SQ.forEach(function(q){h+='<div class="mem"><div class="nm"><span class="ord">'+q.n+'</span>'+q.h+'</div><p class="small" style="margin:2px 0 6px">'+q.sub+'</p>';
+  if(q.chips==='ctype')h+='<p class="small" style="margin:4px 0 2px"><b>어떤 장면인가요</b> (선택)</p><div class="chips">'+CTYPE.map(function(c){return '<button class="chip'+(d.ctype===c?' on':'')+'" onclick="pickS(\'ctype\',this)" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join('')+'</div>';
+  if(q.chips==='concept')h+='<p class="small" style="margin:4px 0 2px"><b>개념 하나 고르기</b></p><div class="chips">'+CONCEPTS.map(function(c){return '<button class="chip'+(d.concept===c?' on':'')+'" onclick="pickS(\'concept\',this)" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join('')+'</div>';
+  q.f.forEach(function(f){h+='<p class="small" style="margin:8px 0 2px"><b>'+f[1]+'</b>'+(f[3]?'':' <span style="color:#5f6368">(선택)</span>')+'</p>'+(f[4]?'<div class="chips" style="margin:2px 0 4px">'+f[4].map(function(st){return '<button class="chip" style="font-size:13px;padding:4px 10px" data-k="'+f[0]+'" data-t="'+esc(st)+'" onclick="starter(this)">'+esc(st)+'…</button>'}).join('')+'</div>':'')+ta('S',f[0],f[2],f[3])});h+='</div>'});
+ h+='<div class="mem" style="background:#F6F7FA"><div class="nm">AI 활용 기록</div><p class="small" style="margin:2px 0 6px">성찰과 별개인 기록입니다. 썼다면 어디에 썼고 무엇을 확인했는지 한 줄.</p><label class="skip"><input type="checkbox" data-s="S" data-k="noAI" '+(d.noAI?'checked':'')+' onchange="edit(this);keepY(paneS)"> 이번 프로젝트에서 AI를 쓰지 않았음</label>'+(d.noAI?'':ta('S','aiHow','예: Ⅱ장 개념 설명 초안 — 교재와 대조해 틀린 정의 1개를 고침',10))+'</div>';
+ h+='<div class="mem" style="background:#F2F7FB;border-color:#C9DCEB"><div class="nm">🗂 내 성장 카드 <span class="small" style="font-weight:400">— 쓴 내용으로 자동으로 만들어집니다</span></div><p class="small" style="margin:4px 0 2px"><b>내가 하지 않은 일</b> — 팀원이 한 일을 카드 · 자기소개서에 내 것처럼 쓰지 않도록 적어 둡니다 (선택)</p>'+ta('S','nx','예: 대시보드 화면은 팀원이 만들었다 — 「MVP 제작」이라고 쓰지 않기',0)+'<div id="cardv" style="margin-top:8px">'+cardHtml()+'</div><div class="foot" style="position:static;padding:8px 0 0"><button class="btn sec" onclick="printCard()">🖨 카드 저장 (PDF · 인쇄)</button><span class="small">제출과 상관없이 내가 갖는 기록입니다.</span></div></div>';
+ h+=footer('S','③ 자기성찰 제출')+'</div>';$('pane').innerHTML=h}
+function starter(el){var k=el.getAttribute('data-k'),t=el.getAttribute('data-t'),ta=document.querySelector('textarea[data-s="S"][data-k="'+k+'"]');if(!ta)return;ta.value=(ta.value?ta.value.replace(/\s*$/,' '):'')+t+' ';edit(ta);ta.focus();try{ta.setSelectionRange(ta.value.length,ta.value.length)}catch(e){}}
+function pickS(k,el){S.d.S=S.d.S||{};var v=el.getAttribute('data-c');S.d.S[k]=S.d.S[k]===v&&k==='ctype'?'':v;saveDraft();keepY(paneS)}
+function keepY(f){var y=window.scrollY;f();window.scrollTo(0,y)}
+function pickConcept(el){S.d.S=S.d.S||{};S.d.S.concept=el.getAttribute('data-c');saveDraft();paneS()}
+// ---------- ② 팀내평가 ----------
+function paneP(){var t=T(S.team),d=S.d.P||{},h='<div class="box"><p class="h">② 팀내평가 — 나를 포함한 팀원 '+t.m.length+'명</p><p class="sub"><b>10점 만점</b>으로 매깁니다. <b>같은 점수가 나와도 됩니다</b> — 그때는 아래 「동점 순위 정하기」에서 동점끼리 1 · 2 · 3등을 고릅니다. 점수를 넣으면 <b>순위가 옆에 바로</b> 뜹니다. 팀원마다 <b>도움이 된 행동</b>과 <b>보완하면 좋을 행동</b>을 적습니다.</p>';
+ h+='<div class="msg info" style="margin:6px 0 10px"><b>말 쓰는 법</b> — <b style="color:#0D6A7A">사람이 아니라 행동</b>을, <b>있었던 사실</b>로, <b>상대가 읽어도 괜찮은 말</b>로 씁니다. 「게으르다 · 무책임하다」처럼 성격을 판단하는 말은 쓰지 않습니다.</div>';h+='<details class="rub"><summary>점수를 매길 때 볼 것 (4가지)</summary><table>'+PEER.map(function(p){return '<tr><th>'+p[0]+'</th><td>'+p[1]+'</td></tr>'}).join('')+'</table></details>';
+ var ms=t.m.slice().sort(function(a,b){return (a[0]===S.name?-1:b[0]===S.name?1:0)});
+ ms.forEach(function(m){var n=m[0],k=n,me=n===S.name,sk=d['na:'+k];
+  h+='<div class="mem'+(me?' me':'')+'"><div class="nm">'+esc(n)+(me?' (나)':'')+'</div><div class="role">맡은 일(팀이 올린 역할): '+esc(m[1])+'</div>';
+  if(!me)h+='<label class="skip"><input type="checkbox" data-s="P" data-k="na:'+esc(k)+'" '+(sk?'checked':'')+' onchange="edit(this);keepY(paneP)"> 함께 작업하지 못해 평가할 수 없음</label>';
+  if(sk&&!me){h+='<label class="q">그 이유</label>'+ta('P','nr:'+k,'예: 학기 중 연락이 끊김',10)}
+  else{h+='<div class="score" style="margin-top:6px"><input type="number" inputmode="decimal" step="0.1" min="0" max="10" data-score="1" data-s="P" data-k="sc:'+esc(k)+'" value="'+esc(d['sc:'+k]==null?'':d['sc:'+k])+'" oninput="edit(this)" placeholder="0~10"><span>/ 10점</span><span class="rk" data-rk="P|'+esc(k)+'">순위 —</span></div>';
+   h+='<div class="row2"><div><label class="q">팀에 도움이 된 행동</label>'+ta('P','pl:'+k,me?'내가 팀에 도움이 된 행동 — 장면으로':'예: 회의 전에 자료를 미리 올려 줘서 바로 시작할 수 있었다',10)+'</div><div><label class="q">다음 협업에서 보완하면 좋을 행동</label>'+ta('P','mi:'+k,me?'내가 다음에 보완할 행동':'예: 늦어질 때 미리 알려 주면 일정을 맞추기 쉬울 것 같다',10)+'</div></div>'}
+  h+='</div>'});
+ h+='<div class="rank" id="rankP"></div>'+footer('P','② 팀내평가 제출')+'</div>';$('pane').innerHTML=h;markDup('P')}
+// ---------- ① 팀간평가 ----------
+function orderList(){var o=(S.order||TEAMS.map(function(t){return t.k})).filter(function(k){return T(k)});TEAMS.forEach(function(t){if(o.indexOf(t.k)<0)o.push(t.k)});return o}
+function paneX(){var d=S.d.X||{},ord=orderList(),cnt=ord.length-1,h='<div class="box"><p class="h">① 팀간평가 — 발표 순서대로 '+cnt+'팀</p><p class="sub">팀당 <b>15분 · 교체 시간 없음 · 질의응답 없음</b>. <b>발표를 들으며 바로</b> 고르고 짧게 씁니다. 다 못 쓴 글은 마지막에 마무리해도 됩니다. <b style="color:#0D6A7A">문제 정의 · 해결 방법 · 논리적 근거와 체계성 · 발표</b> 4가지를 1~5로 고르면 <b>10점 만점 점수가 자동으로</b> 나옵니다. <b>같은 점수가 나오면</b> 맨 아래 「동점 순위 정하기」에서 동점 팀끼리 1 · 2 · 3등을 고릅니다. 팀마다 <b>🏆 발표를 가장 잘한 사람</b>을 고르고, 마지막에 그중 한 명을 고릅니다.</p>';
+ h+='<div id="otbl">'+ordTable(ord)+'</div>'+'<p class="small" id="xnow" style="margin:4px 0">'+(S.now&&T(S.now)?'지금 발표: <b>'+esc(T(S.now).n)+'</b>':'')+'</p><div id="xnote"></div>';
+ h+='<div class="msg info" style="margin:6px 0 10px"><b>말 쓰는 법</b> — <b style="color:#0D6A7A">사람이 아니라 행동</b>을, <b>있었던 사실</b>로, <b>그 팀이 읽어도 괜찮은 말</b>로 씁니다. 「게으르다 · 무책임하다」처럼 성격을 판단하는 말은 쓰지 않습니다.</div>';h+='<details class="rub" open><summary>4가지 점수 기준 (1 · 3 · 5점) — 접으려면 누르세요</summary><table><tr><th>기준</th><th>1</th><th>3</th><th>5</th></tr>'+RUB.map(function(r,i){return '<tr><th>'+(i+1)+'. '+r[0]+'</th><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>'}).join('')+'</table></details>';
+ h+=jumpBar(ord,d);
+ ord.forEach(function(k,i){var t=T(k),sk=d['na:'+k],no='<span class="ord">발표 '+(i+1)+'</span>';
+  if(k===S.team){h+='<div class="mem" style="background:#F6F7FA"><div class="nm">'+no+esc(t.n)+' <span class="small">(우리 팀 — 평가하지 않음)</span></div></div>';return}
+  h+='<div class="mem'+(S.now===k?' now':'')+'" id="x-'+k+'"><div class="nm" style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>'+no+esc(t.n)+'</span><span class="small" style="font-weight:700;color:#0D6A7A">⏱ '+slotT(i)+'~'+slotT(i+1)+'</span></div><div class="role">'+esc(t.t)+'</div>'+roleList(t)+'';
+  h+='<label class="skip"><input type="checkbox" data-s="X" data-k="na:'+k+'" '+(sk?'checked':'')+' onchange="edit(this);keepY(paneX)"> 이 팀 발표를 보지 못함</label>';
+  if(!sk){h+=RUB.map(function(r,ri){var cur=d['ri:'+k+':'+ri];return '<div style="display:grid;grid-template-columns:minmax(0,190px) repeat(5,42px);gap:4px;align-items:center;margin:6px 0 0"><span style="font-weight:700;font-size:14.5px;line-height:1.25">'+(ri+1)+'. '+r[0]+'</span><span style="display:contents">'+[1,2,3,4,5].map(function(v){return '<button class="chip'+(cur==v?' on':'')+'" style="min-width:40px;padding:6px 0;text-align:center" data-t="'+k+'" data-i="'+ri+'" data-v="'+v+'" onclick="pickRI(this)">'+v+'</button>'}).join('')+'</span></div>'}).join('')+'<p class="small" style="margin:4px 0 0">1 부족 · 3 보통 · 5 분명함 — 기준은 위 표</p>';
+   var base=riBase(d,k);h+='<div class="score" style="margin-top:6px"><span class="small" style="min-width:60px">합계</span><input type="number" readonly tabindex="-1" style="background:#F2F4F8" data-score="1" data-s="X" data-k="sc:'+k+'" value="'+esc(d['sc:'+k]==null?'':d['sc:'+k])+'" placeholder="자동"><span>/ 10점</span><span class="rk" data-rk="X|'+k+'">순위 —</span></div>'+(isNaN(base)?'<p class="small" style="margin:2px 0 0">4가지를 모두 고르면 합계가 자동으로 나옵니다.</p>':'');
+   h+='<div class="row2"><div><label class="q">좋았던 점</label>'+ta('X','gd:'+k,'이 팀 발표에서 가장 설득력 있던 부분',10)+'</div><div><label class="q">질문 · 고칠 점 제안</label>'+ta('X','qs:'+k,'그 팀이 읽습니다 — 예: Ⅳ장 사례의 수치가 어떤 자료에서 왔는지 궁금합니다',10)+'</div></div>';
+   h+='<div class="best" style="margin-top:8px;padding:10px"><p class="small" style="margin:0 0 4px"><b>🏆 이 팀에서 발표를 가장 잘한 사람</b> — 자기 부분을 가장 분명하고 설득력 있게 설명한 사람을 <b>지금</b> 고릅니다</p><div class="chips">'+t.m.map(function(m){return '<button class="chip'+(d['bp:'+k]===m[0]?' on':'')+'" style="text-align:center;line-height:1.25" data-t="'+k+'" data-n="'+esc(m[0])+'" onclick="pickBP(this)"><b>'+esc(m[0])+'</b><br><span style="font-size:11.5px;color:#5f6368">'+esc(chapOf(m[1]))+'</span></button>'}).join('')+'</div>'+ta('X','bw:'+k,'어떤 장면? — 예: Ⅳ장에서 두 사례를 표로 비교해 차이를 분명히 보여 줬다',5)+'</div>'}
+  else h+='<label class="q">못 본 이유</label>'+ta('X','nr:'+k,'예: 그 시간에 자리를 비움',5);
+  h+='</div>'});
+ var picks=ord.filter(function(k){return k!==S.team&&!d['na:'+k]&&d['bp:'+k]});
+ h+='<div class="best"><p class="h">🏆 오늘 가장 잘한 한 명</p><p class="sub">모든 발표가 끝나면, <b>팀마다 고른 사람 가운데</b> 한 명을 고릅니다.</p>';
+ h+=picks.length?'<div class="chips">'+picks.map(function(k){var v=k+'|'+d['bp:'+k];return '<button class="chip'+(d.bestP===v?' on':'')+'" onclick="pickBestP(this)" data-v="'+esc(v)+'">'+esc(d['bp:'+k])+' <span style="font-size:12px;color:#5f6368">'+esc(T(k).n)+'</span></button>'}).join('')+'</div>':'<p class="small">아직 고른 사람이 없습니다. 각 팀 카드에서 먼저 고르세요.</p>';
+ h+='</div>';
+ h+='<div class="rank" id="rankX"></div>'+footer('X','① 팀간평가 제출')+'</div>';$('pane').innerHTML=h;markDup('X')}
+function riBase(d,k){var t=0;for(var i=0;i<RUB.length;i++){var v=+d['ri:'+k+':'+i];if(!v)return NaN;t+=v}return Math.round(t/(RUB.length*5)*100)/10}
+function pickRI(el){var k=el.getAttribute('data-t'),i=el.getAttribute('data-i'),v=+el.getAttribute('data-v');S.d.X=S.d.X||{};var d=S.d.X,old=riBase(d,k);d['ri:'+k+':'+i]=v;var nb=riBase(d,k);
+ if(!isNaN(nb))d['sc:'+k]=nb.toFixed(1).replace(/\.0$/,'');saveDraft();keepY(paneX)}
+function pickBP(el){var k=el.getAttribute('data-t'),n=el.getAttribute('data-n');S.d.X=S.d.X||{};var d=S.d.X;if(d.bestP&&d.bestP.split('|')[0]===k)d.bestP=k+'|'+n;d['bp:'+k]=n;saveDraft();keepY(paneX)}
+var SLOT0='13:05',SLOT=15;
+function shortRole(r){return String(r||'').replace(/\(팀 전체 함께\)/g,'(함께)').replace(/\s+/g,' ')}
+function chapOf(r){var o='ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫ',u=[];(String(r).match(/[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫ]/g)||[]).forEach(function(c){if(u.indexOf(c)<0)u.push(c)});u.sort(function(a,b){return o.indexOf(a)-o.indexOf(b)});var CN={"Ⅰ": "문제 제기", "Ⅱ": "이론 배경", "Ⅲ": "가치 창출", "Ⅳ": "사례 분석", "Ⅴ": "산업 현황", "Ⅵ": "성과·이해관계자", "Ⅶ": "향후 전망", "Ⅷ": "결론·제언"};return u.length?u.map(function(c){return c+' '+CN[c]}).join(' · '):(String(r||'').slice(0,10)||'맡은 장 기록 없음')}
+function roleList(t){return '<div style="margin:6px 0 4px;padding:6px 8px;background:#F6F7FA;border-radius:8px;font-size:12.5px;line-height:1.5"><b style="color:#1B2A4A">보고서에서 누가 어느 장을 맡았나</b> <span style="color:#5f6368">(보고서 체크리스트 기록 · 실제 발표 분담과 다를 수 있음)</span>'+t.m.map(function(m){return '<div><b>'+esc(m[0])+'</b> <span style="color:#5f6368">'+esc(shortRole(m[1]))+'</span></div>'}).join('')+'</div>'}
+function xDone(d,k){if(d['na:'+k])return len(d['nr:'+k])>=5;return !isNaN(riBase(d,k))&&len(d['gd:'+k])>=10&&len(d['qs:'+k])>=10&&!!d['bp:'+k]&&len(d['bw:'+k])>=5}
+function jumpBar(ord,d){return '<div id="jbar" style="padding:6px 0;margin:6px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:4px">'+ord.map(function(k,i){var me=k===S.team,ok=!me&&xDone(d,k),now=S.now===k;return '<button class="chip'+(now?' on':'')+'" style="padding:5px 4px;font-size:12.5px;line-height:1.25;text-align:center;'+(me?'opacity:.45;':'')+(ok?'border-color:#0D6A7A;':'')+'" '+(me?'disabled':'onclick="jumpTo(\''+k+'\')"')+'><b>발표 '+(i+1)+'</b>'+(ok?' ✓':'')+'<br>'+esc(T(k).n.length>6?T(k).n.slice(0,6)+'…':T(k).n)+'</button>'}).join('')+'</div>'}
+function jumpTo(k){var e=$('x-'+k);if(e){var y=e.getBoundingClientRect().top+window.scrollY-((document.querySelector('.tabs')||{}).offsetHeight||0)-8;window.scrollTo({top:y,behavior:'smooth'})}}
+function slotT(i){var p=SLOT0.split(':'),m=(+p[0])*60+(+p[1])+i*SLOT;return Math.floor(m/60)+':'+('0'+m%60).slice(-2)}
+function ordTable(ord){return '<div class="mem" style="padding:8px 10px"><div class="nm" style="margin-bottom:4px">📋 발표 순서표 <span class="small" style="font-weight:400">— 팀당 15분 · 질의응답 없음</span></div><table style="width:100%;font-size:14px"><tr class="ot-h"><th></th><th class="small" style="text-align:left">시각</th><th class="small" style="text-align:left">팀</th><th class="small ot-t" style="text-align:left;padding-left:10px">주제</th></tr>'+ord.map(function(k,i){var me=k===S.team,now=S.now===k;return '<tr style="vertical-align:top;'+(now?'background:#E6F4F5':'')+'"><td style="width:28px;padding-top:6px"><b>'+(i+1)+'</b></td><td style="width:92px;white-space:nowrap;padding-top:6px'+(now?';font-weight:800':'')+'">'+slotT(i)+'~'+slotT(i+1)+'</td><td style="padding:6px 0 4px;white-space:nowrap"><b>'+esc(T(k).n)+'</b>'+(me?' <span class="small">(우리 팀)</span>':'')+(now?' <b style="color:#0D6A7A">● 지금</b>':'')+'<div class="small ot-s" style="line-height:1.35;margin-top:1px;white-space:normal">'+esc(T(k).t)+'</div></td><td class="ot-t small" style="padding:6px 0 4px 10px;line-height:1.35">'+esc(T(k).t)+'</td></tr>'}).join('')+'</table></div>'}
+function pickBestP(el){S.d.X=S.d.X||{};S.d.X.bestP=el.getAttribute('data-v');saveDraft();var y=window.scrollY;paneX();window.scrollTo(0,y)}
+function refreshOrder(){pull().then(function(){if(S.tab==='X'){var y=window.scrollY;paneX();window.scrollTo(0,y)}}).catch(function(){})}
+function scoresOf(sec){var d=S.d[sec]||{},out=[];
+ var list=sec==='P'?T(S.team).m.map(function(m){return [m[0],m[0]]}):orderList().filter(function(k){return k!==S.team}).map(function(k){return [k,T(k).n]});
+ list.forEach(function(x){if(sec==='P'&&x[0]!==S.name&&d['na:'+x[0]])return;if(sec==='X'&&d['na:'+x[0]])return;out.push({k:x[0],n:x[1],v:d['sc:'+x[0]]})});return out}
+function num(v){if(v===''||v==null)return NaN;var s=String(v).trim();if(!/^\d{1,2}(\.\d)?$/.test(s))return NaN;var n=+s;return n>=0&&n<=10?n:NaN}
+function rankMap(d,items){var ok=items.filter(function(x){return !isNaN(num(x.v))});
+ ok.sort(function(a,b){var dv=num(b.v)-num(a.v);if(dv)return dv;var ta=+d['tb:'+a.k]||99,tb=+d['tb:'+b.k]||99;return ta-tb});
+ var m={},g={};ok.forEach(function(x){var key=num(x.v).toFixed(1);(g[key]=g[key]||[]).push(x)});
+ var groups=Object.keys(g).filter(function(k){return g[k].length>1}).map(function(k){var L=g[k],rs=L.map(function(x){return +d['tb:'+x.k]||0}).sort(),done=rs.every(function(v,i){return v===i+1});return {score:+k,L:L,done:done}}).sort(function(a,b){return b.score-a.score});
+ ok.forEach(function(x,i){var key=num(x.v).toFixed(1),G=g[key];m[x.k]={r:i+1,tie:G.length>1,open:G.length>1&&!groups.filter(function(q){return q.score===+key})[0].done}});
+ return {m:m,groups:groups,ok:ok}}
+function tieHtml(sec,R){var d=S.d[sec]||{};if(!R.groups.length)return '';return '<div class="best" style="margin-top:10px"><p class="h">🤝 동점 순위 정하기</p><p class="sub">같은 점수끼리 <b>더 잘했다고 생각하는 순서대로</b> 누르세요. 처음 누른 사람이 1등입니다.</p>'+R.groups.map(function(G){var gi=G.score.toFixed(1);return '<div style="margin:8px 0"><p class="small" style="margin:0 0 4px"><b>'+G.score+'점 동점</b> '+(G.done?'<span style="color:#0D6A7A">✓ 정함</span>':'<span style="color:#B45309">— 정해 주세요</span>')+' <button class="chip" style="padding:2px 8px;font-size:12px" data-s="'+sec+'" data-g="'+gi+'" onclick="tieReset(this)">다시</button></p><div class="chips">'+G.L.map(function(x){var r=+d['tb:'+x.k]||0;return '<button class="chip'+(r?' on':'')+'" data-s="'+sec+'" data-g="'+gi+'" data-k="'+esc(x.k)+'" onclick="tiePick(this)">'+(r?'<b>'+r+'등</b> ':'')+esc(x.n)+'</button>'}).join('')+'</div></div>'}).join('')+'</div>'}
+function tieGroup(sec,gi){var d=S.d[sec]||{};return scoresOf(sec).filter(function(x){var n=num(x.v);return !isNaN(n)&&n.toFixed(1)===gi})}
+function tiePick(el){var sec=el.getAttribute('data-s'),gi=el.getAttribute('data-g'),k=el.getAttribute('data-k');S.d[sec]=S.d[sec]||{};var d=S.d[sec],L=tieGroup(sec,gi);if(+d['tb:'+k])return;var used=L.map(function(x){return +d['tb:'+x.k]||0}).filter(Boolean),r=1;while(used.indexOf(r)>=0)r++;d['tb:'+k]=r;saveDraft();markDup(sec)}
+function tieReset(el){var sec=el.getAttribute('data-s'),gi=el.getAttribute('data-g'),d=S.d[sec]||{};tieGroup(sec,gi).forEach(function(x){delete d['tb:'+x.k]});saveDraft();markDup(sec)}
+function markDup(sec){var d=S.d[sec]||{},sc=scoresOf(sec);
+ sc.forEach(function(x){var tb=+d['tb:'+x.k];if(!tb)return;var n=num(x.v),cnt=sc.filter(function(y){return !isNaN(n)&&num(y.v)===n}).length;if(cnt<2||tb>cnt)delete d['tb:'+x.k]});
+ var gg={};sc.forEach(function(x){var n=num(x.v);if(!isNaN(n))(gg[n.toFixed(1)]=gg[n.toFixed(1)]||[]).push(x.k)});Object.keys(gg).forEach(function(g){var rs=gg[g].map(function(k){return +d['tb:'+k]||0}).filter(Boolean);var bad=rs.some(function(v,i){return v>gg[g].length||rs.indexOf(v)!==i});if(bad)gg[g].forEach(function(k){delete d['tb:'+k]})});
+ Object.keys(d).forEach(function(k){if(/^tb:/.test(k)&&!sc.some(function(x){return 'tb:'+x.k===k}))delete d[k]});
+ var R=rankMap(d,sc);
+ document.querySelectorAll('input[data-score][data-s="'+sec+'"]').forEach(function(el){el.classList.toggle('dup',el.value!==''&&isNaN(num(el.value)))});
+ document.querySelectorAll('[data-rk^="'+sec+'|"]').forEach(function(el){var k=el.getAttribute('data-rk').slice(2),inp=document.querySelector('input[data-s="'+sec+'"][data-k="sc:'+k+'"]'),o=R.m[k];
+  if(o){el.textContent=o.open?'동점 ↓ 맨 아래':(o.r===1?'🏆 1위':o.r+'위');el.className='rk'+(o.open?' bad':(o.r===1?' r1':' on'))}
+  else if(inp&&inp.value!==''){el.textContent='0~10';el.className='rk bad'}else{el.textContent='순위 —';el.className='rk'}});
+ var r=$('rank'+sec);if(!r)return;
+ r.innerHTML=(R.ok.length?'지금 순위: '+R.ok.map(function(x,i){return (i+1)+'. '+esc(x.n)+' '+num(x.v)}).join(' · '):'')+tieHtml(sec,R)}
+// ---------- 제출 ----------
+function check(sec){var d=S.d[sec]||{},e=[];
+ if(sec==='S'){sqFields().forEach(function(f){if(len(d[f[0]])<f[2])e.push(f[1]+' '+f[2]+'자 이상')});
+  COMP.forEach(function(c,i){if(!d['cp'+i])e.push('0번 역량 체크 — '+c)});if(!d.concept)e.push('4번 개념 하나 고르기');
+  if(!d.noAI&&len(d.aiHow)<10)e.push('AI 활용 — 「쓰지 않았음」을 고르거나 10자 이상');
+  var seen={};sqFields().forEach(function(f){var v=String(d[f[0]]||'').replace(/\s/g,'');if(v.length>=10){if(seen[v])e.push(f[1]+' — '+seen[v]+'과 같은 글입니다. 다르게 써 주세요');seen[v]=f[1]}})}
+ if(sec==='P'||sec==='X'){var sc=scoresOf(sec),seen={};
+  sc.forEach(function(x){var n=num(x.v);if(isNaN(n))e.push(x.n+(sec==='X'?' — 4가지 기준을 고르면 합계가 나옵니다':' 점수(0~10, 소수 첫째 자리까지)'))});
+  rankMap(d,sc).groups.forEach(function(G){if(!G.done)e.push(G.score+'점 동점('+G.L.map(function(x){return x.n}).join(' · ')+') — 「동점 순위 정하기」에서 1 · 2 · 3등을 골라 주세요')});
+  if(sec==='P'){var naN=T(S.team).m.filter(function(m){return m[0]!==S.name&&d['na:'+m[0]]}).length;if(naN>1)e.push('「평가할 수 없음」은 1명까지만 고를 수 있습니다. 더 있으면 교수님께 따로 알려 주세요');
+   T(S.team).m.forEach(function(m){var k=m[0];if(k!==S.name&&d['na:'+k]){if(len(d['nr:'+k])<10)e.push(k+' 「평가할 수 없음」 이유 10자 이상');return}
+   if(len(d['pl:'+k])<10)e.push(k+' 도움이 된 행동 10자 이상');if(len(d['mi:'+k])<10)e.push(k+' 보완하면 좋을 행동 10자 이상')})}
+  if(sec==='X'){var others=TEAMS.filter(function(t){return t.k!==S.team&&!d['na:'+t.k]}),need=Math.ceil((TEAMS.length-1)/2);
+   if(others.length<need)e.push('다른 팀 가운데 '+need+'팀 이상을 평가해야 낼 수 있습니다');
+   TEAMS.forEach(function(t){if(t.k!==S.team&&d['na:'+t.k]&&len(d['nr:'+t.k])<5)e.push(t.n+' 「못 본 이유」 5자 이상')});
+   others.forEach(function(t){var b=riBase(d,t.k);if(isNaN(b))e.push(t.n+' 4가지 기준 모두 고르기');});
+   others.forEach(function(t){if(!d['bp:'+t.k])e.push(t.n+' 🏆 이 팀에서 가장 잘한 사람 고르기');else if(len(d['bw:'+t.k])<5)e.push(t.n+' 🏆 이유 5자 이상')});
+   others.forEach(function(t){if(len(d['gd:'+t.k])<10)e.push(t.n+' 좋았던 점 10자 이상');if(len(d['qs:'+t.k])<10)e.push(t.n+' 질문 · 제안 10자 이상')});
+   if(!d.bestP)e.push('🏆 오늘 가장 잘한 한 명 고르기');else{var bk=d.bestP.split('|');if(bk[0]===S.team||d['na:'+bk[0]]||d['bp:'+bk[0]]!==bk[1])e.push('🏆 오늘 가장 잘한 한 명은 팀마다 고른 사람 가운데에서 골라 주세요')}}}
+ return e}
+function clean(sec){var d=JSON.parse(JSON.stringify(S.d[sec]||{}));
+ if(sec==='S'&&d.noAI)delete d.aiHow;
+ if(sec==='P')T(S.team).m.forEach(function(m){var k=m[0];if(k!==S.name&&d['na:'+k]){delete d['sc:'+k];delete d['pl:'+k];delete d['mi:'+k]}else{delete d['na:'+k];delete d['nr:'+k]}});
+ if(sec==='X'){TEAMS.forEach(function(t){var k=t.k;if(k===S.team){['sc:','gd:','qs:','na:','nr:','bp:','bw:'].forEach(function(p){delete d[p+k]});RUB.forEach(function(r,i){delete d['ri:'+k+':'+i]});return}if(d['na:'+k]){RUB.forEach(function(r,i){delete d['ri:'+k+':'+i]});delete d['sc:'+k];delete d['gd:'+k];delete d['qs:'+k];delete d['bp:'+k];delete d['bw:'+k]}else{delete d['na:'+k];delete d['nr:'+k]}})}
+ return d}
+var HARSH=/게으|무책임|무능|한심|최악|짜증|민폐|쓰레기|답답|노답|잠수|아무것도 안|하나도 안|별로|못생|멍청|바보|싫/;
+function harsh(sec){var d=S.d[sec]||{},hit=[];if(sec==='S')return hit;Object.keys(d).forEach(function(k){if(/^(pl|mi|gd|qs|nr|bw):/.test(k)&&HARSH.test(String(d[k]||'')))hit.push(k)});return hit}
+function submit(sec){var m=$('m'+sec),e=check(sec);if(S.closed){m.innerHTML='<div class="msg err">제출이 마감되었습니다.</div>';return}
+ if(!e.length){var hs=harsh(sec),sig=hs.map(function(k){return k+'='+S.d[sec][k]}).join('|');if(hs.length&&S.harshOk!==sig){S.harshOk=sig;m.innerHTML='<div class="msg info"><b>한 번만 다시 읽어 볼까요?</b> 상대가 읽으면 상처가 될 수 있는 말이 있는 것 같습니다('+hs.map(function(k){var x=k.split(':');return esc(x[1]?(T(x[1])?T(x[1]).n:x[1]):'고른 이유')}).join(', ')+'). <b>행동과 사실</b>로 고쳐 보세요. 그대로 보내려면 제출을 한 번 더 누르세요.</div>';return}}
+ if(e.length){m.innerHTML='<div class="msg err"><b>아직 보낼 수 없습니다 — 고칠 것 '+e.length+'개</b><br>'+e.slice(0,8).map(esc).join('<br>')+(e.length>8?'<br>…':'')+'</div>';return}
+ if(S.busy)return;S.busy=true;m.innerHTML='<div class="msg info">보내는 중… 창을 닫지 마세요.</div>';
+ var t=T(S.team),body={sec:sec,team:S.team,teamName:t.n,name:S.name,at:Date.now(),dev:DEV,d:clean(sec)};
+ if(sec==='P')body.members=t.m.map(function(x){return x[0]});
+ S.posted=0;pull().catch(function(){return null}).then(function(){if(S.closed)throw new Error('closed');return enc(body)})
+ .then(function(c){return postRetry({op:'sub',sec:sec,team:S.team,name:S.name,at:body.at,dev:DEV,c:JSON.stringify(c)},3)}).then(function(){S.posted=1})
+ .then(function(){return pull().catch(function(){return wait(2000).then(pull)})})
+ .then(function(){if(!hasSub(sec,body.at))return wait(2500).then(pull).then(function(){if(!hasSub(sec,body.at))throw new Error('verify')})})
+ .then(function(){S.busy=false;render();var mm=$('m'+sec);if(mm)mm.innerHTML='<div class="msg ok"><b>✓ 서버에 저장된 것을 확인했습니다.</b> 고치려면 고친 뒤 다시 제출하세요.</div>'})
+ .catch(function(err){S.busy=false;var em=err&&err.message;if(em==='closed'){S.closed=true;render()}var mm=$('m'+sec);if(!mm)return;
+  mm.innerHTML='<div class="msg err">'+(em==='closed'?'<b>제출이 마감되었습니다.</b>':(S.posted&&em!=='closed')?'<b>보내기는 됐지만 저장 확인을 못 했습니다.</b> 「📊 제출 현황」에서 내 이름이 ●인지 확인하세요. ○이면 다시 눌러 주세요.':em==='verify'?'<b>저장이 확인되지 않았습니다.</b> 잠시 뒤 다시 눌러 주세요.':em==='roster'?'<b>명단에 없는 이름입니다.</b> 교수님께 말씀해 주세요.':em==='size'?'<b>글이 너무 깁니다.</b> 조금 줄여서 다시 눌러 주세요.':em==='timeout'?'<b>서버 응답이 늦습니다.</b> 쓴 글은 그대로 있습니다. 잠시 뒤 다시 눌러 주세요.':'<b>보내지 못했습니다.</b> 쓴 글은 이 기기에 그대로 있습니다. 잠시 뒤 다시 눌러 주세요.'+(window.crypto&&crypto.subtle?'':' (이 브라우저는 암호화를 지원하지 않습니다 — 크롬 · 사파리로 열어 주세요)'))+'</div>'})}
+// ---------- 현황판 ----------
+function paneB(){var SEC=[['X','① 팀간평가'],['P','② 팀내평가'],['S','③ 자기성찰']],cnt={S:0,P:0,X:0},tot=0;
+ var h='<div class="box"><p class="h">📊 제출 현황</p><p class="sub">● 제출 · ○ 아직. <b>점수와 글은 보이지 않습니다.</b></p><table class="board"><tr><th>팀</th><th>이름</th>'+SEC.map(function(x){return '<th style="text-align:center">'+x[1]+'</th>'}).join('')+'</tr>';
+ orderList().forEach(function(k){var t=T(k);t.m.forEach(function(m,i){tot++;h+='<tr><td>'+(i?'':'<b>'+esc(t.n)+'</b>')+'</td><td>'+esc(m[0])+'</td>'+SEC.map(function(x){var v=subAt(x[0],t.k,m[0]);if(v)cnt[x[0]]++;return '<td style="text-align:center" class="dot">'+(v?'<span style="color:#0D6A7A">●</span>':'<span style="color:#B7C0CF">○</span>')+'</td>'}).join('')+'</tr>'})});
+ h+='<tr><th colspan="2">합계</th>'+SEC.map(function(x){return '<th style="text-align:center">'+cnt[x[0]]+' / '+tot+'</th>'}).join('')+'</tr></table><p class="small">15초마다 새로 고침</p></div>';var sum='<div class="box" style="display:flex;gap:8px;flex-wrap:wrap">'+SEC.map(function(x){return '<div style="flex:1;min-width:90px;text-align:center"><p class="small" style="margin:0">'+x[1]+'</p><p style="margin:2px 0;font-size:22px;font-weight:800;color:#0D6A7A">'+cnt[x[0]]+'<span style="font-size:14px;color:#5f6368"> / '+tot+'</span></p></div>'}).join('')+'</div>';$('pane').innerHTML=sum+h}
+// ---------- 교수용 ----------
+var PK=null,ALL=[],BAD=[],MULTI=[],HIST=0,TOK='';
+function profInit(){TOK=ls('miev1:tok')||'';var p=$('prof');p.innerHTML='<div class="box noprint"><p class="h">교수용 — 결과 보기</p><p class="sub">① <b>교수 비밀번호</b>(서버 코드 ADMIN 값) ② <b>열쇠 파일</b>(12/16에 받은 교수용 열쇠 .json 파일 그대로)을 넣으면 <b>이 기기에서만</b> 내용이 풀립니다. 열쇠는 서버로 보내지 않습니다.</p><div class="score"><input type="password" id="tok" style="width:160px" placeholder="교수 비밀번호" value="'+esc(TOK)+'"> <button class="btn sec" onclick="setTok()">확인</button></div><p style="margin:8px 0"><input type="file" id="kf" accept=".json" onchange="loadKey(this)"></p><button class="btn sec" onclick="profLoad()">새로 고침</button> <button class="btn sec" onclick="toggleClose()" id="cb">마감</button> <button class="btn sec" onclick="csv()">CSV 받기</button> <button class="btn sec" onclick="window.print()">인쇄</button><div id="pm"></div></div><div class="box noprint"><p class="h">발표 순서 · 지금 발표 중</p><p class="sub">▲▼로 바꾸고 <b>「순서 저장」</b>을 누르면 학생 팀간평가 화면이 이 순서로 나옵니다. 「지금 발표」는 학생 화면에서 15초 안에 강조됩니다.</p><div id="ordBox"></div></div><div class="box noprint" id="tmWrap"><p class="h">⏱ 발표 진행판</p><div id="tmBox"></div></div><div class="msg info noprint"><b>학생에게 돌려줄 때</b> — 1학년은 잘못된 평가에 쉽게 상처받습니다. <b>팀내 점수 · 순위 · 「보완할 행동」 원문은 돌려주지 마세요.</b> 팀간 의견은 읽어 보고 거친 말을 고친 뒤 전합니다. 자기성찰은 채점보다 <b>짧은 격려 한 줄</b>을 권합니다.</div><div id="pout"></div>';profLoad()}
+function setTok(){TOK=$('tok').value.trim();post({op:'admin',token:TOK,set:{}}).then(function(){ls('miev1:tok',TOK);pmsg('ok','교수 비밀번호를 확인했습니다.'+(PK?'':' 이제 열쇠 파일을 넣어 주세요.'));profLoad()}).catch(function(e){TOK='';ls('miev1:tok','');pmsg('err',e.message==='auth'?'<b>교수 비밀번호가 맞지 않습니다.</b>':'서버에 연결하지 못했습니다.')})}
+function pmsg(cls,t){$('pm').innerHTML='<div class="msg '+cls+'">'+t+'</div>'}
+function admin(set){if(!TOK){pmsg('err','교수 비밀번호를 먼저 넣어 주세요.');return Promise.reject(new Error('auth'))}return post({op:'admin',token:TOK,set:set}).then(function(o){applyMeta(o);return o}).catch(function(e){pmsg('err',e.message==='auth'?'<b>교수 비밀번호가 맞지 않습니다.</b>':'<b>서버에 반영하지 못했습니다.</b> 다시 눌러 주세요.');throw e})}
+var PORD=null;
+function ordHtml(){PORD=PORD||orderList().slice();setTimeout(tmHtml,0);$('ordBox').innerHTML='<table>'+PORD.map(function(k,i){return '<tr><td style="width:60px"><b>'+(i+1)+'</b></td><td>'+esc(T(k).n)+(S.now===k?' <b style="color:#0D6A7A">● 지금 발표</b>':'')+'</td><td style="white-space:nowrap"><button class="chip" onclick="mvO('+i+',-1)">▲</button> <button class="chip" onclick="mvO('+i+',1)">▼</button> <button class="chip" onclick="setNow(\''+k+'\')">지금 발표</button></td></tr>'}).join('')+'</table><div class="foot" style="position:static"><button class="btn" onclick="saveOrd()">순서 저장</button><button class="btn sec" onclick="setNow(\'\')">발표 표시 끄기</button><span class="small" id="om"></span></div>'}
+function rnd(n){var a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}
+var PIN=ls('miev1:pin2')||[];
+function togPin(k){var i=PIN.indexOf(k);if(i>=0)PIN.splice(i,1);else PIN.push(k);ls('miev1:pin2',PIN);ordHtml()}
+function drawOrd(){if(S.drawing)return;S.drawing=true;var k=0,ids=TEAMS.map(function(t){return t.k});
+ var iv=setInterval(function(){var sh=function(L){L=L.slice();for(var i=L.length-1;i>0;i--){var j=rnd(i+1),x=L[i];L[i]=L[j];L[j]=x}return L};PORD=PIN.filter(function(x){return ids.indexOf(x)>=0}).concat(sh(ids.filter(function(x){return PIN.indexOf(x)<0})));ordHtml();$('om').textContent='뽑는 중…';
+  if(++k>=14){clearInterval(iv);S.drawing=false;$('om').innerHTML='<b style="color:#991B1B">뽑기 완료 — 「순서 저장」을 눌러야 학생 화면에 반영됩니다</b>';showDraw()}},110)}
+function showDraw(){var d=$('drawBig');if(!d){d=document.createElement('div');d.id='drawBig';d.className='box';$('ordBox').parentNode.appendChild(d)}
+ d.innerHTML='<p class="h" style="font-size:22px">🎲 발표 순서</p><ol style="font-size:24px;line-height:1.7;margin:6px 0 0 0;padding-left:34px">'+PORD.map(function(k){return '<li><b>'+esc(T(k).n)+'</b> <span style="font-size:15px;color:#5f6368">'+esc(T(k).t)+'</span></li>'}).join('')+'</ol>'}
+var TM=ls('miev1:tm4')||{talk:15,sw:0,start:'13:05',i:-1,t0:0,paused:0,pa:0};
+if(TM.i>=0&&new Date(TM.t0||0).toDateString()!==new Date().toDateString()){TM.i=-1;TM.paused=0}
+function tmSave(){ls('miev1:tm4',TM)}
+function mmss(ms){var neg=ms<0;ms=Math.abs(ms);var m=Math.floor(ms/60000),x=Math.floor(ms%60000/1000);return (neg?'+':'')+m+':'+('0'+x).slice(-2)}
+function hhmm(t){var d=new Date(t);return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+function tmBase(){var p=String(TM.start||'10:00').split(':'),d=new Date();d.setHours(+p[0]||10,isNaN(+p[1])?5:+p[1],0,0);return d.getTime()}
+function tmHtml(){var b=$('tmBox');if(!b)return;var ord=PORD||orderList(),per=(+TM.talk+ +TM.sw)*60000,base=tmBase(),now=Date.now(),cur=TM.i>=0&&TM.i<ord.length?ord[TM.i]:null;
+ var el=cur?(TM.paused?TM.pa:now-TM.t0):0,talk=TM.talk*60000,ph=!cur?'대기':el<talk?'발표':el<per?'교체':'시간 넘김',left=!cur?0:(el<talk?talk-el:per-el),col=ph==='발표'?(left<60000?'#B45309':'#0D6A7A'):'#991B1B';
+ var h='<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px"><label class="small">시작 <input id="tmS" value="'+esc(TM.start)+'" style="width:64px" onchange="TM.start=this.value;tmSave();tmHtml()"></label><label class="small">발표 <input id="tmT" type="number" value="'+TM.talk+'" style="width:52px" onchange="TM.talk=+this.value||15;tmSave();tmHtml()">분</label><label class="small">교체 <input type="number" value="'+TM.sw+'" style="width:52px" onchange="TM.sw=Math.max(0,+this.value||0);tmSave();tmHtml()">분 · 질의응답 없음</label></div>';
+ h+='<div id="tmBig" style="background:#1B2A4A;color:#fff;border-radius:14px;padding:16px;text-align:center"><div style="font-size:18px;opacity:.85">'+(cur?'발표 '+(TM.i+1)+' / '+ord.length+' · '+ph:'발표 시작 전')+'</div><div style="font-size:34px;font-weight:800;margin:4px 0">'+(cur?esc(T(cur).n):'—')+'</div><div style="font-size:15px;opacity:.8">'+(ph==='교체'?'교체 남은 시간':ph==='시간 넘김'?'넘긴 시간':'남은 시간')+'</div><div style="font-size:72px;font-weight:900;color:'+(cur?(ph==='발표'&&left>=60000?'#7EE0E9':ph==='발표'?'#FFC46B':'#FF8A8A'):'#fff')+';line-height:1">'+(cur?mmss(left):mmss(TM.talk*60000))+'</div><div style="font-size:16px;opacity:.85;margin-top:6px">'+(cur&&TM.i+1<ord.length?'다음: <b>'+esc(T(ord[TM.i+1]).n)+'</b>':cur?'마지막 팀':'첫 팀: <b>'+esc(T(ord[0]).n)+'</b>')+'</div></div>';
+ h+='<div class="foot" style="position:static"><button class="btn" onclick="tmNext()">'+(cur?'▶ 다음 팀':'▶ 첫 팀 시작')+'</button><button class="btn sec" onclick="tmPause()">'+(TM.paused?'▶ 다시':'⏸ 멈춤')+'</button><button class="btn sec" onclick="tmBigView()">⛶ 크게 보기</button><button class="btn sec" onclick="tmReset()">처음으로</button></div>';
+ h+='<table style="margin-top:6px"><tr><th>#</th><th>팀</th><th>예정 시작</th><th>예정 끝</th></tr>'+ord.map(function(k,i){var st=base+i*per;return '<tr'+(i===TM.i?' style="background:#E6F4F5;font-weight:800"':'')+'><td>'+(i+1)+'</td><td>'+esc(T(k).n)+'</td><td>'+hhmm(st)+'</td><td>'+hhmm(st+TM.talk*60000)+'</td></tr>'}).join('')+'<tr><th colspan="2">발표 모두 끝</th><th colspan="2">'+hhmm(base+ord.length*per)+' (총 '+(ord.length*(+TM.talk+ +TM.sw))+'분)</th></tr></table><p class="small">「다음 팀」을 누르면 학생 팀간평가 화면의 「지금 발표」도 15초 안에 그 팀으로 바뀝니다. 강의실 화면에 띄울 때는 <b>열쇠 파일을 넣지 마세요</b>(결과가 보입니다).</p>';
+ b.innerHTML=h}
+function tmNext(){var ord=PORD||orderList();if(TM.i+1>=ord.length){TM.i=ord.length;tmSave();setNow('');tmHtml();return}TM.i++;TM.t0=Date.now();TM.paused=0;tmSave();setNow(ord[TM.i]);tmHtml()}
+function tmPause(){if(TM.i<0)return;if(TM.paused){TM.t0=Date.now()-TM.pa;TM.paused=0}else{TM.pa=Date.now()-TM.t0;TM.paused=1}tmSave();tmHtml()}
+function tmReset(){TM.i=-1;TM.paused=0;tmSave();tmHtml()}
+function tmBigView(){var e=$('tmBig');if(e&&e.requestFullscreen)e.requestFullscreen().catch(function(){})}
+setInterval(function(){if($('tmBox')&&TM.i>=0)tmHtml()},1000);
+function mvO(i,d){var j=i+d;if(j<0||j>=PORD.length)return;var x=PORD[i];PORD[i]=PORD[j];PORD[j]=x;ordHtml();$('om').textContent='아직 저장 안 됨'}
+function saveOrd(){admin({order:PORD}).then(function(){PORD=null;ordHtml();$('om').textContent='✓ 저장됨 — 학생 화면에 반영';if($('drawBig'))showDraw()}).catch(function(){})}
+function setNow(k){admin({now:k}).then(function(){ordHtml();$('om').textContent=k?'✓ 지금 발표: '+T(k).n:'✓ 발표 표시 끔'}).catch(function(){})}
+function toggleClose(){admin({closed:!S.closed}).then(function(){$('cb').textContent=S.closed?'마감 풀기':'제출 마감';pmsg(S.closed?'err':'ok',S.closed?'<b>제출을 마감했습니다.</b> 서버가 더 받지 않습니다.':'<b>제출을 다시 열었습니다.</b>')}).catch(function(){})}
+function loadKey(inp){var f=inp.files[0];if(!f)return;f.text().then(function(t){var o=JSON.parse(t);return crypto.subtle.importKey('jwk',o.key||o,{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt'])}).then(function(k){PK=k;pmsg('ok','열쇠를 읽었습니다.');profLoad()}).catch(function(){pmsg('err','열쇠 파일을 읽지 못했습니다.')})}
+function dec(c){return crypto.subtle.decrypt({name:'RSA-OAEP'},PK,ub64(c.k)).then(function(raw){return crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['decrypt'])}).then(function(a){return crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(c.i)},a,ub64(c.c))}).then(function(b){return JSON.parse(new TextDecoder().decode(b))})}
+function inRoster(team,name){var t=T(team);return !!(t&&t.m.some(function(m){return m[0]===name}))}
+function profLoad(){var go=(PK&&TOK)?post({op:'all',token:TOK}):pull();
+ go.then(function(o){applyMeta(o);$('cb').textContent=S.closed?'마감 풀기':'제출 마감';if(!PORD||$('om')&&$('om').textContent!=='아직 저장 안 됨'){PORD=null;ordHtml()}
+  if(!o.rows){$('pout').innerHTML=boardHtml(null)+(PK&&!TOK?'<div class="msg info">내용을 보려면 교수 비밀번호도 넣어 주세요.</div>':'');return}
+  return Promise.all(o.rows.map(function(r){var c;try{c=JSON.parse(r[6])}catch(e){return {bad:r,why:'형식 오류'}}
+   return dec(c).then(function(b){if(b.sec!==r[0]||b.team!==r[1]||b.name!==r[2]||+b.at!==+r[3])return {bad:r,why:'겉 정보와 본문 불일치'};if(!inRoster(b.team,b.name))return {bad:r,why:'명단 밖'};b.srv=r[5];b.dev=r[4];return b}).catch(function(){return {bad:r,why:'열쇠로 열리지 않음'}})}))
+  .then(function(a){BAD=a.filter(function(x){return x.bad});var ok=a.filter(function(x){return !x.bad});HIST=ok.length;
+   var g={};ok.forEach(function(b){var k=b.sec+'|'+b.team+'|'+b.name;(g[k]=g[k]||[]).push(b)});
+   ALL=[];MULTI=[];Object.keys(g).forEach(function(k){var L=g[k].sort(function(x,y){return x.srv-y.srv}),last=L[L.length-1],devs={};L.forEach(function(b){devs[b.dev]=1});last.nver=L.length;last.ndev=Object.keys(devs).length;ALL.push(last);if(last.ndev>1)MULTI.push({b:last,L:L})});
+   $('pout').innerHTML=checkHtml()+boardHtml(ALL)+report()})})
+ .catch(function(e){pmsg('err',e&&e.message==='auth'?'<b>교수 비밀번호가 맞지 않습니다.</b>':'서버에 연결하지 못했습니다.')})}
+function checkHtml(){var h='<div class="box"><p class="h">제출 검증</p><p>채택 <b>'+ALL.length+'</b>건 (사람 · 항목별 마지막 제출) · 전체 기록 '+HIST+'건</p>';
+ if(BAD.length)h+='<div class="msg err"><b>채택하지 않은 제출 '+BAD.length+'건</b><br>'+BAD.map(function(x){return esc(x.bad[0]+' · '+((T(x.bad[1])||{}).n||x.bad[1])+' · '+x.bad[2]+' — '+x.why)}).join('<br>')+'</div>';
+ if(MULTI.length)h+='<div class="msg err"><b>같은 이름 · 같은 항목을 서로 다른 기기에서 낸 경우 '+MULTI.length+'건</b> — 대신 낸 것일 수 있으니 본인에게 확인하세요.<br>'+MULTI.map(function(m){return esc((T(m.b.team)||{}).n+' '+m.b.name+' ['+({S:'자기성찰',P:'팀내',X:'팀간'})[m.b.sec]+'] ')+m.L.map(function(b){return hm(new Date(b.srv))+'(기기 '+esc(String(b.dev).slice(0,4))+')'}).join(' → ')}).join('<br>')+'</div>';
+ if(!BAD.length&&!MULTI.length)h+='<div class="msg ok">이상 없음 — 모든 제출이 명단 · 본문과 맞고, 다른 기기에서 같은 이름으로 낸 경우가 없습니다.</div>';
+ return h+'</div>'}
+function boardHtml(A){var h='<div class="box"><p class="h">제출 현황'+(A?' (검증 후)':' (열쇠 넣기 전 — 서버 기록 기준)')+'</p><table><tr><th>팀</th><th>이름</th><th>① 팀간</th><th>② 팀내</th><th>③ 자기성찰</th></tr>';
+ orderList().map(T).forEach(function(t){t.m.forEach(function(m){h+='<tr><td>'+esc(t.n)+'</td><td>'+esc(m[0])+'</td>'+['X','P','S'].map(function(s){var v;if(A){var b=A.filter(function(x){return x.sec===s&&x.team===t.k&&x.name===m[0]})[0];v=b?b.srv:0;return '<td>'+(v?hm(new Date(v))+(b.nver>1?' <span class="small">('+b.nver+'회)</span>':''):'—')+'</td>'}v=subAt(s,t.k,m[0]);return '<td>'+(v?hm(new Date(v)):'—')+'</td>'}).join('')+'</tr>'})});return h+'</table></div>'}
+function avg(a){return a.length?(a.reduce(function(x,y){return x+y},0)/a.length):NaN}
+function med(a){if(!a.length)return NaN;var b=a.slice().sort(function(x,y){return x-y}),h=b.length>>1;return b.length%2?b[h]:(b[h-1]+b[h])/2}
+function f1(n){return isNaN(n)?'—':n.toFixed(1)}
+function rankIn(vals,v){var r=1;vals.forEach(function(x){if(x>v)r++});return r}
+function evRank(d,keys){var R=rankMap(d,keys.map(function(k){return {k:k,n:k,v:d['sc:'+k]}}));return function(k){return R.m[k]?R.m[k].r:NaN}}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
+function report(){var h='';var P=ALL.filter(function(x){return x.sec==='P'}),X=ALL.filter(function(x){return x.sec==='X'}),SS=ALL.filter(function(x){return x.sec==='S'});
+ // 팀간
+ var tr=orderList().map(T).map(function(t){var sc=[],rk=[],gd=[],qs=[],ns=0,ri=RUB.map(function(){return []});X.forEach(function(x){if(x.team===t.k)return;var d=x.d||{};if(d['na:'+t.k]){ns++;return}RUB.forEach(function(r,i){var v=+d['ri:'+t.k+':'+i];if(v)ri[i].push(v)});var vals=Object.keys(d).filter(function(k){return /^sc:/.test(k)}).map(function(k){return num(d[k])}).filter(function(z){return !isNaN(z)});var v=num(d['sc:'+t.k]);if(!isNaN(v)){sc.push(v);rk.push(evRank(d,Object.keys(d).filter(function(k){return /^sc:/.test(k)}).map(function(k){return k.slice(3)}))(t.k))}if(d['gd:'+t.k])gd.push(d['gd:'+t.k]);if(d['qs:'+t.k])qs.push(d['qs:'+t.k])});return {t:t,a:avg(sc),m:med(sc),r:avg(rk),n:sc.length,ns:ns,gd:gd,qs:qs,ri:ri.map(avg)}});
+ var srt=tr.slice().sort(function(a,b){if(isNaN(a.r))return 1;if(isNaN(b.r))return -1;return a.r-b.r||b.a-a.a});
+ var bp={},tb={};X.forEach(function(x){var d=x.d||{};Object.keys(d).forEach(function(k){if(!/^bp:/.test(k)||!d[k])return;var tk=k.slice(3),v=tk+'|'+d[k];(tb[v]=tb[v]||[]).push(d['bw:'+tk]||'')});if(d.bestP){var tk=d.bestP.split('|')[0];(bp[d.bestP]=bp[d.bestP]||[]).push(d['bw:'+tk]||'')}});
+ var bpl=Object.keys(bp).sort(function(a,b){return bp[b].length-bp[a].length});
+ h+='<div class="box pbreak"><p class="h">① 팀간평가 — 순위(평가자별 순위의 평균 기준)</p><table><tr><th>순위</th><th>팀</th><th>발표 순서</th><th>받은 순위 평균</th><th>점수 평균</th><th>중앙값</th>'+RUB.map(function(x){return '<th>'+x[0]+'<br><span class="small">(1~5)</span></th>'}).join('')+'<th>평가 수</th><th>못 봄</th></tr>'+srt.map(function(r,i){return '<tr><td>'+(isNaN(r.r)?'—':'<b>'+(i+1)+'</b>')+'</td><td>'+esc(r.t.n)+'</td><td>'+(orderList().indexOf(r.t.k)+1)+'</td><td>'+f1(r.r)+'</td><td>'+f1(r.a)+'</td><td>'+f1(r.m)+'</td>'+r.ri.map(function(v){return '<td>'+f1(v)+'</td>'}).join('')+'<td>'+r.n+'</td><td>'+r.ns+'</td></tr>'}).join('')+'</table>';
+ h+='<p class="h" style="margin-top:12px">🏆 팀마다 가장 잘한 사람 — 받은 표</p><table><tr><th>팀</th><th>이름</th><th>표</th><th>이유</th></tr>'+orderList().map(function(k){return Object.keys(tb).filter(function(v){return v.split('|')[0]===k}).sort(function(a,b){return tb[b].length-tb[a].length}).map(function(v){return '<tr><td>'+esc(T(k).n)+'</td><td>'+esc(v.split('|')[1])+'</td><td>'+tb[v].length+'</td><td>'+tb[v].map(esc).join('<br>')+'</td></tr>'}).join('')}).join('')+'</table>';
+ h+='<p class="h" style="margin-top:12px">🏆 오늘 가장 잘한 한 명 — 받은 표</p><table><tr><th>이름</th><th>팀</th><th>표</th><th>고른 이유</th></tr>'+bpl.map(function(v){var p=v.split('|');return '<tr><td>'+esc(p[1])+'</td><td>'+esc((T(p[0])||{}).n)+'</td><td>'+bp[v].length+'</td><td>'+bp[v].map(esc).join('<br>')+'</td></tr>'}).join('')+'</table><p class="small">아래 팀별 피드백은 쓴 사람 이름 없이, 두 칸을 따로 섞어서 인쇄됩니다(같은 줄이 같은 사람이 아님).</p></div>';
+ tr.forEach(function(r){var t=r.t,G=shuffle(r.gd),Q=shuffle(r.qs);h+='<div class="box pbreak"><p class="h">'+esc(t.n)+' — 다른 팀이 남긴 말</p><p class="small">'+esc(t.t)+'</p><p style="margin:4px 0 8px">'+RUB.map(function(x,i){return '<b>'+x[0]+'</b> '+f1(r.ri[i])}).join(' · ')+' <span class="small">(1~5 평균)</span></p><table><tr><th>좋았던 점</th><th>질문 · 고칠 점 제안</th></tr>';var L=Math.max(G.length,Q.length);for(var i=0;i<L;i++)h+='<tr><td>'+esc(G[i]||'')+'</td><td>'+esc(Q[i]||'')+'</td></tr>';
+  var mine=Object.keys(tb).filter(function(v){return v.split('|')[0]===t.k}).sort(function(a,b){return tb[b].length-tb[a].length});h+='</table>'+(mine.length?'<p><b>🏆 다른 팀이 「가장 잘한 사람」으로 고른 팀원</b><br>'+mine.map(function(v){return esc(v.split('|')[1])+' ('+tb[v].length+'표) — '+tb[v].map(esc).join(' / ')}).join('<br>')+'</p>':'')+'</div>'});
+ // 팀내
+ h+='<div class="box pbreak"><p class="h">② 팀내평가(10점)</p><p class="small"><b>받은 순위 평균</b>이 작을수록 팀원들이 높게 본 사람입니다(점수를 후하게 · 짜게 주는 버릇의 영향이 적음). 받은 점수가 1개 이하면 「표본 적음」.</p>';
+ TEAMS.forEach(function(t){var share=0,shareN=0;
+  var rows=t.m.map(function(m){var n=m[0],got=[],ranks=[],self=NaN,selfRank=NaN,na=[];P.filter(function(p){return p.team===t.k}).forEach(function(p){var d=p.d||{};var vals=Object.keys(d).filter(function(k){return /^sc:/.test(k)}).map(function(k){return num(d[k])}).filter(function(x){return !isNaN(x)});var v=num(d['sc:'+n]);
+    if(p.name===n){self=v;var ER=evRank(d,Object.keys(d).filter(function(k){return /^sc:/.test(k)}).map(function(k){return k.slice(3)}));selfRank=isNaN(v)?NaN:ER(n);return}if(d['na:'+n]){na.push(p.name);return}if(!isNaN(v)){got.push(v);ranks.push(evRank(d,Object.keys(d).filter(function(k){return /^sc:/.test(k)}).map(function(k){return k.slice(3)}))(n))}});
+   var a=avg(got);return '<tr><td>'+esc(n)+'</td><td>'+(ranks.length?'<b>'+f1(avg(ranks))+'위</b>':'—')+'</td><td>'+f1(a)+'</td><td>'+f1(med(got))+'</td><td>'+got.length+(got.length<=1?' <b style="color:#991B1B">표본 적음</b>':'')+'</td><td>'+f1(self)+(isNaN(selfRank)?'':' ('+selfRank+'위)')+'</td><td>'+(na.length?esc(na.join(', '))+' 평가 불가':'')+'</td></tr>'}).join('');
+  h+='<p style="margin:10px 0 4px"><b>'+esc(t.n)+'</b></p><table><tr><th>이름</th><th>받은 순위 평균</th><th>받은 점수 평균</th><th>중앙값</th><th>받은 수</th><th>자기 점수(자기 순위)</th><th>비고</th></tr>'+rows+'</table>';
+  var cm=[];P.filter(function(p){return p.team===t.k}).forEach(function(p){var d=p.d||{};t.m.forEach(function(m){var n=m[0];if(d['na:'+n]&&n!==p.name)cm.push([n,p.name,'평가 불가: '+(d['nr:'+n]||''),'']);else if(d['pl:'+n]||d['mi:'+n])cm.push([n,p.name,d['pl:'+n]||'',d['mi:'+n]||''])})});
+  if(cm.length)h+='<table style="margin-top:4px"><tr><th>받은 사람</th><th>쓴 사람</th><th>도움이 된 행동</th><th>보완하면 좋을 행동</th></tr>'+cm.sort(function(a,b){return a[0]<b[0]?-1:1}).map(function(c){return '<tr><td>'+esc(c[0])+'</td><td>'+esc(c[1])+(c[0]===c[1]?' (본인)':'')+'</td><td>'+esc(c[2])+'</td><td>'+esc(c[3])+'</td></tr>'}).join('')+'</table>'});
+ h+='</div>';
+ // 자기성찰
+ h+='<div class="box"><p class="h">③ 자기성찰</p>'+SS.sort(function(a,b){return (a.team+a.name)<(b.team+b.name)?-1:1}).map(function(s){var d=s.d||{};var rows=[['1 해낸 일',d.g1],['1 할 수 있게 된 것',d.g2],['2 소통'+(d.ctype?' ('+d.ctype+')':''),d.c1],['2 알게 된 것',d.c2],['3 꾸준히 한 행동',d.r1],['3 어려울 때 알리고 조정',d.r2],['3 팀원에게 준 영향',d.r3],['4 개념 · 적용','['+(d.concept||'')+'] '+(d.k1||'')],['4 새로 이해 · 아직 모름',d.k2],['5 태도의 변화',d.a1],['6 이어갈 행동',d.n1],['6 바꿀 행동',d.n2],['AI',d.noAI?'쓰지 않음':d.aiHow],['역량 체크',COMP.map(function(c,i){var v=d['cp'+i];return c+' '+(v?['○','△','●'][v-1]:'—')}).join(' · ')],['쓰지 말 것',d.nx]];
+  return '<p style="margin:10px 0 4px"><b>'+esc(s.teamName)+' · '+esc(s.name)+'</b></p><table>'+rows.map(function(r){return '<tr><th style="width:150px">'+r[0]+'</th><td>'+esc(r[1])+'</td></tr>'}).join('')+'</table>'}).join('')+'</div>';
+ return h}
+function csvCell(c){c=String(c==null?'':c);if(/^[=+\-@\t\r]/.test(c))c="'"+c;return /[",\r\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}
+function csv(){if(!PK||!ALL.length){pmsg('err','비밀번호와 열쇠를 넣고 결과가 보인 뒤 받으세요.');return}var L=[['구분','팀','평가자','대상','점수','장점/좋았던 점','단점/질문','기타','제출 시각','제출 횟수','기기 수']];
+ ALL.forEach(function(x){var d=x.d||{},at=hm(new Date(x.srv)),tail=[at,x.nver,x.ndev];
+  if(x.sec==='S')L.push(['자기성찰',x.teamName,x.name,x.name,'','해낸 일: '+(d.g1||'')+' / 할 수 있게 된 것: '+(d.g2||''),'소통'+(d.ctype?'('+d.ctype+')':'')+': '+(d.c1||'')+' / 알게 된 것: '+(d.c2||''),'책임: '+(d.r1||'')+' / 조정: '+(d.r2||'')+' / 영향: '+(d.r3||'')+' / 개념['+(d.concept||'')+']: '+(d.k1||'')+' / '+(d.k2||'')+' / 태도: '+(d.a1||'')+' / 이어갈: '+(d.n1||'')+' / 바꿀: '+(d.n2||'')+' / AI: '+(d.noAI?'쓰지 않음':(d.aiHow||''))+' / 역량: '+COMP.map(function(c,i){var v=d['cp'+i];return c+'='+(v?LV[v-1][0]:'-')}).join(', ')+(d.nx?' / 쓰지 말 것: '+d.nx:'')].concat(tail));
+  if(x.sec==='P')(x.members||[]).forEach(function(n){var na=d['na:'+n]&&n!==x.name;L.push(['팀내',x.teamName,x.name,n,na?'평가 불가':d['sc:'+n],na?'':d['pl:'+n]||'',na?'':d['mi:'+n]||'',na?d['nr:'+n]||'':''].concat(tail))});
+  if(x.sec==='X')orderList().map(T).forEach(function(t){if(t.k===x.team)return;var na=d['na:'+t.k];L.push(['팀간',x.teamName,x.name,t.n,na?'못 봄':d['sc:'+t.k]+' ['+RUB.map(function(r,i){return d['ri:'+t.k+':'+i]||'-'}).join('/')+']',na?'':d['gd:'+t.k]||'',na?'':d['qs:'+t.k]||'',(na?'못 본 이유: '+(d['nr:'+t.k]||''):'')+(d['bp:'+t.k]&&!na?'🏆 이 팀에서 가장 잘한 사람: '+d['bp:'+t.k]+' — '+(d['bw:'+t.k]||'')+((d.bestP===t.k+'|'+d['bp:'+t.k])?' (오늘 가장 잘한 한 명)':''):'')].concat(tail))})});
+ var s='﻿'+L.map(function(r){return r.map(csvCell).join(',')}).join('\r\n');
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv'}));a.download='mis_final_eval_1221.csv';a.click()}
+init();
+</script></body></html>
